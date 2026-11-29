@@ -2936,6 +2936,22 @@ console.log(JSON.stringify(r));""".replace("ITEM", json.dumps(item, ensure_ascii
           "출처 줄 스타일(.tcaveat)이 표 밖에서도 걸린다 (부모 선택자에 묶이지 않는다)")
 
 
+def _probe_secret_checks() -> None:
+    """진단 프로브가 키에 대해 길이 말고는 아무것도 찍지 않는가.
+
+    Actions 로그는 저장소를 보는 사람 누구나 읽는다. 2026-11-29 에 프로브가 키의
+    문자 구성(영문·숫자 개수)과 '=' 의 자리를 찍었다 — 값의 일부를 알려 주는 셈이다.
+    """
+    import probe_kipris as pk
+    print("\n· 진단 프로브의 키 출력")
+    key = "Ab3==xY/9+k%3Dq=="
+    out = pk._shape(key)
+    check(out == f"{len(key)}자",
+          f"키는 길이만 찍는다 (받은 값 {out!r})")
+    leaked = [c for c in set(key) if c in out and not c.isdigit()]
+    check(not leaked, f"키의 글자가 출력에 섞이지 않는다 (섞인 것 {leaked})")
+
+
 def _slim_home_checks() -> None:
     """홈은 가벼운 사본으로 그리고, 나머지 목록은 필요할 때만 받는가.
 
@@ -3500,6 +3516,7 @@ def main() -> int:
     _slim_home_checks()
     _name_origin_checks()
     _staown_stale_checks()
+    _probe_secret_checks()
 
     print(f"\n{'실패 ' + str(len(FAILS)) + '건' if FAILS else '전부 통과'}")
     return 1 if FAILS else 0

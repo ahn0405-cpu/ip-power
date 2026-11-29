@@ -386,23 +386,16 @@ def _paths(svc: str) -> list[tuple[str, str, dict]]:
 
 
 def _shape(k: str) -> str:
-    """키의 '생김새'만 요약한다. 값은 절대 찍지 않는다 — 시크릿이다.
+    """키에 대해 **길이만** 말한다. 값도, 값의 일부도, 값에서 나온 정보도 찍지 않는다.
 
-    이중 인코딩·복사 오류는 생김새로 드러난다: base64 키에 '%' 가 섞여 있으면
-    퍼센트 인코딩된 문자열을 그대로 넣은 것이고, 공백이 있으면 붙여넣기 사고다.
-
-    '=' 는 위치까지 본다(문자는 안 찍고 자리만). base64 패딩은 끝에만 오므로,
-    중간에 '=' 가 있으면 'ServiceKey=…' 같은 걸 통째로 붙여넣은 사고다.
-    실측 1회차: 44자에 '=' 가 셋 — 패딩치고는 많아 자리를 확인할 값어치가 있다.
+    예전에는 영문·숫자 개수와 '=' 의 자리까지 찍었다(인코딩·붙여넣기 사고를 가리려고).
+    그런데 Actions 로그는 저장소를 볼 수 있는 사람이면 누구나 읽는다 — 문자 구성과
+    특정 문자의 자리는 키의 일부를 알려 주는 셈이라 규칙('값·일부도 찍지 않는다')에
+    어긋난다(2026-11-29 에 실제로 찍혔다). 길이(시크릿이 전달됐는지)만 남긴다.
+    붙여넣기 사고는 아래 '있는 그대로 / 일부러 틀린 키 / 인코딩 안 함' 의 응답
+    비교로 가려진다 — 생김새를 보지 않아도 된다.
     """
-    marks = {c: k.count(c) for c in "=+/-_%" if c in k}
-    extra = " ".join(f"'{c}'×{n}" for c, n in marks.items()) or "특수문자 없음"
-    ws = sum(c.isspace() for c in k)
-    eq = [i for i, c in enumerate(k) if c == "="]
-    where = f" · '=' 자리 {eq} (끝은 {len(k) - 1})" if eq else ""
-    return (f"{len(k)}자 · 영문 {sum(c.isalpha() for c in k)} "
-            f"숫자 {sum(c.isdigit() for c in k)} · {extra}{where}"
-            + (f" · ⚠️ 공백 {ws}자 포함" if ws else ""))
+    return f"{len(k)}자"
 
 
 def _tail_check() -> None:
@@ -452,7 +445,7 @@ def _key_diagnosis(base: str, svc: str, kp: str) -> None:
     un = urllib.parse.unquote(KEY)
     if un != KEY:
         variants.append(("퍼센트 디코딩", un))
-        print("     ⚠️ 퍼센트 인코딩된 키로 보입니다 — 디코딩본도 함께 시험합니다.")
+        print("     디코딩본도 함께 시험합니다.")
     # 키를 URL 에 그대로 붙이는 경로도 본다. urlencode 는 '+' 를 %2B 로 바꾸는데,
     # 서버가 그걸 되돌리지 않으면 다른 키가 되어 버린다(base64 키의 흔한 함정).
     raw_url = (f"{base}/{dpath}?" + urllib.parse.urlencode(dparams)
