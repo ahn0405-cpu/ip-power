@@ -996,6 +996,8 @@ a{color:inherit}
   background:none;border:1px dashed var(--line);border-radius:9px;padding:8px;cursor:pointer;width:100%}
 .stmore:hover{border-color:var(--accent2)}
 .stlist{display:flex;flex-direction:column;gap:2px}
+.ststale{margin:0 2px 10px;padding:8px 11px;border-left:3px solid var(--accent);border-radius:6px;
+  background:var(--card);font-size:12.5px;line-height:1.6;color:var(--ink)}
 .strow{border:1px solid var(--line);border-radius:9px;background:var(--card);padding:9px 12px}
 .strow .stt{display:flex;align-items:baseline;gap:7px;font-size:13.5px;font-weight:700;flex-wrap:wrap}
 .strow .stt a{color:inherit;text-decoration:none;word-break:keep-all}
@@ -2709,6 +2711,27 @@ function krLineHTML(kr){
     + '</div>';
 }
 const STAOWN_HEAD=6;        // 처음에 보일 국유특허 건수
+// 국유특허 목록은 자동으로 갱신되지 않는다 — 공공데이터포털 API 가 해외 IP 를 막아
+// Actions 에서 못 돌리고, 국내 PC 에서 fetch_staown.py 를 손으로 돌려야 한다.
+// 그 사이 팔렸거나 내려간 건이 그대로 남을 수 있다(2026-11 결정 F: 내리지 않고,
+// 이 날수가 지나면 낡았다고 화면에서 밝힌다). 국내 PC 에서 다시 받으면 경고는 사라진다.
+const STAOWN_STALE_DAYS=60;
+// 'YYYY-MM-DD …' → 그날부터 now 까지 지난 날수. 날짜를 못 읽으면 null(경고 안 함).
+function staownAgeDays(generated, now){
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(generated||'');
+  if(!m) return null;
+  const t=Date.UTC(+m[1], +m[2]-1, +m[3]);
+  const n=Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.floor((n-t)/86400000);
+}
+function staownStaleHTML(S, now){
+  const age=staownAgeDays(S&&S.generated, now);
+  if(age==null || age<STAOWN_STALE_DAYS) return '';
+  return '<p class="ststale" role="note">⚠️ 이 목록은 '+age.toLocaleString()+'일 전('
+    + esc(S.generated.slice(0,10))+')에 받은 것입니다. 그 사이 판매가 끝났거나 조건이 '
+    + '바뀐 건이 있을 수 있으니, 실시 전에 권리자 기관이나 아래 창구에서 지금도 판매 '
+    + '중인지 꼭 확인하세요.</p>';
+}
 let staownAll=false;
 let _shareCache=null;
 // 뉴스 분류 **여러 개**의 비중 합. 한 특허 분야가 여러 뉴스 분류에 걸리므로
@@ -3108,6 +3131,7 @@ function staownHTML(){
             ? '<button type="button" class="stmore" data-more="staown">접기</button>' : ''));
   return '<div class="sec" id="sec-staown">🏛️ 국유특허 — 전력 관련</div>'
     + '<p class="gdesc">'+esc(FEED.staownNote||'')+'</p>'
+    + staownStaleHTML(S, new Date())
     + '<div class="stlist">'+rows+'</div>'
     + '<p class="tcaveat">무상 '+(S.free||[]).length+'건 · 유상 '+(S.pay||[]).length
     + '건 · 공공데이터포털 「지식재산처 특허기술거래 국유판매기술정보」'

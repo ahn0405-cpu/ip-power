@@ -2852,6 +2852,84 @@ def _name_origin_checks() -> None:
           "추정한 곳이 없으면 그 말을 하지 않는다")
 
 
+def _staown_stale_checks() -> None:
+    """국유특허 목록이 낡으면 화면이 그렇다고 말하는가(결정 F, 2026-11).
+
+    목록은 자동 갱신이 안 된다 — 공공데이터포털 API 가 해외 IP 를 막아 국내 PC
+    에서 손으로 받아야 한다. 8/05 에 받은 뒤 넉 달 가까이 그대로였고, 화면에는 날짜만
+    있고 경고가 없었다. 내리지 않고 두되 STAOWN_STALE_DAYS 가 지나면 밝힌다.
+    """
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+
+    import site_render as _sr
+
+    print("\n· 국유특허 목록 낡음 경고")
+    js = _sr._JS
+    if not shutil.which("node"):
+        check(True, "(node 없음 — 국유특허 경고 실행 검사는 건너뛴다)")
+        return
+
+    def body(name: str) -> str:
+        i = js.find("function " + name + "(")
+        if i < 0:
+            return ""
+        j = js.index("{", i)
+        depth = 0
+        for k in range(j, len(js)):
+            depth += {"{": 1, "}": -1}.get(js[k], 0)
+            if depth == 0:
+                return js[i:k + 1]
+        return ""
+
+    i = js.find("const STAOWN_STALE_DAYS")
+    consts = js[i:js.index("\n", i)] if i >= 0 else ""
+    check(bool(consts), "낡음 기준 날수가 상수로 있다")
+    src = "\n".join([consts] + [body(f) for f in
+                                 ("staownAgeDays", "staownStaleHTML", "staownHTML")])
+    stub = ("const esc=s=>String(s==null?'':s); const safeUrl=u=>u;\n"
+            "const STAOWN_HEAD=6; let staownAll=false;\n")
+    item = {"title": "배전반 절연파괴 감시", "org": "국방부", "type": "특허",
+            "no": "1020140078330", "date": "2023.03.23"}
+    prog = stub + src + """
+const D=(y,m,d)=>new Date(y,m-1,d);
+const today=new Date(), iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')
+  +'-'+String(d.getDate()).padStart(2,'0');
+const r={
+  age: staownAgeDays('2026-08-05 14:18 KST', D(2026,11,29)),
+  d59: staownStaleHTML({generated:'2026-08-05 14:18 KST'}, D(2026,10,3)),
+  d60: staownStaleHTML({generated:'2026-08-05 14:18 KST'}, D(2026,10,4)),
+  bad: staownStaleHTML({generated:'모름'}, D(2026,11,29)),
+};
+let FEED={staown:{generated:'2000-01-01 09:00 KST', free:[ITEM], pay:[]}, staownNote:'n'};
+r.oldPage=staownHTML();
+FEED={staown:{generated:iso(today)+' 09:00 KST', free:[ITEM], pay:[]}, staownNote:'n'};
+r.newPage=staownHTML();
+console.log(JSON.stringify(r));""".replace("ITEM", json.dumps(item, ensure_ascii=False))
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+        f.write(prog)
+        path = f.name
+    try:
+        out = subprocess.run(["node", path], capture_output=True, text=True, timeout=30)
+    finally:
+        __import__("os").unlink(path)
+    if out.returncode != 0:
+        check(False, f"국유특허 경고 JS 가 실행된다 ({out.stderr.strip()[:200]})")
+        return
+    r = json.loads(out.stdout)
+    check(r["age"] == 116, f"받은 날부터 지난 날수를 센다 (8/05 → 11/29 = 116일, 받은 값 {r['age']})")
+    check(r["d59"] == "" and "59일" not in r["d59"],
+          "기준(60일)이 안 됐으면 경고하지 않는다 (59일)")
+    check("60일 전" in r["d60"] and "판매 중인지" in r["d60"],
+          "기준이 되면 며칠 지났는지와 무엇을 확인해야 하는지 말한다 (60일)")
+    check(r["bad"] == "", "받은 날짜를 못 읽으면 지어내지 않고 경고를 내지 않는다")
+    check("ststale" in r["oldPage"] and "배전반 절연파괴 감시" in r["oldPage"],
+          "실제 국유특허 화면에 경고가 붙고, 목록은 그대로 보인다 (내리지 않는다)")
+    check("ststale" not in r["newPage"], "오늘 받은 목록에는 경고가 없다")
+
+
 def _slim_home_checks() -> None:
     """홈은 가벼운 사본으로 그리고, 나머지 목록은 필요할 때만 받는가.
 
@@ -3415,6 +3493,7 @@ def main() -> int:
     _backfill_checks()
     _slim_home_checks()
     _name_origin_checks()
+    _staown_stale_checks()
 
     print(f"\n{'실패 ' + str(len(FAILS)) + '건' if FAILS else '전부 통과'}")
     return 1 if FAILS else 0
