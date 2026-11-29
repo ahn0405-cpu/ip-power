@@ -348,8 +348,18 @@ def _quad_checks(sr) -> None:
     import tempfile
 
     js = sr._JS
-    check("constNEF=[8,256]" in js.replace(" ", ""),
-          "y 축 고정 범위가 실측 분포(10~239곳)를 담는다")
+    # 고정 범위는 데이터가 자라면 반드시 진다 — 8~256곳으로 고정했다가 실측이
+    # 59~1,687곳이 되자(2026-11-29) 여섯 중 넷이 바닥에 붙었다. 범위는 데이터에서
+    # 잡는다(아래 실행 검사가 두 시기의 분포로 실제로 그려 본다).
+    check("quadYDomain(" in js and "constNEF=[8" not in js.replace(" ", ""),
+          "y 축 범위를 고정값이 아니라 데이터에서 잡는다")
+    # 아래 실행 검사는 setConcCuts 를 직접 부른다. 실제 화면에서는 concentration()
+    # 이 분야를 다 센 뒤 부른다 — 그 호출이 빠지면 화면만 옛 고정 경계로 돌아간다
+    # (실측: 실행 검사만으로는 놓쳤다).
+    _cb = js[js.find("function concentration("):]
+    _cb = _cb[:_cb.find("\n}")]
+    check("setConcCuts(" in _cb and _cb.find("setConcCuts(") < _cb.find("return out"),
+          "분야를 다 센 뒤 그 분포로 등급 경계를 잡는다 (실제 화면 경로)")
     if not shutil.which("node"):
         check(True, "(node 없음 — 분야 지도 실행 검사는 건너뛴다)")
         return
@@ -385,7 +395,8 @@ def _quad_checks(sr) -> None:
                 + "const FEED={trade:{quadLead:'앞말',"
                   "quadGuide:[['가로','설명1'],['세로','설명2']]}};\n"
                 + f"const ROWS={json.dumps(data, ensure_ascii=False)};\n"
-                + "ROWS.forEach(d=>d.lv=concLevel(d.r.neff));\n"
+                + "setConcCuts(ROWS.map(d=>d.r.neff));\n"
+                  "ROWS.forEach(d=>d.lv=concLevel(d.r.neff));\n"
                   "console.log(JSON.stringify({html:quadChartHTML(ROWS),"
                   "lv:ROWS.map(d=>d.lv),pad:QPAD,w:QW,h:QH}));")
         prog = prog.replace("\\\\", "\\")
@@ -449,6 +460,38 @@ def _quad_checks(sr) -> None:
     labs, over = overlaps(res["html"])
     check(len(labs) == len(rows) and not over,
           f"이름표가 서로 겹치지 않는다 ({'겹침: ' + str(over[:2]) if over else '겹침 없음'})")
+
+    # 2026-11-29 실측값 — 아카이브가 쌓여 자릿수가 다시 바뀐 분포. 옛 고정 축(8~256)
+    # 과 고정 등급(50·100곳)으로는 넷이 바닥에 붙고 다섯이 한 색이었으며, 가운데선
+    # 위('권리 집중' 두 칸)가 늘 비었다.
+    now = [("통신·정보기술", 59.1, 225, 0.14, 2.73),
+           ("원전·SMR", 102.3, 1005, 0.11, 0.92),
+           ("수송(전기차)", 362.0, 4833, 0.06, 1.46),
+           ("수용가·배전 말단", 960.0, 1845, 0.02, 1.41),
+           ("시장·거래", 987.3, 5607, 0.03, 1.17),
+           ("발전·송배전 지원", 1686.6, 36188, 0.03, 0.95)]
+    res3 = render(now)
+    if res3 is None:
+        return
+    off = res3["html"].count('class="qoff"')
+    x_out = sum(1 for *_, ra in now if abs(__import__("math").log2(ra)) > 0.6)
+    check(off == x_out,
+          f"자라난 분포에서도 세로축 밖으로 밀리는 분야가 없다 "
+          f"(점선 {off}곳 = 가로로 벗어난 {x_out}곳)")
+    check(sorted(res3["lv"]) == ["hi", "hi", "lo", "lo", "mid", "mid"],
+          f"등급이 분야끼리 견준 상대값으로 고르게 갈린다 (받은 등급 {res3['lv']})")
+    d3 = [tuple(map(float, m)) for m in _re.findall(
+        r'<circle class="dot" cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', res3["html"])]
+    ys3 = [c[1] for c in d3]
+    spread3 = (max(ys3) - min(ys3)) / (y1 - y0) if d3 else 0
+    check(spread3 >= 0.55, f"자라난 분포에서도 점이 y 축에 퍼진다 (판의 {spread3:.0%})")
+    # 가로 헤어라인(y1 == y2) 가운데 바닥선이 아닌 것이 가운데선이다.
+    hy = [float(a) for a, b in _re.findall(
+        r'<line class="ax" x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/>',
+        res3["html"]) if a == b and float(a) < y1 - 1]
+    above = sum(1 for y in ys3 if hy and y < hy[0])
+    check(bool(hy) and 0 < above < len(ys3),
+          f"가운데선 위·아래 칸이 모두 쓰인다 (위 {above} · 아래 {len(ys3) - above})")
 
     res2 = render(crowd)
     if res2 is None:

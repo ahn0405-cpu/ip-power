@@ -2544,17 +2544,39 @@ function quadGuideHTML(){
 // 다만 고정값은 데이터를 보고 정해야 한다. 옛 값(y=2~12곳 선형, x=±1.6옥타브)은
 // 큐레이션 65곳 시절에 맞춘 것이라, 전수 수집 뒤 실측하니 y 는 여덟 중 일곱이 바닥에
 // 눌어붙고(실제 10~239곳) x 는 여섯이 가운데 5분의 1 폭에 뭉쳤다.
-//   y : 10곳과 239곳을 한 화면에 두려면 로그다. 8~256곳(5옥타브) 고정.
+//   y : 10곳과 239곳을 한 화면에 두려면 로그다. 처음엔 8~256곳(5옥타브) 고정이었다.
+//       그런데 아카이브가 쌓이며 실측이 59~1,687곳이 되자(2026-11-29) 여섯 중 넷이
+//       바닥에 붙어 서로 구분되지 않았다. 고정값은 데이터가 자라면 반드시 진다 →
+//       **데이터를 감싸는 2의 거듭제곱**으로 잡는다. 값이 옥타브 경계를 넘을 때만
+//       축이 바뀌므로 주마다 흔들리지 않는다는 뜻은 그대로 지키고, 붙는 일은 없다.
 //   x : 주 단위 비중 변화는 대개 ±40% 안이다 → ±0.6옥타브(0.66~1.5배) 고정.
+//       여기서 벗어나는 것은 한두 분야의 일시적 급변이라 가장자리 표시로 둔다.
 // 범위를 벗어난 분야는 가장자리에 붙이고 점선 테두리로 '축 밖' 임을 밝힌다(값은
 // 툴팁과 아래 표에 그대로 있다).
 // 사분면 설명은 그림판 '밖'(위·아래 여백)에 둔다. 안쪽 네 귀퉁이에 두었더니 축
 // 끝에 붙은 분야의 원이 글자를 덮어 '관심 ↓ · 권리 분산 — 관망' 이 반쯤 잘렸다.
 const QW=680, QH=356, QPAD={l:48,r:18,t:32,b:56}, QCLAMP=0.6;
-const NEF=[8,256], NEG=[16,128];
+// 세로축 범위 — 데이터를 감싸는 2의 거듭제곱. 최소 두 옥타브는 둔다(값이 몰려도
+// 위아래 여유가 있어야 원이 축에 닿지 않는다). 눈금은 옥타브마다, 넷을 넘으면 한
+// 칸씩 건너 찍는다.
+function quadYDomain(vals){
+  const v=vals.filter(x=>x>0);
+  let lo=Math.pow(2, Math.floor(Math.log2(Math.min(...v))));
+  let hi=Math.pow(2, Math.ceil(Math.log2(Math.max(...v))));
+  if(hi/lo < 4){ lo/=2; hi*=2; }
+  const oct=[]; for(let t=lo; t<=hi; t*=2) oct.push(t);
+  const ticks = oct.length>5 ? oct.filter((_,i)=> (oct.length-1-i)%2===0) : oct;
+  return {lo, hi, ticks};
+}
 function quadChartHTML(rows){
   const pts=rows.filter(d=>d.lv && d.ratio!=null);
   if(pts.length<3) return '';
+  const YD=quadYDomain(pts.map(d=>d.r.neff));
+  const MIDV=concMidline();
+  // 안쪽 눈금. 가운데선과 반 옥타브 안으로 붙는 눈금은 뺀다 — 이름표 없는 점선이
+  // 가운데선 바로 옆에 하나 더 있으면 어느 쪽이 가운데선인지 헷갈린다.
+  const NEF=[YD.lo, YD.hi], NEG=YD.ticks.filter(t=>t>YD.lo && t<YD.hi
+    && Math.abs(Math.log2(t/MIDV))>0.35);
   const x0=QPAD.l, x1=QW-QPAD.r, y0=QPAD.t, y1=QH-QPAD.b;
   const lg=v=>Math.max(-QCLAMP, Math.min(QCLAMP, Math.log2(v)));
   const px=v=>x0+(lg(v)+QCLAMP)/(QCLAMP*2)*(x1-x0);
@@ -2563,7 +2585,7 @@ function quadChartHTML(rows){
   const maxTot=Math.max(...pts.map(d=>d.r.tot));
   const pr=t=>9+Math.sqrt(t/maxTot)*13;
   const col=lv=>lv==='hi'?'var(--q3)':lv==='mid'?'var(--q2)':'var(--q1)';
-  const xm=px(1), ym=py(CONC_MID);
+  const xm=px(1), ym=py(MIDV);
   let s='<svg class="qchart" viewBox="0 0 '+QW+' '+QH+'" role="img" '
     + 'aria-label="분야별 뉴스 비중 변화와 권리 집중도 지도">';
   // 사분면 안내(실선 헤어라인)와 로그 눈금선(점선, 더 옅게). 로그 축은 눈금이 없으면
@@ -2586,7 +2608,8 @@ function quadChartHTML(rows){
    + '← 뉴스 비중 줄어듦   |   늘어남 →</text>'
    + '<text class="qa" transform="translate(11,'+((y0+y1)/2)+') rotate(-90)" '
    + 'text-anchor="middle">실질 경쟁자 수(곳) — 위가 집중</text>'
-   + ytick(NEF[0]) + NEG.map(v=>ytick(v)).join('') + ytick(NEF[1]) + ytick(CONC_MID,'qm');
+   + ytick(NEF[0]) + NEG.map(v=>ytick(v)).join('')
+   + ytick(NEF[1]) + ytick(Math.round(MIDV),'qm');
   // 라벨은 원마다 붙는다(값이 아니라 이름이므로 전부 붙어도 된다). 다만 점이 몰리면
   // 라벨이 옆 원을 덮는다 → 오른쪽·왼쪽·위·아래 순으로 비어 있는 자리를 찾아 놓고,
   // 넷 다 막히면 원 위쪽에 얹는다. 글자 폭은 한글 기준으로 어림한다(측정 API 없이 그린다).
@@ -3645,14 +3668,36 @@ const CONC_MIN = 4;          // 등장 출원인이 이보다 적으면 CR3 가 
 // 색도 축도 아무것도 구분하지 못했다(실측으로 확인). 그래서 지금 분포에 맞춰 다시
 // 잡는다. 반독점 HHI 같은 절대 기준이 아니라 '여기 여덟 분야를 서로 견준' 상대
 // 등급이라는 점을 화면에도 적는다.
+//
+// 2026-11-29: 고정 경계(50곳·100곳)도 같은 길을 걸었다. 아카이브가 쌓이며 실측이
+// 59~1,687곳이 되자 여섯 분야 중 다섯이 '고르게 분산' 한 색이 되고, 가운데선(50곳)
+// 위가 늘 비어 '권리 집중' 두 칸이 아무것도 말하지 않았다. 안내문은 처음부터
+// '분야끼리 견준 상대 등급' 이라고 말해 왔다 → 경계를 고정값이 아니라 **그 회차
+// 분야들의 분포**에서 잡는다(concentration() 이 다 센 뒤 setConcCuts 로).
+//   색 : 실질 경쟁자 수 순으로 셋으로 나눈다(여섯이면 2·2·2).
+//   가운데선 : 분야들의 가운데 값. 로그 축이라 경계는 이웃 두 값의 기하 평균이다.
+// 분포를 못 잡는 경우(분야가 셋 미만)에만 옛 고정값으로 물러난다.
 const CONC_MID = 50, CONC_WIDE = 100;
 const CONC_NAME = {hi:'상위권 쏠림', mid:'중간', lo:'고르게 분산'};
-function concLevel(ne){ return ne<CONC_MID ? 'hi' : ne<CONC_WIDE ? 'mid' : 'lo'; }
+let _concCuts = null;        // [쏠림|중간, 중간|분산, 가운데선]
+function setConcCuts(neffs){
+  const v = neffs.filter(x=>x>0).sort((a,b)=>a-b), k = v.length;
+  if(k < 3){ _concCuts = null; return; }
+  const g = (a,b)=>Math.sqrt(a*b);
+  const i1 = Math.ceil(k/3), i2 = Math.ceil(2*k/3);
+  const mid = k%2 ? v[(k-1)/2] : g(v[k/2-1], v[k/2]);
+  _concCuts = [g(v[i1-1], v[i1]), g(v[i2-1], v[i2]), mid];
+}
+function concLevel(ne){
+  const c = _concCuts || [CONC_MID, CONC_WIDE];
+  return ne<c[0] ? 'hi' : ne<c[1] ? 'mid' : 'lo';
+}
+function concMidline(){ return _concCuts ? _concCuts[2] : CONC_MID; }
 const CONC_REL = '등급(상위권 쏠림·중간·고르게 분산)은 절대 기준이 아니라 이 아카이브의 '
   + '이 분야들을 서로 견준 상대 값입니다.';
 function concentration(list){
   const ranked = _rankApplicants(list).filter(r=>r.name!=='(미상)');
-  return (FEED.patents.categories||[]).map(c=>{
+  const out = (FEED.patents.categories||[]).map(c=>{
     const sh=[];
     ranked.forEach(r=>{ const g=r.grid[c.key]||0;
       if(!g || !r.cnt) return;
@@ -3676,6 +3721,8 @@ function concentration(list){
       krTop: (sh.filter(x=>x.region==='KR')[0]||{}).name || '',
       top: sh.slice(0,3)};
   }).filter(Boolean).sort((a,b)=> b.cr3-a.cr3);
+  setConcCuts(out.filter(r=>r.n>=CONC_MIN).map(r=>r.neff));
+  return out;
 }
 
 // 상위 보유자 칩. 수치는 건수가 아니라 분야 내 지분(%)이다 — 추정치를 건수로 쓰면
