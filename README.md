@@ -42,6 +42,7 @@
 | `patent_source_kipris.py` | KIPRISplus 국내 공보 수집 · CPC 보강 · 키 없을 때 MOCK |
 | `patent_source_foreign.py` | KIPRISplus 해외 공보(US·EP·JP·CN) |
 | `patent_origin.py` | 출원인 국적 보강(서지상세 조회, 매일 조금씩 누적) |
+| `applicant_origin.py` | 출원인 표기 합치기 · 원본에 국적 칸이 없는 중국·일본 공보 출원인의 국적을 이름(법인 표기·지명·병음)으로 추정 |
 | `kipris_rate.py` | KIPRIS 초당 호출 천장(75회/초) + 차단기(연속 실패 시 그날 호출 중단) |
 | `news_archive.py` / `patent_archive.py` / `brief_archive.py` | 뉴스(일)·특허(주)·브리핑 누적 |
 | `insights.py` / `ip_guide.py` | 트렌드 계산 / 경쟁·활용 탭의 사람이 관리하는 문구·링크 |
@@ -85,6 +86,9 @@ NEWS_MOCK=on PATENT_MOCK=on python build_site.py   # 네트워크·키 없이 �
 - **주별 파일명(`data/patents/YYYY-MM-DD.json`)은 '수집한 주'**이며 공개일과 다릅니다.
   화면은 실제 공개일 범위를 따로 표시합니다.
 - 그룹축은 **출원인 국적**이며, 특허가 공개된 **특허청(office)** 과는 다릅니다.
+- 출원인 국적은 미국·유럽 공보의 서지상세에서 읽습니다. 중국·일본 공보는 원본에 국적 칸이
+  없어 **이름에 든 근거**(일본 법인 표기·중국 지명·병음 표기·국적을 아는 같은 이름)로
+  추정하고, 화면 안내문에 추정한 곳 수와 잰 정확도를 밝힙니다(`applicant_origin.py`).
 
 ## 설정
 - 수집 시각: 각 워크플로의 `cron`(UTC = KST−9). 정시(0분)는 피합니다 — 예약이 누락되기 쉽습니다.

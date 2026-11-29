@@ -2626,6 +2626,218 @@ def _rss_retry_checks() -> None:
               f"HTTP {code} 는 다시 하지 않는다 (호출 {n}회) — 질의가 틀린 것이다")
 
 
+def _name_origin_checks() -> None:
+    """출원인 이름 정규화 · 이름으로 국적 추정(applicant_origin).
+
+    실측(2026-11-29, 49,703건): 30,268건(61%)이 국적 미상이었고, 그 93%가 중국
+    공보의 영문 이름이었다. 같은 회사가 표기별로 쪼개져 LG에너지솔루션이 한국 632 ·
+    가나 169 · 'LG NEW ENERGY' 143 으로 세 줄이었다. 지키는 것:
+      · 서지상세로 확인된 국적은 이름 추정이 덮어쓰지 않는다
+      · 규칙마다 쓸 수 있는 범위가 있다(병음·지명은 중국 공보의 영문 이름에만)
+      · 병음은 표준 음절표로만 — 영어·일본어·유럽 법인이 중국으로 잡히지 않는다
+      · 이름만 같고 나라가 갈리는 곳(NORTHEASTERN UNIVERSITY)은 맞추지도 합치지도 않는다
+      · 화면 안내문이 추정한 곳의 수와 잰 정확도를 실제 값으로 말한다
+    """
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+
+    import applicant_origin as ao
+    import site_render as _sr
+
+    print("\n· 출원인 이름 정규화 · 이름으로 국적 추정")
+
+    # ▲▼ — 읽기(가나)는 아는 것만 원래 글자로, 모르는 것은 표시만 걷는다.
+    check(ao.clean_name("旺▲夕▼科技股▲分▼有限公司") == "旺矽科技股份有限公司",
+          "일본 공보의 ▲▼ 표기를 원래 글자로 돌린다 (旺▲夕▼ → 旺矽)")
+    check(ao.clean_name("▲コウ▼康科技") == "コウ康科技",
+          "모르는 읽기는 지어내지 않고 표시만 걷는다")
+
+    k = {ao.name_key(n) for n in ("TDK株式会社", "TDK CORPORATION", "TDK Corporation",
+                                    "ＴＤＫ株式会社")}
+    check(k == {"tdk"}, f"법인 표기·대소문자·전각을 떼면 같은 열쇠가 된다 (받은 값 {k})")
+    check(ao.name_key("THE BOEING COMPANY") != ao.name_key("BOEING COMPANY TRUST"),
+          "법인 표기는 끝에서만 뗀다 (이름 한가운데 COMPANY 는 이름이다)")
+
+    # 병음 — 표준 음절표. 성모×운모 조합으로 만들면 영어 낱말이 쪼개진다.
+    for w in ("pipeline", "center", "water", "metering", "machine", "bayerische",
+              "motoren", "werke"):
+        check(ao.pinyin_split(w) is None or w not in ao.pinyin_words(w.upper() + " CO"),
+              f"영어·독일어 낱말 '{w}' 은 병음으로 읽지 않는다")
+    check(ao.pinyin_split("rongweixin") == ["rong", "wei", "xin"],
+          "병음 낱말은 표준 음절로 쪼갠다 (rongweixin → rong·wei·xin)")
+
+    def g(name, office="CN", votes=None):
+        return ao.guess(name, office, votes)
+
+    cases = [
+        # (이름, 공개국, 기대 국적, 기대 규칙, 무엇을 지키나)
+        ("矢崎総業株式会社", "JP", "JP", "jp_legal", "일본 법인 표기 → JP"),
+        ("山東大学", "JP", "CN", "han", "한자 이름 + 대륙 지명 → CN"),
+        ("台湾電力股份有限公司", "JP", "TW", "han", "한자 이름 + 臺灣·台湾 → TW"),
+        ("亞福儲能股份有限公司", "JP", "", "",
+         "股份有限公司 만으로는 대륙·대만이 갈리지 않는다 → 미상"),
+        ("温毅", "JP", "", "", "한자로 된 사람 이름은 손대지 않는다"),
+        ("GUANGZHOU POWER SUPPLY BUREAU", "CN", "CN", "cn_place", "중국 공보 + 중국 지명 → CN"),
+        ("GUANGZHOU POWER SUPPLY BUREAU", "US", "", "",
+         "지명 규칙은 중국 공보에만 건다 (공개국을 국적 근거로 쓰지 않는 원칙)"),
+        ("NATIONAL TAIWAN UNIVERSITY", "CN", "TW", "cn_place", "TAIWAN → TW"),
+        ("NEW CHANGHUA HUASHU BROADCAST CO., LTD.", "CN", "CN", "pinyin",
+         "대륙에도 있는 병음 지명(CHANGHUA)으로 대만이라 하지 않는다"),
+        ("NANYANG TECHNOLOGICAL UNIVERSITY", "CN", "SG", "cn_place",
+         "중국 지명과 철자가 같은 외국 기관(난양공대)을 중국으로 보지 않는다"),
+        ("THE CHINESE UNIVERSITY OF HONG KONG, SHENZHEN", "CN", "CN", "cn_place",
+         "홍콩 이름에 대륙 지명이 함께 있으면 대륙 캠퍼스다"),
+        ("LANJUN NEW ENERGY TECHNOLOGY CO., LTD.", "CN", "CN", "pinyin", "병음 낱말 → CN"),
+        ("BAYERISCHE MOTOREN WERKE AG", "CN", "", "", "BMW 의 독일어 낱말은 병음으로 쪼개지지 않는다"),
+        # LINDE 는 lin·de 로 쪼개진다 — 유럽 법인 표기(GMBH)가 붙어 있어 뺀다.
+        ("LINDE MATERIAL HANDLING GMBH", "CN", "", "", "유럽 법인 표기가 붙은 이름은 병음 규칙에서 뺀다"),
+        ("KUBOTA CORPORATION", "CN", "", "", "일본어 로마자(KUBOTA)는 병음으로 보지 않는다"),
+        ("SUBARU CORPORATION", "CN", "", "", "일본어 로마자(SUBARU)는 병음으로 보지 않는다"),
+        ("PIPELINE CENTER WATER METERING CO., LTD.", "CN", "", "",
+         "영어 낱말만 있는 이름은 병음으로 보지 않는다"),
+        ("IUCF-HYU (INDUSTRY-UNIVERSITY COOPERATION FOUNDATION HANYANG UNIVERSITY)",
+         "CN", "", "", "한국 산학협력단(HANYANG)은 병음 규칙에서 뺀다"),
+        ("エルジー エナジー ソリューション リミテッド", "JP", "KR", "alias",
+         "가나 표기는 별칭표로 붙인다"),
+    ]
+    for name, office, want, rule, why in cases:
+        got = g(name, office)
+        check(got == (want, rule), f"{why} (받은 값 {got})")
+
+    # 이름 맞추기 — 80% 문턱과, 나라마다 따로 있는 이름.
+    from collections import Counter
+    check(g("ACME WIDGETS INC.", "CN", {"acmewidgets": Counter(US=4, EU=1)}) == ("US", "match"),
+          "국적을 아는 같은 이름이 80% 이상 한쪽이면 그 국적")
+    check(g("ACME WIDGETS INC.", "CN", {"acmewidgets": Counter(US=3, EU=1)}) == ("", ""),
+          "80% 에 못 미치면(3:1) 맞추지 않는다")
+    check(g("NORTHEASTERN UNIVERSITY", "CN", {"northeasternuniversity": Counter(US=5)})[1]
+          != "match",
+          "방위·'대학' 낱말로만 된 이름(NORTHEASTERN UNIVERSITY)은 다른 나라 것과 맞추지 않는다")
+
+    # apply — 표기 합치기 · 서지상세 우선 · 집계.
+    def it(name, cc="", office="CN", flag=""):
+        return {"aName": name, "aCountry": cc, "aFlag": flag, "office": office,
+                "country": cc}
+    items = ([it("LG에너지솔루션", "KR", "KR", "🇰🇷")] * 1
+             + [it("エルジー エナジー ソリューション リミテッド", "", "JP"),
+                it("LG NEW ENERGY LTD.", "", "CN"),
+                it("TDK株式会社", "", "JP"),
+                it("TDK CORPORATION", "JP", "US", "🇯🇵"),
+                it("TDK Corporation", "JP", "EP", "🇯🇵"),
+                # 서지상세가 US 라고 했다 — 이름에 상하이가 있어도 US 로 남아야 한다.
+                it("SHANGHAI FOO TECHNOLOGY CO., LTD.", "US", "CN", "🇺🇸"),
+                it("SHANGHAI FOO TECHNOLOGY CO., LTD.", "", "CN"),
+                it("NORTHEASTERN UNIVERSITY", "US", "US", "🇺🇸"),
+                it("NORTHEASTERN UNIVERSITY", "", "CN"),
+                it("Northeastern University", "US", "EP", "🇺🇸"),
+                it("Acme Widgets, Inc.", "US", "US", "🇺🇸"),
+                it("ACME WIDGETS INC.", "US", "EP", "🇺🇸"),
+                # 서지상세가 CN 이라 했다(가상) — 별칭표(LG에너지솔루션·KR)보다 이긴다.
+                # 별칭을 고른 이유: 이름 맞추기는 자기 표(CN)를 보고 같은 답을 내므로
+                # 우선순위를 깨도 티가 안 난다. 별칭은 다른 답(KR)을 낸다.
+                it("LG NEW ENERGY LTD.", "CN", "CN", "🇨🇳"),
+                it("ZZYZX QWRTP", "", "CN")])
+    items = [dict(x) for x in items]
+    st = ao.apply(items)
+    names = [x["aName"] for x in items]
+    check(names[:3] == ["LG에너지솔루션"] * 3 and items[1]["aCountry"] == "KR"
+          and items[2]["aFlag"] == "🇰🇷",
+          f"한글·가나·중국 법인 영문 표기를 큐레이션 대표명으로 합친다 (받은 값 {names[:3]})")
+    check(len(set(names[3:6])) == 1 and items[3]["aCountry"] == "JP",
+          f"TDK株式会社 / TDK CORPORATION / TDK Corporation 을 한 이름으로 합친다 "
+          f"(받은 값 {names[3:6]})")
+    check(not any(ch in names[3] for ch in "株式会社"),
+          "합친 이름은 읽기 쉬운 라틴 표기를 쓴다 (가나·한자 표기보다 앞세운다)")
+    check(items[6]["aCountry"] == "US" and items[7]["aCountry"] == "US",
+          "서지상세로 확인된 국적(US)이 이름 추정(상하이→CN)보다 이긴다 "
+          f"(받은 값 {items[6]['aCountry']}, 같은 이름의 미상 건 {items[7]['aCountry']})")
+    check(items[9]["aCountry"] == "" and items[9]["aName"] == "NORTHEASTERN UNIVERSITY",
+          "나라마다 따로 있는 이름은 국적도 이름도 옮기지 않는다 "
+          f"(받은 값 {items[9]['aName']!r}/{items[9]['aCountry']!r})")
+    check(items[-2]["aCountry"] == "CN" and items[-2]["aName"] == "LG NEW ENERGY LTD.",
+          "서지상세 국적이 별칭표와 다르면 국적도 이름도 그대로 둔다 (현지 법인일 수 있다) "
+          f"(받은 값 {items[-2]['aName']!r}/{items[-2]['aCountry']!r})")
+    check(items[-1]["aCountry"] == "" and st.get("unknown") == 2,
+          f"근거가 없으면 미상으로 둔다 (미상 {st.get('unknown')}건)")
+    check(st.get("names", 0) >= 3 and "audit" in st,
+          f"추정한 출원인 수와 규칙별 정확도를 돌려준다 ({st.get('names')}곳)")
+    check(st["audit"].get("match", [0, 0])[1] >= 1,
+          "정확도는 국적을 아는 항목에 규칙을 걸어 잰다 (자기 표기는 빼고)")
+
+    # _patent_feed 에 실제로 걸리는가 — 저장된 주별 자료에서 화면 항목까지.
+    def pat(name, office, country="", no="1"):
+        return {"applicant": name, "assignee": name, "office": office,
+                "country": country, "number": office + no, "title": "t",
+                "pub_date": "2026-11-01", "cpc": ["Y04S10/00"]}
+    weeks = {"2026-11-23": {"patents": [
+        pat("LG에너지솔루션", "KR", "KR", "1"),
+        pat("エルジー エナジー ソリューション リミテッド", "JP", "", "2"),
+        pat("旺▲夕▼科技股▲分▼有限公司", "JP", "", "3"),
+        pat("SHANGHAI FOO TECHNOLOGY CO., LTD.", "CN", "", "4"),
+        pat("GUANGZHOU BAR CO., LTD.", "CN", "", "5"),
+        pat("HYUNDAI MOTOR COMPANY", "CN", "", "6"),
+    ]}}
+    # 서지상세(가상): 상하이 이름이지만 US, 현대자동차 표기지만 US(현지 법인이라 치자).
+    # 둘 다 이름 규칙(지명 → CN, 별칭 → KR)과 다른 답이라 우선순위가 깨지면 드러난다.
+    feed = _sr._patent_feed(weeks, {"origins": {"SHANGHAI FOO TECHNOLOGY CO., LTD.": "US",
+                                                "HYUNDAI MOTOR COMPANY": "US"}})
+    by = {x["number"]: x for x in feed["items"]}
+    check(by["JP2"]["aName"] == "LG에너지솔루션" and by["JP2"]["aCountry"] == "KR"
+          and by["JP2"].get("assignee") == "エルジー エナジー ソリューション リミテッド",
+          "화면 항목에서도 합쳐지고, 원래 표기는 툴팁(assignee)에 남는다")
+    check(by["CN4"]["aCountry"] == "US" and by["CN6"]["aCountry"] == "US",
+          f"화면 항목에서도 서지상세(stats.origins)가 이긴다 "
+          f"(받은 값 {by['CN4']['aCountry']}·{by['CN6']['aCountry']})")
+    check(by["CN5"]["aCountry"] == "CN", "화면 항목에 이름 추정이 걸린다")
+    check("▲" not in json.dumps(feed["items"], ensure_ascii=False),
+          "화면 항목에 ▲▼ 가 남지 않는다 (대표명·원문 둘 다)")
+    # 旺矽科技股份有限公司 은 지명이 없어 대륙·대만이 갈리지 않으므로 남는 게 맞다.
+    check(feed.get("originsGuessed", 0) == 2 and feed.get("originsBlocked") == 1,
+          f"추정한 곳은 '채울 수 없는 곳'에서 빠지고 못 정한 곳만 남는다 "
+          f"(추정 {feed.get('originsGuessed')} · 남은 {feed.get('originsBlocked')})")
+
+    # 안내문 — 실제로 실행해 숫자가 들어가는지 본다.
+    js = _sr._JS
+    if not shutil.which("node"):
+        check(True, "(node 없음 — 안내문 실행 검사는 건너뛴다)")
+        return
+    a, b = js.find("function originNote("), js.find("// 출원인 집계(표본 내 건수")
+    check(0 <= a < b, "안내문 함수를 떼어낼 수 있다")
+    if not 0 <= a < b:
+        return
+
+    def note(p, unknown):
+        prog = (js[a:b] + "\nconst FEED={patents:" + json.dumps(p) + "};\n"
+                + f"console.log(JSON.stringify(originNote({unknown})));")
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(prog)
+            path = f.name
+        try:
+            out = subprocess.run(["node", path], capture_output=True, text=True,
+                                 timeout=30)
+        finally:
+            __import__("os").unlink(path)
+        return json.loads(out.stdout) if out.returncode == 0 else "ERR " + out.stderr
+
+    s1 = note({"originsFilled": 3665, "originsBlocked": 969, "originsGuessed": 11925,
+               "originAudit": {"alias": [500, 500], "match": [90, 100],
+                               "pinyin": [9, 10]}}, 972)
+    check("11,925곳은 이름으로 추정" in s1,
+          f"안내문이 이름으로 추정한 곳의 수를 밝힌다 ({s1[:60]}…)")
+    check("110건 중 99건(90.0%)" in s1 and "10건 중 9건" in s1,
+          "정확도는 별칭표를 빼고 센다 (별칭은 수집 때 붙인 국적이라 언제나 맞는다)")
+    check("969곳은 국적 미상" in s1 and "나머지 3곳" in s1,
+          "이름으로도 못 정한 곳과 아직 채우는 중인 곳을 갈라 말한다")
+    check("공개국으로 대신 채우지는 않습니다" in s1 and "이름 추정은 그것과 다릅니다" in s1,
+          "'공개국으로 채우지 않는다'는 원칙과 이번 방식이 어떻게 다른지 함께 적는다")
+    s0 = note({"originsFilled": 10, "originsBlocked": 5, "originsGuessed": 0}, 7)
+    check("이름으로 추정" not in s0 and "이름 추정은" not in s0 and "5곳은 국적 미상" in s0,
+          "추정한 곳이 없으면 그 말을 하지 않는다")
+
+
 def _slim_home_checks() -> None:
     """홈은 가벼운 사본으로 그리고, 나머지 목록은 필요할 때만 받는가.
 
@@ -3116,6 +3328,7 @@ def main() -> int:
     _health_gate_checks()
     _backfill_checks()
     _slim_home_checks()
+    _name_origin_checks()
 
     print(f"\n{'실패 ' + str(len(FAILS)) + '건' if FAILS else '전부 통과'}")
     return 1 if FAILS else 0

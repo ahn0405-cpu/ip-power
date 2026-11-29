@@ -43,6 +43,7 @@ import patent_config as pcfg
 import insights as _insights
 import ip_guide
 import favicon as _favicon
+import applicant_origin as _origin
 
 KST = timezone(timedelta(hours=9))
 
@@ -63,51 +64,9 @@ _SUFFIX_KEYS = ["주식회사", "유한회사", "coltd", "co", "ltd", "limited",
                 "corp", "corporation", "llc", "gmbh", "company", "plc", "sa",
                 "nv", "ag", "holdings", "kk", "ep", "lp"]
 
-# (대표명, 국적 ISO2, [별칭 키...])
-_ALIAS_RAW = [
-    ("삼성전자", "KR", ["삼성전자", "samsungelectronics", "samsungelec"]),
-    ("삼성SDI", "KR", ["삼성sdi", "samsungsdi"]),
-    ("삼성전기", "KR", ["삼성전기", "samsungelectromechanics"]),
-    ("삼성디스플레이", "KR", ["삼성디스플레이", "samsungdisplay"]),
-    ("SK하이닉스", "KR", ["sk하이닉스", "skhynix"]),
-    ("SK온", "KR", ["sk온", "skon"]),
-    ("LG에너지솔루션", "KR", ["lg에너지솔루션", "lgenergysolution"]),
-    ("LG전자", "KR", ["lg전자", "lgelectronics"]),
-    ("LG화학", "KR", ["lg화학", "lgchem"]),
-    ("LG디스플레이", "KR", ["lg디스플레이", "lgdisplay"]),
-    ("현대자동차", "KR", ["현대자동차", "hyundaimotor", "hyundaimotorcompany"]),
-    ("기아", "KR", ["기아", "기아자동차", "kia", "kiamotors"]),
-    ("현대모비스", "KR", ["현대모비스", "hyundaimobis"]),
-    ("현대일렉트릭", "KR", ["현대일렉트릭", "hyundaielectric"]),
-    ("한국전력공사", "KR", ["한국전력공사", "한국전력", "kepco", "koreaelectricpower"]),
-    ("한국수력원자력", "KR", ["한국수력원자력", "khnp", "koreahydronuclearpower"]),
-    ("한국전기연구원", "KR", ["한국전기연구원", "keri"]),
-    ("한국에너지기술연구원", "KR", ["한국에너지기술연구원", "kier"]),
-    ("한국전자통신연구원", "KR", ["한국전자통신연구원", "etri"]),
-    ("LS일렉트릭", "KR", ["ls일렉트릭", "lselectric"]),
-    ("LS전선", "KR", ["ls전선", "lscable", "lscns"]),
-    ("효성중공업", "KR", ["효성중공업", "hyosungheavyindustries"]),
-    ("두산에너빌리티", "KR", ["두산에너빌리티", "doosanenerbility", "두산중공업", "doosanheavyindustries"]),
-    ("포스코", "KR", ["포스코", "posco", "포스코홀딩스"]),
-    ("한화솔루션", "KR", ["한화솔루션", "hanwhasolutions"]),
-    ("Qualcomm", "US", ["qualcomm"]),
-    ("Intel", "US", ["intel"]),
-    ("Micron", "US", ["micron", "microntechnology"]),
-    ("Applied Materials", "US", ["appliedmaterials"]),
-    ("General Electric", "US", ["generalelectric"]),
-    ("Tesla", "US", ["tesla"]),
-    ("Google", "US", ["google"]),
-    ("Apple", "US", ["apple"]),
-    ("Westinghouse", "US", ["westinghouse", "westinghouseelectric"]),
-    ("TSMC", "TW", ["tsmc", "taiwansemiconductormanufacturing"]),
-    ("Siemens", "DE", ["siemens"]),
-    ("Bosch", "DE", ["bosch", "robertbosch"]),
-    ("Panasonic", "JP", ["panasonic"]),
-    ("Toyota", "JP", ["toyota", "toyotamotor"]),
-    ("Sony", "JP", ["sony"]),
-    ("CATL", "CN", ["catl", "contemporaryamperextechnology"]),
-    ("BYD", "CN", ["byd"]),
-]
+# (대표명, 국적 ISO2, [별칭 키...]) — 표는 applicant_origin 에 있다. 표기 합치기
+# (그쪽)와 옛 자료의 정규화(_canon_assignee, 이쪽)가 같은 표를 보게 한 곳에 둔다.
+_ALIAS_RAW = _origin.ALIAS_RAW
 _ALIASES = {a: canon for canon, _co, al in _ALIAS_RAW for a in al}
 _CANON_CO = {canon: co for canon, co, _al in _ALIAS_RAW}
 _HANGUL = re.compile(r"[가-힣]")
@@ -435,7 +394,9 @@ def _patent_feed(patent_weeks: dict[str, dict], stats: dict | None = None) -> di
             flag = p.get("flag") or pcfg.flag_of(region)
             # 페이로드 절약: 원문 assignee 는 정규화명(aName)과 다를 때만, snippet 은
             # 있을 때만 담는다. cpc 는 카드에 분류 근거로 보여주므로 상위 3개만.
-            raw = _plain(p.get("assignee", ""))
+            # 일본 공보의 ▲▼ 표기는 원문 쪽도 걷는다 — 대표명(aName)만 걷으면 둘이
+            # 달라져 툴팁에 같은 이름이 한 번 더 실린다.
+            raw = _origin.clean_name(_plain(p.get("assignee", "")))
             fix = _reassign(raw, aname)     # 자회사 문서를 모회사 밑에 두지 않는다
             if ap:
                 q_all[ap] = q_all.get(ap, 0) + 1
@@ -516,6 +477,19 @@ def _patent_feed(patent_weeks: dict[str, dict], stats: dict | None = None) -> di
         totals[name] = max(n_own, round(raw_total * n_own / n_all))
         adjusted[name] = {"raw": raw_total, "kept": n_own, "of": n_all}
 
+    # ── 출원인 이름 정규화 · 이름으로 국적 추정 (applicant_origin) ──
+    # 위 루프에서 서지상세(stats.origins)로 확인된 국적을 덮어쓴 **뒤에** 건다 —
+    # 이 단계는 aCountry 가 빈 항목만 채우므로 서지상세가 항상 이긴다.
+    # 항목마다 따로가 아니라 전체를 한 번에 보는 이유: '이름 맞추기'와 '표기
+    # 합치기'는 국적을 아는 **다른 항목들**의 표가 있어야 한다.
+    # 표기를 합치면 원문 이름이 aName 에서 사라지므로, 원문을 따로 싣지 않던
+    # 항목(assignee == aName 이라 생략했던 것)은 합치기 전 이름을 남겨 둔다.
+    before = [it.get("aName") or "" for it in items]
+    guessed = _origin.apply(items)
+    for it, nm in zip(items, before):
+        if nm and it.get("aName") != nm and "assignee" not in it:
+            it["assignee"] = nm
+
     # 국적을 '아직 못 채운 곳' 과 '원본에 없어 못 채우는 곳' 을 나눠 센다.
     # 실측(2026-08-25): 출원인 국적은 **미국·유럽 공보에만** 실려 있다. 중국 공보
     # 응답 전문을 받아 보니 태그는 있는데 값이 빈칸이었다(주소도 발명자 국적도
@@ -555,7 +529,13 @@ def _patent_feed(patent_weeks: dict[str, dict], stats: dict | None = None) -> di
         # 밝히는 데 쓴다 — 며칠에 걸쳐 채우는 동안 진행 상황이 보여야 한다.
         "originsFilled": len(origins),
         # 중국·일본 공보에만 나오는 출원인 — 원본에 국적 칸이 비어 있어 못 채운다.
+        # (이름으로도 못 정한 것만 남는다 — 아래 originsGuessed 를 뺀 나머지)
         "originsBlocked": origins_blocked,
+        # 이름으로 국적을 추정한 출원인 수와, 국적을 이미 아는 항목에 같은 규칙을
+        # 걸어 잰 규칙별 [맞음, 걸림]. 화면이 '몇 곳을 어떻게 추정했고 얼마나
+        # 맞는지'를 밝히는 데 쓴다.
+        "originsGuessed": guessed.get("names", 0),
+        "originAudit": guessed.get("audit", {}),
         "offices": [{"code": o["code"], "emoji": o["emoji"], "name": o["name"]}
                     for o in pcfg.OFFICES],
         # 카드·안내문의 "최근 N일" 문구가 설정과 어긋나지 않게 값으로 넘긴다.
@@ -3226,22 +3206,52 @@ function regionSplit(ranked){
 // 없어 채울 수 없는 것이다. 뭉뚱그려 '채우는 중' 이라고 하면 영영 안 오는 것을
 // 기다리게 만든다.
 function originNote(unknown){
-  const done = (FEED.patents.originsFilled||0);
-  const blocked = (FEED.patents.originsBlocked||0);
+  const P = FEED.patents;
+  const done = (P.originsFilled||0);
+  const blocked = (P.originsBlocked||0);
+  const guessed = (P.originsGuessed||0);
   const left = Math.max(0, unknown - blocked);
   let s = '해외 공보 목록에는 출원인 국적 칸이 없어, 문헌마다 있는 서지상세를 '
     + '출원인당 한 번씩 조회해 채웁니다';
   s += done? ' — 지금까지 '+done.toLocaleString()+'곳을 확인했습니다.'
            : ' (아직 시작 단계입니다).';
+  s += ' 다만 출원인 국적이 실려 있는 것은 미국·유럽 공보뿐입니다. 중국·일본 '
+    + '공보에는 그 칸이 원본부터 비어 있어(응답 전문을 받아 확인했습니다) 이 방법으로는 '
+    + '채울 수 없습니다.';
+  if(guessed){
+    s += ' 그래서 그쪽 출원인 중 '+guessed.toLocaleString()+'곳은 이름으로 추정했습니다'
+      + ' — 국적을 아는 같은 이름(표기만 다른 것 포함), 일본 법인 표기(株式会社 등), '
+      + '이름 속 중국·대만 지명과 기관명, 병음 표기 순으로 봅니다.' + originAuditText();
+  }
   if(blocked)
-    s += ' 다만 출원인 국적이 실려 있는 것은 미국·유럽 공보뿐입니다. 중국·일본 '
-      + '공보에는 그 칸이 원본부터 비어 있어(응답 전문을 받아 확인했습니다) '
-      + blocked.toLocaleString()+'곳은 이 방법으로 채울 수 없습니다'
-      + (left? ' (나머지 '+left.toLocaleString()+'곳은 채우는 중입니다).' : '.');
+    s += ' 이름으로도 정하지 못한 '+blocked.toLocaleString()+'곳은 국적 미상으로 둡니다'
+      + (left? ' (나머지 '+left.toLocaleString()+'곳은 서지상세로 채우는 중입니다).' : '.');
+  else if(left)
+    s += ' 나머지 '+left.toLocaleString()+'곳은 서지상세로 채우는 중입니다.';
   s += ' 공개국으로 대신 채우지는 않습니다 — 미국에만 공개한 출원인 99곳을 실제로 '
     + '대조해 보니 미국 기업은 34%뿐이었고, 유럽은 57%였습니다. 셋 중 둘이 틀리는 '
     + '추정이라 쓰지 않습니다.';
+  if(guessed)
+    s += ' 이름 추정은 그것과 다릅니다. 어느 나라 공보에 냈는지가 아니라 이름 안에 든 '
+      + '표기를 근거로 하고, 공개국은 규칙을 걸 범위(중국 공보의 영문 이름 등)를 좁히는 '
+      + '데만 씁니다.';
   return s;
+}
+// 이름 추정의 정확도 — 국적을 이미 아는 항목에 같은 규칙을 걸어 잰 값(빌드마다 다시 잰다).
+// 별칭표는 빼고 센다: 큐레이션 출원인은 수집할 때 그 표로 국적을 붙였으므로, 같은
+// 표로 맞춰 보면 언제나 맞는다 — 정확도라 부를 수 없다.
+function originAuditText(){
+  const A = FEED.patents.originAudit||{};
+  let ok=0, n=0;
+  Object.keys(A).forEach(r=>{ if(r==='alias') return; ok+=A[r][0]; n+=A[r][1]; });
+  if(!n) return '';
+  const pct = v=>(Math.floor(v*1000)/10).toFixed(1)+'%';
+  let s = ' 국적을 이미 아는 항목에 같은 규칙을 걸어 보니 '+n.toLocaleString()+'건 중 '
+    + ok.toLocaleString()+'건('+pct(ok/n)+')이 맞았습니다';
+  const py = A.pinyin;
+  if(py && py[1]) s += ' (병음 규칙만 따로 보면 '+py[1].toLocaleString()+'건 중 '
+    + py[0].toLocaleString()+'건)';
+  return s + '.';
 }
 
 // 출원인 집계(표본 내 건수 + 분야 그리드), 건수 내림차순
@@ -3913,8 +3923,14 @@ function renderStats(list){
         + (nSampled? ' 사선 막대 '+nSampled+'곳은 목록에 표본만 저장돼 있습니다.' : '')
         // 이 표는 국적을 아는 곳만 담는다. 그 사실을 적지 않으면 빠진 곳이
         // '해당 나라에 없는 것'으로 읽힌다.
-        + (unknown? ' 국적 미확인 '+unknown.toLocaleString()
-            + '곳은 제외했습니다(매일 채우는 중) — 전체는 [전체]·[공개국별]로 보세요.' : '')
+        // 남은 미확인은 대부분 '원본에 국적 칸이 없고 이름으로도 못 정한 곳'이라
+        // '매일 채우는 중' 이라고만 쓰면 오지 않을 것을 기다리게 만든다(originNote 와 같은 이유).
+        + (unknown? ' 국적 미확인 '+unknown.toLocaleString()+'곳은 제외했습니다'
+            + ((FEED.patents.originsBlocked||0)
+                ? '(그중 '+(FEED.patents.originsBlocked).toLocaleString()
+                  + '곳은 원본에 국적 칸이 없고 이름으로도 정하지 못한 곳)'
+                : '(매일 채우는 중)')
+            + ' — 전체는 [전체]·[공개국별]로 보세요.' : '')
     : rankMode==='office'
       ? '<b>공개 특허청(시장)별</b> — 그 특허청에 많이 공개한 기업(국적 무관, 상위 5). '
         + (exactOffice? '실제 공개 건수 기준.' : '표본 기반 근사치(다음 수집부터 정확).')
