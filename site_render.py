@@ -486,9 +486,32 @@ def _patent_feed(patent_weeks: dict[str, dict], stats: dict | None = None) -> di
     # 항목(assignee == aName 이라 생략했던 것)은 합치기 전 이름을 남겨 둔다.
     before = [it.get("aName") or "" for it in items]
     guessed = _origin.apply(items)
+    dest: dict[str, set] = {}
     for it, nm in zip(items, before):
         if nm and it.get("aName") != nm and "assignee" not in it:
             it["assignee"] = nm
+        if nm:
+            dest.setdefault(nm, set()).add(it.get("aName") or "")
+    # 출원인별 총계·공개국별 건수도 합친 이름으로 옮긴다. 둘 다 원래 표기를 키로
+    # 쌓여 있어서(수집기가 '모은 문서를 원문 출원인명별로 센' 값), 그대로 두면 화면이
+    # 합친 이름으로 찾을 때 못 찾는다 — 실측: 표기 146개의 총계가 떨어져 나갔고
+    # 현대자동차(85+53+24)는 총계가 아예 없어 표본 수로 내려앉았다.
+    # 문서 하나는 원문 출원인명 하나에만 세어지므로 표기끼리 겹치지 않는다 → 더한다.
+    # 같은 원래 이름이 두 갈래로 나뉜 경우(국적이 갈려 일부만 합쳐짐)는 옮기지 않는다.
+    for old, news in dest.items():
+        if len(news) != 1:
+            continue
+        new = next(iter(news))
+        if not new or new == old:
+            continue
+        if old in totals:
+            totals[new] = totals.get(new, 0) + totals.pop(old)
+        if old in offices:
+            # 값은 stats 저장소의 dict 를 그대로 가리킨다 — 고쳐 쓰지 말고 새로 만든다.
+            got = dict(offices.get(new) or {})
+            for code, n in offices.pop(old).items():
+                got[code] = got.get(code, 0) + n
+            offices[new] = got
 
     # 국적을 '아직 못 채운 곳' 과 '원본에 없어 못 채우는 곳' 을 나눠 센다.
     # 실측(2026-08-25): 출원인 국적은 **미국·유럽 공보에만** 실려 있다. 중국 공보
@@ -2197,8 +2220,14 @@ function catScopeNote(){
 function kpiHTML(){
   const n=FEED.news, p=FEED.patents;
   const nL = n.perDay.length? n.perDay[n.perDay.length-1] : {x:'-',y:0};
+  // 홈은 나머지 목록을 받지 않는다(가벼운 사본으로 그린다). 그래서 items 를 세면
+  // 인라인분만 센다 — 실측: 뉴스 400(전체 9,857) · 특허 1,200(49,703) · 출원인
+  // 639곳 · 미상 22(16,091곳 · 미상 963). 통계 탭과 다른 숫자를 보였다.
+  // 특허는 전체를 담은 사본(homePatents)을, 뉴스는 전 기간 날짜별 건수를 센다.
+  const pAll = homePatents() || p.items;
+  const nAll = FULL? n.items.length : n.perDay.reduce((a,d)=>a+(d.y||0), 0);
   // 특허 요약 지표(출원인 수·국적 내역·최다 출원인)는 통계 탭까지 안 들어가도 보이게 홈에.
-  const ranked = p.items.length? _rankApplicants(p.items) : [];
+  const ranked = pAll.length? _rankApplicants(pAll) : [];
   const regCnt={}; ranked.forEach(r=>{ regCnt[r.region]=(regCnt[r.region]||0)+1; });
   const split = regionSplit(ranked), unknown = split.unknown;
   // 통계 탭과 같은 이유로 여기서도 '모른다'를 숨기지 않는다(renderStats 주석 참고).
@@ -2209,10 +2238,10 @@ function kpiHTML(){
   const top = ranked[0];
   const lookback = p.lookbackDays||90;
   return '<div class="homekpi">'
-    + tile('📰 뉴스 누적', n.items.length.toLocaleString()
+    + tile('📰 뉴스 누적', nAll.toLocaleString()
         + '<small>건 · 최근 '+esc(nL.x)+' '+nL.y+'건</small>',
         '수집을 시작한 뒤 쌓인 전체 기사 수입니다. Google 뉴스 RSS 를 매일 조회해 새 기사만 더합니다.')
-    + tile('📄 특허 누적', p.items.length.toLocaleString()
+    + tile('📄 특허 누적', pAll.length.toLocaleString()
         + (p.pubRange? '<small>건 · 공개 '+esc(p.pubRange.from)+' ~ '+esc(p.pubRange.to)+'</small>':'건'),
         '아카이브에 저장된 특허 문헌 수입니다. 매주 최근 '+lookback+'일 공개분을 조회해 새 것만 더하며, '
         + '출원인당 저장 상한이 있어 대형 출원인은 전수가 아니라 표본입니다.')
@@ -3258,9 +3287,22 @@ function originAuditText(){
 function _rankApplicants(list){
   const T=FEED.patents.totals||{};
   const byA={};
+  // 출원인의 국적은 그 출원인 항목들 중 **가장 많은 값**으로 정한다(미상도 한 값으로
+  // 센다, 동률이면 아는 쪽). 예전에는 처음 본 항목을 따랐는데, 홈(가벼운 사본)과
+  // 다 받은 목록은 항목 순서가 달라 같은 출원인이 한쪽에선 미상, 한쪽에선 일본으로
+  // 잡혔다 — 실측: 홈 미상 964 · 통계 탭 963. 항목들이 갈리는 곳은 이름만 같고 나라가
+  // 다른 곳(NORTHEASTERN UNIVERSITY: 미국 1건 · 미상 27건)이라, 다수 쪽이 정직하다.
   list.forEach(it=>{ const nm=it.aName||'(미상)';
-    const o=byA[nm]||(byA[nm]={cnt:0, flag:it.aFlag||'', region:it.aCountry||'', grid:{}});
-    o.cnt++; o.grid[it.category]=(o.grid[it.category]||0)+1; if(!o.flag)o.flag=it.aFlag||''; });
+    const o=byA[nm]||(byA[nm]={cnt:0, grid:{}, regs:{}, flags:{}});
+    const rg=it.aCountry||'';
+    o.cnt++; o.grid[it.category]=(o.grid[it.category]||0)+1;
+    o.regs[rg]=(o.regs[rg]||0)+1;
+    if(it.aFlag){ const f=o.flags[rg]||(o.flags[rg]={}); f[it.aFlag]=(f[it.aFlag]||0)+1; } });
+  const _most = m => Object.keys(m).sort((a,b)=> m[b]-m[a] || (b?1:0)-(a?1:0) || (a<b?-1:a>b?1:0))[0];
+  Object.keys(byA).forEach(nm=>{ const o=byA[nm];
+    o.region=_most(o.regs)||'';
+    const fs=o.flags[o.region]||{}; o.flag=_most(fs)||'';
+    delete o.regs; delete o.flags; });
   const CAP = FEED.patents.perApplicantLimit || 0;
   return Object.keys(byA).map(nm=>{
     const o=Object.assign({name:nm}, byA[nm]);

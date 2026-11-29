@@ -2781,8 +2781,22 @@ def _name_origin_checks() -> None:
     ]}}
     # 서지상세(가상): 상하이 이름이지만 US, 현대자동차 표기지만 US(현지 법인이라 치자).
     # 둘 다 이름 규칙(지명 → CN, 별칭 → KR)과 다른 답이라 우선순위가 깨지면 드러난다.
-    feed = _sr._patent_feed(weeks, {"origins": {"SHANGHAI FOO TECHNOLOGY CO., LTD.": "US",
-                                                "HYUNDAI MOTOR COMPANY": "US"}})
+    kana = "エルジー エナジー ソリューション リミテッド"
+    stats_in = {"origins": {"SHANGHAI FOO TECHNOLOGY CO., LTD.": "US",
+                            "HYUNDAI MOTOR COMPANY": "US"},
+                "totals": {"LG에너지솔루션": 5, kana: 3},
+                "offices": {"LG에너지솔루션": {"KR": 5}, kana: {"JP": 3}}}
+    snap = json.dumps(stats_in, sort_keys=True)
+    feed = _sr._patent_feed(weeks, stats_in)
+    # 총계·공개국별 건수는 원래 표기를 키로 쌓여 있다. 이름만 합치고 이것을 안 옮기면
+    # 화면이 합친 이름으로 찾다가 못 찾아 표본 수로 내려앉는다(실측: 표기 146개).
+    check(feed["totals"].get("LG에너지솔루션") == 8 and kana not in feed["totals"],
+          f"총계도 합친 이름으로 옮겨 더한다 (받은 값 {feed['totals']})")
+    check(feed["officeCounts"].get("LG에너지솔루션") == {"KR": 5, "JP": 3}
+          and kana not in feed["officeCounts"],
+          f"공개국별 건수도 합친 이름으로 옮겨 더한다 (받은 값 {feed['officeCounts']})")
+    check(json.dumps(stats_in, sort_keys=True) == snap,
+          "옮기면서 stats 저장소(빌드가 다시 저장하는 값)를 고쳐 쓰지 않는다")
     by = {x["number"]: x for x in feed["items"]}
     check(by["JP2"]["aName"] == "LG에너지솔루션" and by["JP2"]["aCountry"] == "KR"
           and by["JP2"].get("assignee") == "エルジー エナジー ソリューション リミテッド",
@@ -2892,7 +2906,7 @@ def _slim_home_checks() -> None:
                 return js[i:k + 1]
         return ""
 
-    seen, todo, fields = set(), ["matrixHomeHTML", "krHomeHTML"], set()
+    seen, todo, fields = set(), ["matrixHomeHTML", "krHomeHTML", "kpiHTML"], set()
     while todo:
         f = todo.pop()
         if f in seen:
@@ -2920,6 +2934,78 @@ def _slim_home_checks() -> None:
           "홈 밖으로 가면 render() 가 나머지 목록을 받기 시작한다")
     check("delete FEED.patents.slim" in body("hydrate"),
           "다 받은 뒤에는 사본을 버린다 (같은 자료를 두 벌 들고 있지 않는다)")
+
+    # (4) 홈 위쪽 숫자 타일도 전체를 센다. 홈은 나머지를 받지 않으므로 items 를
+    #     세면 인라인분만 센다 — 실측: 뉴스 400(전체 9,857)·특허 1,200(49,703)·
+    #     출원인 639곳·미상 22(16,091곳·미상 963). 통계 탭과 숫자가 달랐다.
+    #     인라인 목록을 일부러 사본보다 작게 두고 실제로 그려 본다.
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+    if not shutil.which("node"):
+        check(True, "(node 없음 — 홈 숫자 타일 실행 검사는 건너뛴다)")
+        return
+    fns = ["kpiHTML", "homePatents", "_rankApplicants", "regionSplit",
+           "originNote", "originAuditText"]
+    src = "\n".join(body(f) for f in fns)
+    feed = {
+        "news": {"perDay": [{"x": "d1", "y": 30}, {"x": "d2", "y": 40}],
+                 "items": [{"title": "a"}, {"title": "b"}]},
+        "patents": {
+            "items": [{"aName": "A", "aCountry": "KR", "aFlag": "KR", "category": "x"}],
+            # E 는 항목끼리 국적이 갈린다(일본 1 · 미상 2). 사본에선 일본이 먼저,
+            # 다 받은 목록에선 미상이 먼저 나온다 — 순서로 정하면 둘이 달라진다.
+            "slim": {"apps": [["A", "KR", "KR"], ["B", "", ""], ["C", "US", "US"],
+                              ["D", "", ""], ["E", "JP", "JP"], ["E", "", ""]],
+                     "cats": ["x"], "offices": ["CN"],
+                     "rows": [[0, 0, 0, 3], [1, 0, 0, 2], [2, 0, 0, 5], [3, 0, 0, 1],
+                              [4, 0, 0, 1], [5, 0, 0, 2]]},
+            "countries": [{"code": "KR", "emoji": "KR"}, {"code": "US", "emoji": "US"}],
+            "totals": {}, "lookbackDays": 90, "originsBlocked": 2},
+    }
+    stubs = ("const esc=s=>String(s==null?'':s); const flg=e=>e||'';\n"
+             "const tile=(k,v,t)=>'<T k=\"'+k+'\">'+v+'</T>';\n"
+             "const catScopeText=()=>'', catScopeNote=()=>'';\n"
+             "let _slimCache=null;\n")
+
+    def kpi(full: bool) -> str:
+        f = json.loads(json.dumps(feed))
+        if full:        # 다 받은 뒤 — 사본은 버리고 전체 목록이 items 에 있다
+            sl = f["patents"].pop("slim")
+            f["patents"]["items"] = [
+                {"aName": sl["apps"][r[0]][0], "aCountry": sl["apps"][r[0]][1],
+                 "aFlag": sl["apps"][r[0]][2], "category": "x"}
+                for r in sl["rows"] for _ in range(r[3])][::-1]
+            f["news"]["items"] = [{"title": str(i)} for i in range(70)]
+        prog = (stubs + f"let FULL={'true' if full else 'false'};\n"
+                + "const FEED=" + json.dumps(f) + ";\n" + src
+                + "\nconsole.log(JSON.stringify(kpiHTML()));")
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False,
+                                         encoding="utf-8") as fh:
+            fh.write(prog)
+            path = fh.name
+        try:
+            out = subprocess.run(["node", path], capture_output=True, text=True,
+                                 timeout=30)
+        finally:
+            __import__("os").unlink(path)
+        return json.loads(out.stdout) if out.returncode == 0 else "ERR " + out.stderr[:200]
+
+    def val(html: str, key: str) -> str:
+        m = re.search(r'<T k="[^"]*' + key + r'">([\d,]*)', html)
+        return m.group(1).strip() if m else ""
+
+    for full in (False, True):
+        h = kpi(full)
+        when = "다 받은 뒤" if full else "홈(사본만)"
+        check(val(h, "뉴스 누적") == "70" and val(h, "특허 누적") == "14",
+              f"{when}: 뉴스·특허 누적은 전체를 센다 "
+              f"(받은 값 뉴스 {val(h, '뉴스 누적')!r} · 특허 {val(h, '특허 누적')!r})")
+        check(val(h, "분석 출원인") == "5" and "미상 3" in h,
+              f"{when}: 분석 출원인과 미상 수는 전체 출원인 기준이고, 항목끼리 국적이 "
+              f"갈리는 출원인은 순서와 상관없이 다수 쪽(미상)으로 센다 "
+              f"(받은 값 {val(h, '분석 출원인')!r}, 미상 3 {'있음' if '미상 3' in h else '없음'})")
 
 
 def _backfill_checks() -> None:
