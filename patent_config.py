@@ -71,7 +71,6 @@ def flag_of(cc: str) -> str:
 # ── 공개 특허청(시장) ─────────────────────────────────────────────
 # "어느 시장에 출원했나" 축. 출원인 국적(REGIONS)과는 다른 개념이며, 같은 발명이
 # 여러 특허청에 공개되므로 특허청별 합계는 출원인 총계를 넘을 수 있다.
-# OPS CQL: pn any "<코드>" (프로브로 실측 확인)
 OFFICES = [
     {"code": "US", "emoji": "🇺🇸", "name": "미국"},
     {"code": "KR", "emoji": "🇰🇷", "name": "한국"},
@@ -81,48 +80,21 @@ OFFICES = [
     {"code": "WO", "emoji": "🌐", "name": "PCT 국제"},
 ]
 
-# ── 수집(EPO OPS) ────────────────────────────────────────────────
-# 출원인마다 '최근 N일 발행 + 전력 CPC' 특허를 한 번에 받아 CPC로 분야를 분류한다.
-# (무키 시절의 출원인×분야 개별 조회가 아니라 출원인당 1~2요청 → 회전 불필요)
-OPS_KEY = os.getenv("OPS_KEY", "")
-OPS_SECRET = os.getenv("OPS_SECRET", "")
-# 출원인당 최대 수집. 50 → 30 으로 낮췄다. 실측(8/3) 상 쿼터에 걸리기 전까지
-# 24곳밖에 못 돌았는데, 상한이 낮으면 같은 쿼터로 더 많은 출원인에 닿는다
-# (24곳 × 50 ≈ 40곳 × 30). 표본이 작아지면 분야 구성비 추정이 거칠어지지만,
-# 규모는 표본이 아니라 OPS 총계에서 오므로(경쟁 구도 지표) 영향이 제한적이다.
+# ── 수집 공통 ────────────────────────────────────────────────────
+# (EPO OPS 백엔드 전용 설정 — 키·요청 간격·시작점 회전·공개국 배치·KR 전용 수집 —
+#  은 2026-11-29 에 백엔드와 함께 지웠다. 근거와 실측 기록은 git 기록에 있다.)
+# 출원인당 표본 상한과 KR 상한은 수집이 아니라 **화면 문구**(표본 안내)가 읽는다.
 PER_APPLICANT_LIMIT = int(os.getenv("PATENT_PER_APPLICANT", "30"))
 LOOKBACK_DAYS = int(os.getenv("PATENT_LOOKBACK_DAYS", "90"))        # 최근 N일 발행분
 REQUEST_TIMEOUT = int(os.getenv("PATENT_TIMEOUT", "40"))
-REQUEST_DELAY = float(os.getenv("PATENT_REQ_DELAY", "0.4"))         # OPS 쿼터 배려
 MOCK_MODE = os.getenv("PATENT_MOCK", ncfg.MOCK_MODE)                # auto | on | off
-# 주간 수집의 시작점 회전 폭(출원인 수). 목록을 늘 같은 순서로 돌면 쿼터(403)가
-# 나는 지점이 매주 같아 뒤쪽이 영구히 굶는다 — 실측: 8/3 실행은 39번(중국 끝)에서
-# 끊겨 일본·유럽 25곳이 통째로 빠졌고, 세 주 내내 같은 자리에서 끊겼다. 한 실행이
-# 소화하는 양(24~28곳)만큼 매주 시작점을 옮기면 3주에 한 바퀴가 돈다.
-COLLECT_ROTATE = int(os.getenv("PATENT_COLLECT_ROTATE", "24"))
-# 출원인×특허청 정확 집계(공개국별 랭킹). 전 출원인을 한 번에 돌리면 OPS 무료 쿼터를
-# 넘어 403 이 나고 본 수집까지 망친다(실측) → **매일 뉴스 실행에 얹어** 일부만 돌리고
-# data/patents/stats.json 에 병합해 누적한다. 8곳/일이면 31곳을 4일에 한 바퀴 돈다
-# (요청량 = 8 × (1 총계 + 6 특허청) = 56/일).
-OFFICE_COUNTS = os.getenv("PATENT_OFFICE_COUNTS", "on") != "off"
-OFFICE_BATCH = int(os.getenv("PATENT_OFFICE_BATCH", "11"))  # 한 실행에서 처리할 출원인 수
-# (출원인이 40→65곳으로 늘며 8곳/일이면 한 바퀴에 8일이 걸린다. 11곳/일이면 6일.)
-# 집계는 '있으면 좋은' 부가 정보다. OPS 가 느려도 매일 도는 뉴스 배포를 붙잡으면 안 되므로
-# 전체 소요에 상한을 두고, 넘으면 그 자리에서 접고 다음 날 이어서 채운다.
-OFFICE_BUDGET = float(os.getenv("PATENT_OFFICE_BUDGET", "180"))   # 초
-OFFICE_TIMEOUT = int(os.getenv("PATENT_OFFICE_TIMEOUT", "15"))    # 집계 요청 1건 타임아웃(초)
-# 해외 출원인의 '국내(KR) 공개' 전용 수집.
-# 본 수집은 출원인당 상한(PER_APPLICANT_LIMIT) 안에서 최신순이라 KR 공개가 뒤로 밀려난다 — 실측으로
-# CATL 은 집계상 KR 60건인데 표본에는 0건이었다. 해외 출원인이 한국에 낸 건 그들이
-# 한국 시장에서 지킬 값어치가 있다고 본 기술이라 따로 한 번 더 훑는다(pn any "KR").
-KR_FOCUS = os.getenv("PATENT_KR_FOCUS", "on") != "off"
-KR_LIMIT = int(os.getenv("PATENT_KR_LIMIT", "15"))          # 해외 출원인당 최대 수집
-KR_BUDGET = float(os.getenv("PATENT_KR_BUDGET", "240"))     # 초, 넘으면 접고 다음 주에
+OFFICE_TIMEOUT = int(os.getenv("PATENT_OFFICE_TIMEOUT", "15"))    # CPC 보강 요청 1건 타임아웃(초)
+KR_LIMIT = int(os.getenv("PATENT_KR_LIMIT", "15"))          # 해외 출원인당 KR 표본 상한(화면 문구)
 
 # ── 주요 출원인(큐레이션) ────────────────────────────────────────
 # name: 표시명 / region: 그룹(미국·한국·중국·일본·유럽) / flag: 행 국기(국적)
-# q   : OPS pa= 검색어. 문자열 하나 또는 여러 표기의 목록(목록이면 OR 로 묶어 조회).
-# 편집 가능: 지역별로 자유롭게 추가/삭제(OPS 는 출원인당 1~2요청이라 여유 있음).
+# q   : 출원인 표기(별칭). 문자열 하나 또는 여러 표기의 목록 — KIPRIS 목록의 원문
+#       출원인명을 이 표에 맞춰 지역·국기를 붙이는 데 쓴다(patent_source_kipris._ALIAS).
 # ※ ✔ 는 실수집으로 결과가 확인된 곳.
 # ※ 2026-07-27 프로브로 전 출원인 검색어를 실측 확인했다. Dynapower·산일전기·제룡전기는
 #   '검색어가 틀린 것이 아니라'(각각 45·56·56건이 색인에 있음) 최근 90일 전력 CPC 공개가
@@ -382,7 +354,7 @@ KIPRIS_DELAY = float(os.getenv("KIPRIS_DELAY", "0.3"))
 #
 # 이 천장은 **프로세스마다** 걸린다. 자동 실행 둘(daily·weekly)은 concurrency
 # 그룹 power-news-pages 를 공유해 겹치지 않으므로 합쳐도 75 를 넘지 않는다.
-# 수동 프로브(probe-kipris·probe-foreign-fields)는 그룹 밖이니, 수집이 도는
+# 수동 프로브(probe-kipris)는 그룹 밖이니, 수집이 도는
 # 중에 손으로 돌리면 그만큼 더해진다는 점만 알아 두면 된다.
 #
 # 최대 건수(해외 국적 4,000 + 국내 4,000 + CPC 5,000 = 13,000)를 다 써도

@@ -63,14 +63,12 @@ jobs:
       # → 흔한 이름의 '길이'만 찍는다(값은 찍지 않는다).
       - name: 시크릿 이름 확인 (값은 찍지 않음)
         env:
-          CTRL: ${{ secrets.OPS_KEY }}          # 대조군 — 이미 잘 도는 시크릿
           A: ${{ secrets.KIPRIS_KEY }}
           B: ${{ secrets.KIPRISPLUS_KEY }}
           C: ${{ secrets.KIPRIS_API_KEY }}
           D: ${{ secrets.KIPRIS_ACCESS_KEY }}
           VA: ${{ vars.KIPRIS_KEY }}
         run: |
-          echo "[대조군] OPS_KEY: ${#CTRL}자  ← 0자면 시크릿 자체가 이 저장소에 안 붙은 것"
           echo "[Secrets 탭]"
           for n in A B C D; do v=$(eval echo \$$n); printf '  %s: %s자\n' "$n" "${#v}"; done
           echo "  A=KIPRIS_KEY B=KIPRISPLUS_KEY C=KIPRIS_API_KEY D=KIPRIS_ACCESS_KEY"

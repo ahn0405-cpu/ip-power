@@ -56,17 +56,11 @@ jobs:
           NEWS_PREV_DIR: _prev     # 이전 뉴스·특허 아카이브 로드
           NEWS_SITE_DIR: site      # 전체 사이트 재생성 대상
           PATENT_MOCK: "off"       # 특허 실데이터 강제 (러너는 외부망 정상)
-          # 수집 백엔드. 기본은 KIPRISplus(국내 공보).
-          # OPS 는 8/09·8/16·8/23 세 주 연속 401(Client credentials are invalid)로
-          # 실패해 특허 데이터가 8/03 에서 멈췄다. 자격이 되살아나면 ops 로 되돌린다.
-          PATENT_BACKEND: ${{ vars.PATENT_BACKEND || 'kipris' }}
           # 초기화는 **이 워크플로**에 둔다 — 여기만 --collect patents 라
           # 지우기와 다시 모으기가 한 실행에서 끝난다. 일간 실행에 두었더니
           # 지우기만 하고 안 채워서 사이트가 0건이 됐다(실측).
           PATENT_RESET: ${{ inputs.reset_patents }}
           KIPRIS_KEY: ${{ secrets.KIPRIS_KEY }}  # KIPRISplus 인증키
-          OPS_KEY: ${{ secrets.OPS_KEY }}        # EPO OPS 공식 API 자격(폴백용)
-          OPS_SECRET: ${{ secrets.OPS_SECRET }}
         run: python build_site.py --collect patents
 
       - name: gh-pages 로 배포 (사이트 = 브랜치 루트)

@@ -29,22 +29,14 @@ import news_config as ncfg
 import news_source
 import news_archive
 import patent_archive
-import patent_source
 import brief_archive
 import ip_guide
 import kipris_rate
 import site_render
 
-# 특허 수집 백엔드를 고른다. 두 모듈이 같은 계약(collect / collect_offices)을
-# 지키므로 site_render 는 어느 쪽이 돌았는지 알 필요가 없다.
-#   kipris — KIPRISplus 국내 공보 (기본)
-#   ops    — EPO OPS. 8/09·8/16·8/23 세 주 연속 401(Client credentials are
-#            invalid)로 실패했고 특허 데이터가 8/03 에서 멈췄다. 자격이 되살아나면
-#            PATENT_BACKEND=ops 로 되돌릴 수 있게 남겨 둔다.
-if os.getenv("PATENT_BACKEND", "kipris").lower() == "ops":
-    patent_backend = patent_source
-else:
-    import patent_source_kipris as patent_backend
+# 특허 수집은 KIPRISplus 하나다. EPO OPS 백엔드(patent_source.py)는 2026-08-09
+# 부터 자격 만료(401)로 쉬다가 2026-11-29 에 지웠다 — 되살리려면 git 기록에 있다.
+import patent_source_kipris as patent_backend
 
 
 def _load_brief(name: str = "brief.json") -> dict | None:

@@ -1,9 +1,9 @@
 """전력 특허 수집 — KIPRISplus(국내 공보) 기반.
 
-patent_source(EPO OPS) 와 **같은 계약**을 지킨다:
+build_site 가 부르는 계약:
     collect(today)         -> (목록, mock여부, {"totals":…, "offices":…})
     collect_offices(today)  -> {}  (아래 '특허청 축' 항목 참고)
-그래서 build_site·site_render 는 한 줄도 고치지 않고 백엔드만 바꿔 끼울 수 있다.
+(EPO OPS 백엔드도 같은 계약이었다. 2026-08 자격 만료 뒤 쉬다가 2026-11-29 에 지웠다.)
 
 OPS 와 결정적으로 다른 점 — 수집 축이 뒤집힌다
 --------------------------------------------------
@@ -33,6 +33,7 @@ CPC 와 IPC 가 같은 코드라 영향이 없다.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import re
 import time
@@ -503,11 +504,57 @@ def _add_foreign(today: datetime, items: list[dict],
     return items, stats
 
 
+# ── MOCK (키 없음·오프라인 미리보기) ────────────────────────────────
+# EPO OPS 백엔드(patent_source.py)에 있던 것을 그 모듈을 지우며(2026-11-29) 옮겼다.
+# 그쪽 출원인별 분야표는 옛 여덟 분야 키(grid·industry…)로 적혀 있어 지금 분야
+# (Y04S)와 맞지 않았고, 대부분 건너뛰어 모의 빌드가 특허를 4건만 만들었다 →
+# 출원인마다 지금 분야를 돌아가며 붙인다. 항목 모양은 그대로다.
+_MOCK_OFFICE = {"US": "US", "KR": "KR", "CN": "CN", "JP": "JP", "EU": "EP"}
+
+
+def _mock_collect(today: datetime) -> tuple[list[dict], dict]:
+    seed = int(hashlib.md5(today.strftime("%Y-%m-%d").encode()).hexdigest()[:8], 16)
+    cats = cfg.CATEGORIES
+    collected = []
+    for ai, ap in enumerate(cfg.APPLICANTS):
+        for fi in range(2):
+            cat = cats[(ai + fi * 3) % len(cats)]
+            days_ago = (seed + ai * 3 + fi * 5) % max(1, cfg.LOOKBACK_DAYS)
+            pub = (today - timedelta(days=days_ago)).strftime("%Y-%m-%d")
+            serial = 10000 + (seed + ai * 37 + fi * 101) % 90000
+            office = _MOCK_OFFICE.get(ap["region"], "US")
+            num = f"{office}{serial}A1"
+            collected.append({
+                "number": num,
+                "title": f"[{ap['name']}] {cat['name']} 관련 장치 및 방법",
+                "assignee": ap["name"], "inventor": "",
+                "pub_date": pub, "filing_date": None,
+                "snippet": "[샘플 데이터] 키 없음/오프라인 환경의 미리보기용 항목입니다.",
+                "office": office,
+                "cpc": list(cat.get("cpc", []))[:2],
+                "category": cat["key"], "applicant": ap["name"],
+                "country": ap["region"], "flag": ap["flag"],
+                # URL 은 저장/읽음 상태의 키라 항목마다 달라야 한다.
+                "url": "https://worldwide.espacenet.com/patent/search?q=" + num,
+            })
+    # MOCK 은 표본이 곧 전체이므로 총계·특허청 집계를 그대로 세어 만든다.
+    totals: dict[str, int] = {}
+    offices: dict[str, dict] = {}
+    for it in collected:
+        nm = it["applicant"]
+        totals[nm] = totals.get(nm, 0) + 1
+        per = offices.setdefault(nm, {})
+        per[it["office"]] = per.get(it["office"], 0) + 1
+    return collected, {"totals": totals, "offices": offices}
+
+
 def collect(today: datetime) -> tuple[list[dict], bool, dict]:
-    """(특허 목록, mock 여부, 집계). patent_source.collect 와 같은 계약."""
+    """(특허 목록, mock 여부, 집계 dict{totals, offices}).
+
+    PATENT_MOCK=on → mock / off → 라이브(실패 시 예외) / auto → 라이브 후 실패 시 mock.
+    """
     if cfg.is_mock():
-        import patent_source                 # MOCK 은 기존 것을 그대로 쓴다
-        items, stats = patent_source._mock_collect(today)
+        items, stats = _mock_collect(today)
         return items, True, stats
     try:
         items, stats = _live_collect(today)
@@ -517,8 +564,7 @@ def collect(today: datetime) -> tuple[list[dict], bool, dict]:
         if cfg.force_live():
             raise
         print(f"⚠️ KIPRIS 수집 실패 → MOCK 폴백: {e}")
-        import patent_source
-        items, stats = patent_source._mock_collect(today)
+        items, stats = _mock_collect(today)
         return items, True, stats
 
 
