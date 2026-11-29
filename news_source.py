@@ -167,14 +167,27 @@ class CollectFailed(RuntimeError):
     """
 
 
-def _live_collect() -> list[dict]:
-    """카테고리별 RSS 수집 → 카테고리 태깅 + 카테고리 내 중복 제거."""
+def _live_collect(query_suffix: str = "", accept=None,
+                  seen: set[str] | None = None,
+                  kept_bg: list[set[str]] | None = None) -> list[dict]:
+    """카테고리별 RSS 수집 → 카테고리 태깅 + 카테고리 내 중복 제거.
+
+    인자는 전부 사후 보충(backfill_news.py)용이고, 매일 수집은 기본값으로 부른다.
+      query_suffix  질의 뒤에 붙일 것 (예: 'after:2026-11-26 before:2026-11-29')
+      accept        항목을 받을지 고르는 함수 (예: 발행일이 그 구간인가).
+                    상한(PER_CATEGORY_LIMIT)을 세기 **전에** 거른다.
+      seen/kept_bg  이미 아카이브에 있는 제목 키·2-gram. 미리 넣어 두면 그것들이
+                    상한 자리를 차지하지 않는다 — 보충할 때 겹치는 기사만 잔뜩
+                    받아 놓고 상한에 걸려 정작 빠진 기사를 못 담는 일을 막는다.
+    """
     collected: list[dict] = []
-    seen: set[str] = set()
-    kept_bg: list[set[str]] = []   # 지금까지 채택한 제목의 2-gram (유사 기사 판정용)
+    seen = set() if seen is None else set(seen)
+    kept_bg = [] if kept_bg is None else list(kept_bg)  # 유사 기사 판정용 2-gram
     errors = 0
     for cat in cfg.CATEGORIES:
         query = " OR ".join(f'"{q}"' for q in cat["queries"])
+        if query_suffix:
+            query = f"({query}) {query_suffix}"
         try:
             items = _parse_items(_fetch_rss(query))
         except Exception as e:  # 개별 카테고리 실패는 건너뛴다
@@ -183,6 +196,8 @@ def _live_collect() -> list[dict]:
             continue
         added = 0
         for it in items:
+            if accept is not None and not accept(it):
+                continue
             key = _norm_key(it["title"])
             if not key or key in seen:
                 continue

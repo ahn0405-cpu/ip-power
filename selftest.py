@@ -2617,6 +2617,149 @@ def _rss_retry_checks() -> None:
               f"HTTP {code} 는 다시 하지 않는다 (호출 {n}회) — 질의가 틀린 것이다")
 
 
+def _backfill_checks() -> None:
+    """빠진 날짜 사후 보충 — 평소 규칙대로 채우고, 멀쩡한 날은 건드리지 않는가.
+
+    네트워크 없이 가짜 RSS 로 돌린다. 계기는 2026-11-28 (HTTP 503 으로 칸이 빔).
+    """
+    import json as _json
+    import os as _os
+    import pathlib
+    import subprocess
+    import tempfile
+
+    import backfill_news as _bf
+    import news_config as _nc
+    import news_source as _ns
+
+    print("\n· 빠진 뉴스 날짜 사후 보충")
+
+    def _rss(items: list[tuple[str, str]]) -> bytes:
+        """(제목, 발행 시각 RFC822) 목록으로 RSS 를 만든다."""
+        body = "".join(
+            f"<item><title>{t} - 테스트일보</title>"
+            f"<link>https://ex.test/{abs(hash(t))}</link>"
+            f"<pubDate>{p}</pubDate><source>테스트일보</source></item>"
+            for t, p in items)
+        return f"<rss><channel>{body}</channel></rss>".encode("utf-8")
+
+    # 카테고리마다 같은 피드를 돌려준다. 제목에 카테고리 번호를 붙여 서로 겹치지 않게.
+    calls: list[str] = []
+    n_cat = [0]
+
+    def fake_fetch(query: str) -> bytes:
+        calls.append(query)
+        n_cat[0] += 1
+        c = n_cat[0]
+        # 제목끼리 서로 달라야 한다 — 비슷하면 평소의 유사 기사 제거가 하나만 남긴다.
+        def _t(i: int) -> str:
+            return "".join(chr(0xAC00 + (c * 997 + i * 131 + k * 37) % 11172)
+                           for k in range(8))
+        items = [(f"범위안 {_t(i)}", "Fri, 27 Nov 2026 03:00:00 GMT")
+                 for i in range(20)]
+        # 이미 있는 기사와 범위 밖 기사를 **맨 앞**에 둔다. 뒤에 두면 상한(14)이
+        # 먼저 차서 거기까지 가지도 않으니, 거르는 코드를 빼도 시험이 통과한다
+        # (실측: 그렇게 변이를 놓쳤다).
+        head = [(f"이미있는 {_t(100)}", "Fri, 27 Nov 2026 02:00:00 GMT"),
+                (f"범위밖 {_t(200)}", "Mon, 23 Nov 2026 02:00:00 GMT")]
+        return _rss(head + items)
+
+    def _t_of(c: int, i: int) -> str:
+        return "".join(chr(0xAC00 + (c * 997 + i * 131 + k * 37) % 11172)
+                       for k in range(8))
+
+    def _archive() -> dict:
+        arts = [{"title": f"이미있는 {_t_of(c, 100)}", "url": f"https://old/{c}",
+                 "published": "2026-11-27T02:00:00+00:00", "category": "grid"}
+                for c in range(1, len(_nc.CATEGORIES) + 1)]
+        return {"2026-11-27": {"date": "2026-11-27", "articles": arts[:1]},
+                "2026-11-29": {"date": "2026-11-29", "articles": arts[1:]}}
+
+    keep = _ns._fetch_rss
+    _ns._fetch_rss = fake_fetch
+    try:
+        days = _archive()
+        d, added = _bf.build_day(__import__("datetime").date(2026, 11, 28), days)
+    finally:
+        _ns._fetch_rss = keep
+
+    arts = d["articles"]
+    check(all("after:2026-11-26 before:2026-11-29" in q for q in calls),
+          "모든 카테고리 질의에 날짜 연산자가 붙는다")
+    check(not any("범위밖" in a["title"] for a in arts),
+          "대상 발행일(전날~당일) 밖의 기사는 받지 않는다")
+    check(not any(a["title"].startswith("이미있는") for a in arts),
+          "앞뒤 칸에 이미 있는 기사는 다시 넣지 않는다")
+    # 최대값이 아니라 **모든 카테고리**를 본다. 최대값만 보면 한 카테고리만 자리를
+    # 잃어도 통과한다(실측: 그렇게 변이를 놓쳤다).
+    per = __import__("collections").Counter(a["category"] for a in arts)
+    vals = [per.get(c["key"], 0) for c in _nc.CATEGORIES]
+    check(vals and set(vals) == {_nc.PER_CATEGORY_LIMIT},
+          f"카테고리마다 평소 상한({_nc.PER_CATEGORY_LIMIT}건)을 다 채운다 — "
+          f"이미 있는 기사가 상한 자리를 차지하지 않는다 (받은 값 {sorted(set(vals))})")
+    check(d.get("backfill", {}).get("why") and not d.get("mock"),
+          "보충한 칸에는 사후 보충 표시가 남고, 샘플(mock)이 아니다")
+    check(set(days) == {"2026-11-27", "2026-11-28", "2026-11-29"}
+          and len(days["2026-11-27"]["articles"]) == 1,
+          "다른 날짜 칸은 건드리지 않는다")
+
+    # 안전장치 — 스크립트를 실제로 실행해 본다(네트워크에 닿기 전에 멈춰야 한다).
+    def _run(day: str, apply: bool, have: dict) -> tuple[int, str, pathlib.Path]:
+        prev = pathlib.Path(tempfile.mkdtemp())
+        dd = prev / _nc.DATA_SUBDIR
+        dd.mkdir()
+        for k, v in have.items():
+            (dd / f"{k}.json").write_text(_json.dumps(v, ensure_ascii=False), encoding="utf-8")
+        env = dict(_os.environ, BACKFILL_DAY=day, NEWS_PREV_DIR=str(prev),
+                   BACKFILL_APPLY="1" if apply else "0",
+                   HTTPS_PROXY="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9",
+                   NEWS_RSS_TRIES="1")
+        r = subprocess.run([sys.executable, "backfill_news.py"], env=env,
+                           capture_output=True, text=True, timeout=120)
+        return r.returncode, r.stdout, dd
+
+    rc, out, dd = _run("2026-11-27", True, _archive())
+    check(rc != 0 and "덮어쓰지 않는다" in out
+          and len(_json.loads((dd / "2026-11-27.json").read_text())["articles"]) == 1,
+          "이미 있는 칸은 덮어쓰지 않는다 (멀쩡한 날을 재구성본으로 바꾸지 않는다)")
+    # '안 썼다' 만 보면 안 된다 — 가드가 없어도 뒤의 수집이 막혀 결국 안 쓰므로
+    # 통과해 버린다(실측: 놓쳤다). **수집을 시작하기 전에** 멈췄는지를 본다.
+    # build_day 는 수집 직전에 질의 연산자를 찍는다.
+    rc, out, dd = _run("2099-01-01", True, _archive())
+    check(rc != 0 and "after:" not in out and not (dd / "2099-01-01.json").exists(),
+          "오늘·미래 날짜는 수집을 시작하기 전에 거절한다")
+
+    # 미리보기는 쓰지 않는다 — 가짜 피드로 build_day 까지 돌린 뒤 파일이 없는지 본다.
+    prev = pathlib.Path(tempfile.mkdtemp())
+    (prev / _nc.DATA_SUBDIR).mkdir()
+    for k, v in _archive().items():
+        (prev / _nc.DATA_SUBDIR / f"{k}.json").write_text(_json.dumps(v), encoding="utf-8")
+    keep_env = {k: _os.environ.get(k) for k in ("BACKFILL_DAY", "BACKFILL_APPLY", "NEWS_PREV_DIR")}
+    _os.environ.update(BACKFILL_DAY="2026-11-28", BACKFILL_APPLY="0", NEWS_PREV_DIR=str(prev))
+    _ns._fetch_rss, n_cat[0] = fake_fetch, 0
+    import contextlib
+    import io
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = _bf.main()
+        wrote_preview = (prev / _nc.DATA_SUBDIR / "2026-11-28.json").exists()
+        _os.environ["BACKFILL_APPLY"] = "1"
+        n_cat[0] = 0
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc2 = _bf.main()
+        f = prev / _nc.DATA_SUBDIR / "2026-11-28.json"
+        wrote_apply = f.exists() and _json.loads(f.read_text()).get("backfill")
+    finally:
+        _ns._fetch_rss = keep
+        for k, v in keep_env.items():
+            if v is None:
+                _os.environ.pop(k, None)
+            else:
+                _os.environ[k] = v
+    check(rc == 0 and not wrote_preview, "미리보기는 아무것도 쓰지 않는다")
+    check(rc2 == 0 and bool(wrote_apply), "적용하면 그 칸 하나를 보충 표시와 함께 쓴다")
+
+
 def _health_gate_checks() -> None:
     """건강 기록과 워크플로 점검 — 조용한 실패가 눈에 보이는가.
 
@@ -2999,6 +3142,7 @@ def main() -> int:
     _kipris_rate_checks()
     _rss_retry_checks()
     _health_gate_checks()
+    _backfill_checks()
 
     print(f"\n{'실패 ' + str(len(FAILS)) + '건' if FAILS else '전부 통과'}")
     return 1 if FAILS else 0
