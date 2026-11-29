@@ -1395,6 +1395,9 @@ a{color:inherit}
 .lead .bar.cap{background:repeating-linear-gradient(135deg,var(--accent) 0 7px,var(--line) 7px 10px)}
 .lead .val{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lead .val .co{color:var(--muted);font-weight:500;font-size:11.5px;margin-left:5px}
+.abroad .row{grid-template-columns:110px 1fr 44px}
+.abroad .val{text-align:right}
+.abroad .dest{grid-column:2 / 4;margin:-5px 0 2px;font-size:11.5px;color:var(--muted)}
 .pmxwrap{overflow-x:auto}
 .pmx{border-collapse:separate;border-spacing:2px;font-size:12.5px;min-width:100%}
 .pmx th{font-weight:600;color:var(--muted);text-align:center;padding:3px 4px;font-size:13px;white-space:nowrap}
@@ -3954,6 +3957,52 @@ function supplierHTML(list){
     + '목록에 있다고 이전 의사가 있다는 뜻은 아닙니다 — 문의는 아래 창구로.</p>';
 }
 
+// 국적별 해외 공보 비율 — '자기 나라 밖 공보에 공개된 문헌이 얼마나 되나'.
+//
+// 왜 필요한가: 분야별 국적 구성은 중국 공보의 크기를 그대로 비춘다. 실측(2026-11-29)
+// 4만 9,703건 중 72%가 중국 공보이고 그 93%가 중국 출원인이라, 어느 분야든 중국이
+// 44~88% 로 나온다 — 경쟁 구도라기보다 중국 국내 출원량이다. 자국 밖에 낸 비율은
+// 공보 크기와 상관없이 '여러 나라에 권리를 구하는 정도'를 견준다(유럽 54% · 일본 47% ·
+// 미국 36% · 한국 32% · 중국 3%).
+// 자국: 유럽 출원인은 유럽특허청. 수집하는 공보가 한·미·유럽특허청·일·중 다섯뿐이라
+// '해외'도 그 넷 안에서만 센다. 국적 미상은 뺀다(대부분 중국·일본 공보 → 그대로 두면
+// 그쪽 '자국 공개'가 덜 세어진다는 점도 밝힌다).
+const ABROAD_HOME = {KR:'KR', CN:'CN', US:'US', JP:'JP', EU:'EP'};
+function abroadRows(list){
+  const offName = {}; (FEED.patents.offices||[]).forEach(o=>offName[o.code]=o);
+  return (FEED.patents.countries||[]).filter(rg=>ABROAD_HOME[rg.code]).map(rg=>{
+    const home = ABROAD_HOME[rg.code];
+    let n=0, out=0; const dest={};
+    list.forEach(it=>{ if(it.aCountry!==rg.code) return; n++;
+      const o=it.office||''; if(o && o!==home){ out++; dest[o]=(dest[o]||0)+1; } });
+    const top = Object.keys(dest).sort((a,b)=>dest[b]-dest[a])
+      .map(o=>({code:o, emoji:(offName[o]||{}).emoji||'', name:(offName[o]||{}).name||o, n:dest[o]}));
+    return {rg:rg, home:home, n:n, out:out, share: n? out/n : 0, dest:top};
+  }).filter(r=>r.n).sort((a,b)=> b.share-a.share || b.n-a.n);
+}
+function abroadHTML(list){
+  const rows = abroadRows(list);
+  if(!rows.length) return '';
+  const pct = v=>Math.round(v*100)+'%';
+  const body = rows.map(r=>
+    '<div class="row"><div class="nm">'+flg(r.rg.emoji)+' '+esc(r.rg.name)+'</div>'
+    + '<div class="bar" style="width:'+Math.max(2, r.share*100).toFixed(1)+'%"></div>'
+    + '<div class="val">'+pct(r.share)+'</div></div>'
+    // 건수는 막대 옆이 아니라 아래 줄에 둔다 — 옆에 두면 폰 폭에서 막대가 몇 px 로 눌린다.
+    + '<div class="dest">'+r.out.toLocaleString()+' / '+r.n.toLocaleString()+'건'
+      + (r.dest.length? ' · 어디로: '+r.dest.map(d=>flg(d.emoji)+' '+esc(d.name)+' '
+          + d.n.toLocaleString()).join(' · ') : '')+'</div>')
+    .join('');
+  return '<div class="panel"><h3>🌍 국적별 해외 공보 비율</h3>'
+    + '<p class="sub">그 나라 출원인의 문헌 중 <b>자기 나라 밖 공보</b>에 공개된 비율입니다'
+    + '(유럽 출원인은 유럽특허청을 자국으로 봅니다). 분야별 국적 구성은 문헌이 가장 많은 중국 공보의 '
+    + '크기를 그대로 따라가므로, 공보 크기와 상관없이 <b>여러 나라에 권리를 구하는 정도</b>를 '
+    + '견주려고 따로 셉니다.<br>수집하는 공보는 한국·미국·유럽특허청·일본·중국 다섯이라 '
+    + '해외도 그 안에서만 셉니다. 같은 발명이 여러 나라에 공개되면 각각 세고, 국적 미상은 '
+    + '뺍니다. 지금 거른 조건(분야·검색)을 따릅니다.</p>'
+    + '<div class="lead abroad">'+body+'</div></div>';
+}
+
 function renderStats(list){
   if(!list.length) return '<div class="empty">조건에 맞는 특허가 없습니다.</div>';
   const cats=FEED.patents.categories, regions=FEED.patents.countries;
@@ -4019,6 +4068,7 @@ function renderStats(list){
       + '<b>※ 시장 점유율이 아닙니다</b> — 최근 '+(FEED.patents.lookbackDays||90)
       + '일 공개분의 분포이며 보유 특허 전체가 아닙니다.</p>'
       + '<div class="catlead">'+catLeadRows+'</div></div>'
+    + abroadHTML(list)
     + '<div class="panel"><h3>🏆 출원인 랭킹'
       + '<span class="rankseg">'
       + '<button data-rank="region" aria-pressed="'+(rankMode==='region')+'" title="그 나라 기업 중 다출원">출원인 국적별</button>'

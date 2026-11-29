@@ -2952,6 +2952,117 @@ def _probe_secret_checks() -> None:
     check(not leaked, f"키의 글자가 출력에 섞이지 않는다 (섞인 것 {leaked})")
 
 
+def _abroad_checks() -> None:
+    """국적별 해외 공보 비율(통계 탭) — 실제로 실행해 센다.
+
+    분야별 국적 구성은 중국 공보 크기를 그대로 비춘다(실측 72%가 중국 공보). 그래서
+    '자기 나라 밖 공보에 낸 비율'을 따로 보인다. 틀리기 쉬운 것: 유럽 출원인의 자국은
+    EP(유럽특허청)다 — 'EU' 를 공보 코드로 비교하면 유럽은 전부 해외로 세어진다.
+    """
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+
+    import site_render as _sr
+
+    print("\n· 국적별 해외 공보 비율")
+    js = _sr._JS
+    if not shutil.which("node"):
+        check(True, "(node 없음 — 해외 공보 비율 실행 검사는 건너뛴다)")
+        return
+
+    def body(name: str) -> str:
+        i = js.find("function " + name + "(")
+        j = js.index("{", i)
+        depth = 0
+        for k in range(j, len(js)):
+            depth += {"{": 1, "}": -1}.get(js[k], 0)
+            if depth == 0:
+                return js[i:k + 1]
+        return ""
+
+    i = js.find("const ABROAD_HOME")
+    src = js[i:js.index("\n", i)] + "\n" + body("abroadRows")
+
+    def it(cc, office):
+        return {"aCountry": cc, "office": office}
+    items = ([it("KR", "KR")] * 2 + [it("KR", "US")]
+             + [it("EU", "EP"), it("EU", "US")]
+             + [it("CN", "CN")] * 3
+             + [it("", "US")] * 5)          # 국적 미상 — 어디에도 안 들어간다
+    feed = {"patents": {
+        "countries": [{"code": c, "emoji": c, "name": c}
+                      for c in ("US", "KR", "CN", "JP", "EU")],
+        "offices": [{"code": c, "emoji": c, "name": c}
+                    for c in ("US", "KR", "CN", "JP", "EP")]}}
+    prog = ("const FEED=" + json.dumps(feed) + ";\n" + src
+            + "\nconsole.log(JSON.stringify(abroadRows(" + json.dumps(items) + ")"
+            + ".map(r=>({c:r.rg.code,n:r.n,out:r.out,dest:r.dest.map(d=>d.code+d.n)}))));")
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+        f.write(prog)
+        path = f.name
+    try:
+        out = subprocess.run(["node", path], capture_output=True, text=True, timeout=30)
+    finally:
+        __import__("os").unlink(path)
+    if out.returncode != 0:
+        check(False, f"해외 공보 비율 JS 가 실행된다 ({out.stderr.strip()[:200]})")
+        return
+    r = {x["c"]: x for x in json.loads(out.stdout)}
+    order = [x["c"] for x in json.loads(out.stdout)]
+    check(r.get("EU", {}).get("out") == 1 and r["EU"]["n"] == 2,
+          f"유럽 출원인의 자국은 유럽특허청(EP)이다 (받은 값 {r.get('EU')})")
+    check(r.get("KR", {}).get("out") == 1 and r["KR"]["dest"] == ["US1"],
+          f"자국 밖 건수와 어디로 냈는지를 센다 (받은 값 {r.get('KR')})")
+    check(sum(x["n"] for x in r.values()) == 8,
+          "국적 미상은 어느 나라에도 넣지 않는다")
+    check(order == ["EU", "KR", "CN"] and "US" not in r and "JP" not in r,
+          f"비율 큰 순서로 늘어놓고, 문헌이 없는 나라는 빼다 (받은 순서 {order})")
+    check("abroadHTML(list)" in body("renderStats"),
+          "통계 탭이 지금 거른 목록으로 이 표를 그린다")
+
+
+def _https_checks() -> None:
+    """KIPRIS 로 나가는 요청이 모두 https 인가 — 키를 질의로 보내기 때문이다.
+
+    http 면 ServiceKey=·accessKey= 가 평문으로 오간다. 주소를 적는 곳이 설정
+    네 군데·수집기 다섯 함수로 흩어져 있어, 상수만 보지 않고 **실제로 만들어지는
+    요청 주소**를 받아 스킴을 본다.
+    """
+    import urllib.request as ur
+
+    import patent_origin as po
+    import patent_source_foreign as fg
+    import patent_source_kipris as kp
+
+    print("\n· KIPRIS 요청은 https")
+    urls = {
+        "국내 목록": kp._url("getAdvancedSearch", {"ipcNumber": "H02J"}),
+        "해외 목록": fg._url({"ipc": "H02J"}),
+        "해외 국적(서지상세)": po._url("L1", "US"),
+        "국내 국적(서지상세)": po._url_kr("1020060118886"),
+    }
+    seen = []
+
+    def grab(req, timeout=None):
+        seen.append(req.full_url if hasattr(req, "full_url") else str(req))
+        raise TimeoutError("검사용")
+    orig = ur.urlopen
+    ur.urlopen = grab
+    try:
+        kp._cpc_of("1020060118886")
+    except Exception:
+        pass
+    finally:
+        ur.urlopen = orig
+    if seen:
+        urls["CPC 보강"] = seen[0]
+    check(len(urls) == 5, f"다섯 가지 요청 주소를 모두 받았다 ({sorted(urls)})")
+    bad = {k: v.split("?")[0] for k, v in urls.items() if not v.startswith("https://")}
+    check(not bad, f"키를 싣는 KIPRIS 요청이 모두 https 다 (http: {bad})")
+
+
 def _slim_home_checks() -> None:
     """홈은 가벼운 사본으로 그리고, 나머지 목록은 필요할 때만 받는가.
 
@@ -3517,6 +3628,8 @@ def main() -> int:
     _name_origin_checks()
     _staown_stale_checks()
     _probe_secret_checks()
+    _abroad_checks()
+    _https_checks()
 
     print(f"\n{'실패 ' + str(len(FAILS)) + '건' if FAILS else '전부 통과'}")
     return 1 if FAILS else 0

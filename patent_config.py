@@ -328,7 +328,11 @@ CATEGORIES = [
 # 그 분야에 실제로 출원하는 국내 주체가 전부 나온다(대학 산학협력단·중소기업 포함)
 # → 오래 막혀 있던 '공급자 축'이 목록 없이 풀린다.
 KIPRIS_KEY = os.getenv("KIPRIS_KEY", "")
-KIPRIS_BASE = os.getenv("KIPRIS_BASE", "http://plus.kipris.or.kr/kipo-api/kipi")
+# 모든 KIPRIS 기준 주소는 https 다. 키를 질의(ServiceKey=·accessKey=)로 보내므로
+# http 면 키가 평문으로 오간다. 2026-11-29 probe-kipris 로 수집기가 쓰는 여섯 곳
+# (국내 목록·서지상세, 해외 단어·항목별검색·서지상세, CPC)을 https 로 실측해 모두
+# 같은 응답을 받은 뒤 바꿨다. 셀프테스트가 실제 요청 주소의 스킴을 지킨다.
+KIPRIS_BASE = os.getenv("KIPRIS_BASE", "https://plus.kipris.or.kr/kipo-api/kipi")
 KIPRIS_SERVICE = os.getenv("KIPRIS_SERVICE", "patUtiModInfoSearchSevice")
 KIPRIS_KEYPARAM = os.getenv("KIPRIS_KEYPARAM", "ServiceKey")
 KIPRIS_ROWS = int(os.getenv("KIPRIS_ROWS", "100"))       # 한 요청에 받을 건수
@@ -375,7 +379,7 @@ KIPRIS_FAIL_STREAK = int(os.getenv("KIPRIS_FAIL_STREAK", "50"))
 # 전부 러너 실측(2026-08-25). 이름의 오타 'Advenced' 가 진짜다 — 철자를 고치면
 # 경로 없음이 온다. 키 질의도 국내(ServiceKey)와 달리 accessKey 다.
 FOREIGN = os.getenv("KIPRIS_FOREIGN", "on").lower() not in ("0", "off", "false")
-FOREIGN_BASE = os.getenv("FOREIGN_BASE", "http://plus.kipris.or.kr/openapi/rest")
+FOREIGN_BASE = os.getenv("FOREIGN_BASE", "https://plus.kipris.or.kr/openapi/rest")
 FOREIGN_SERVICE = os.getenv("FOREIGN_SERVICE",
                             "ForeignPatentAdvencedSearchService")
 FOREIGN_OP = os.getenv("FOREIGN_OP", "advancedSearch")
@@ -405,7 +409,7 @@ FOREIGN_PER_CAT = int(os.getenv("FOREIGN_PER_CAT", "3000"))
 #   · 한 실행에 상한을 두고 stats.json 에 누적한다(OPS 시절 offices 와 같은 방식).
 #   · 몇 갈래로 나눠 동시에 부른다. 하나가 느리다고 줄 전체가 서지는 않게.
 ORIGIN = os.getenv("KIPRIS_ORIGIN", "on").lower() not in ("0", "off", "false")
-ORIGIN_BASE = os.getenv("ORIGIN_BASE", "http://plus.kipris.or.kr/openapi/rest")
+ORIGIN_BASE = os.getenv("ORIGIN_BASE", "https://plus.kipris.or.kr/openapi/rest")
 ORIGIN_SERVICE = os.getenv("ORIGIN_SERVICE", "ForeignPatentBibliographicService")
 ORIGIN_OP = os.getenv("ORIGIN_OP", "bibliographicInfo")
 ORIGIN_KEYPARAM = os.getenv("ORIGIN_KEYPARAM", "accessKey")
@@ -490,7 +494,7 @@ COUNTRY_KO = {
 # 맞출 수 있다. 다만 건당 1요청이라 전수 보강은 비싸다 → 상한을 두고, 분류가
 # 바뀔 여지가 큰 것부터 채운다(무엇을 몇 건 보강했는지는 로그에 남긴다).
 KIPRIS_CPC_BASE = os.getenv("KIPRIS_CPC_BASE",
-                            "http://plus.kipris.or.kr/openapi/rest")
+                            "https://plus.kipris.or.kr/openapi/rest")
 KIPRIS_CPC_KEYPARAM = os.getenv("KIPRIS_CPC_KEYPARAM", "accessKey")
 KIPRIS_CPC_LIMIT = int(os.getenv("KIPRIS_CPC_LIMIT", "5000"))  # 0 이면 끔
 
