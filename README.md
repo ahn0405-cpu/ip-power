@@ -132,6 +132,13 @@ NEWS_MOCK=on PATENT_MOCK=on python build_site.py   # 네트워크·키 없이 �
 ## 설정
 - 수집 시각: 각 워크플로의 `cron`(UTC = KST−9). 정시(0분)는 피합니다 — 예약이 누락되기 쉽습니다.
 - 건수·주기 등: 워크플로 env 의 `NEWS_*` / `PATENT_*` / `KIPRIS_*`.
+- 방문 통계(Cloudflare Web Analytics, 담당자만 봄):
+  1. Cloudflare 대시보드 → Analytics & Logs → Web Analytics → Add a site → 사이트 주소
+     (`ahn0405-cpu.github.io`)를 넣고, 안내되는 JS 스니펫의 `token` 값(16진수 32자)을 복사합니다.
+  2. GitHub 저장소 Settings → Secrets and variables → Actions → **Variables** 탭 →
+     `CF_BEACON_TOKEN` 에 그 값을 넣습니다(비밀이 아니라 페이지 소스에 실리는 값이라 Secrets 가 아닙니다).
+  3. `rebuild-only.yml` 을 한 번 돌리면 붙습니다. 지우면 다음 배포부터 빠집니다.
+  - 쿠키를 쓰지 않으며, 붙어 있는 동안 바닥글에 그 사실을 밝힙니다. 모양이 틀린 값은 붙이지 않습니다.
 
 ## 변경 기록
 ### 2026-11-29
@@ -152,5 +159,7 @@ NEWS_MOCK=on PATENT_MOCK=on python build_site.py   # 네트워크·키 없이 �
 - **국적별 해외 공보 비율**(특허 → 통계): 분야별 국적 구성은 중국 공보(전체의 72%) 크기를 그대로
   따라갑니다. 공보 크기와 무관하게 견주려고 '자기 나라 밖 공보에 공개된 비율'을 보입니다 —
   유럽 54% · 일본 47% · 미국 36% · 한국 32% · 중국 3%.
+- **방문 통계**: Cloudflare Web Analytics 비콘을 붙일 수 있게 했습니다(저장소 Variables
+  `CF_BEACON_TOKEN`, 비어 있으면 안 붙음). 집계는 Cloudflare 화면에서 담당자만 봅니다.
 - 셀프테스트에 위 동작 검사를 더했고, 일부러 망가뜨린 변이(26개)가 모두 실패로 잡히는 것을
   확인했습니다. 배포는 `rebuild-only.yml` 로 했고 gh-pages 배포본을 브라우저로 확인했습니다.

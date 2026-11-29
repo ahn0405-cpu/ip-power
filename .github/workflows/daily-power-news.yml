@@ -89,6 +89,9 @@ jobs:
         env:
           NEWS_PREV_DIR: _prev     # 이전 뉴스·특허 아카이브 로드
           NEWS_SITE_DIR: site      # 전체 사이트 재생성 대상
+          # 방문 통계 비콘 토큰(비밀 아님 — 페이지 소스에 실린다). 저장소 Variables 의
+          # CF_BEACON_TOKEN. 비어 있으면 비콘을 붙이지 않는다(site_render.CF_BEACON).
+          NEWS_CF_BEACON: ${{ vars.CF_BEACON_TOKEN }}
           NEWS_MOCK: "off"         # 뉴스 실데이터 강제 (러너는 외부망 정상)
           # 특허 목록은 주간 워크플로가 담당한다. 여기서 도는 것은 두 가지다.
           #   collect_offices — 출원인×공개 특허청 정확 집계. KIPRIS 백엔드는 국내

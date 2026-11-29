@@ -55,6 +55,9 @@ jobs:
         env:
           NEWS_PREV_DIR: _prev     # 이전 뉴스·특허 아카이브 로드
           NEWS_SITE_DIR: site      # 전체 사이트 재생성 대상
+          # 방문 통계 비콘 토큰(비밀 아님 — 페이지 소스에 실린다). 저장소 Variables 의
+          # CF_BEACON_TOKEN. 비어 있으면 비콘을 붙이지 않는다(site_render.CF_BEACON).
+          NEWS_CF_BEACON: ${{ vars.CF_BEACON_TOKEN }}
           PATENT_MOCK: "off"       # 특허 실데이터 강제 (러너는 외부망 정상)
           # 초기화는 **이 워크플로**에 둔다 — 여기만 --collect patents 라
           # 지우기와 다시 모으기가 한 실행에서 끝난다. 일간 실행에 두었더니

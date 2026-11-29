@@ -59,6 +59,9 @@ jobs:
         env:
           NEWS_PREV_DIR: _prev
           NEWS_SITE_DIR: site
+          # 방문 통계 비콘 토큰(비밀 아님 — 페이지 소스에 실린다). 저장소 Variables 의
+          # CF_BEACON_TOKEN. 비어 있으면 비콘을 붙이지 않는다(site_render.CF_BEACON).
+          NEWS_CF_BEACON: ${{ vars.CF_BEACON_TOKEN }}
         run: python build_site.py --collect none
 
       - name: gh-pages 로 배포

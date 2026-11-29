@@ -273,6 +273,28 @@ SITE_URL = os.getenv("NEWS_SITE_URL") or _default_site_url()
 GSV_TOKEN = os.getenv("NEWS_GSV", "fgZguZl7oY-esN40KhbQKh6Os7yuky7QoGN-fQZLuIc")
 GSV_FILE = os.getenv("NEWS_GSV_FILE", "")   # 예: google1a2b3c4d5e6f.html
 
+# 방문 통계 — Cloudflare Web Analytics(담당자만 Cloudflare 화면에서 본다, 2026-11 결정).
+# GitHub Pages 는 정적 호스팅이라 방문 수를 스스로 세지 못한다. 쿠키를 쓰지 않는
+# 이 비콘을 붙이고, 사이트 바닥글에 그 사실을 밝힌다.
+# 토큰은 비밀이 아니다 — 페이지 소스에 그대로 실리는 값이라 저장소 Variables
+# (CF_BEACON_TOKEN)로 넘긴다. 비어 있으면 아무것도 붙이지 않는다(끄는 방법도 같다).
+# 모양(16진수 32자)이 아니면 붙이지 않는다 — 환경변수 값이 HTML 속성에 그대로
+# 들어가므로, 잘못 넣은 값이 페이지를 깨거나 스크립트를 끼워 넣지 못하게 한다.
+CF_BEACON = (os.getenv("NEWS_CF_BEACON") or "").strip()
+_CF_TOKEN = re.compile(r"^[0-9a-f]{32}$")
+
+
+def _cf_beacon_markup(token: str) -> str:
+    """Cloudflare Web Analytics 비콘 태그. 토큰이 없거나 모양이 틀리면 빈 문자열."""
+    if not token:
+        return ""
+    if not _CF_TOKEN.match(token):
+        print("  ⚠️ NEWS_CF_BEACON 이 Cloudflare 토큰 모양(16진수 32자)이 아니라 "
+              "방문 통계를 붙이지 않습니다")
+        return ""
+    return ("<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+            "data-cf-beacon='{\"token\": \"" + token + "\"}'></script>")
+
 # 운영 기관 CI. assets/ci.svg|png|jpg 중 먼저 발견되는 파일을 빌드 시점에 data URI 로
 # 인라인한다(사이트가 index.html 한 장으로 자족하는 구조라 외부 파일을 두지 않는다).
 # 파일이 없으면 로고 없이 기관명만 나가므로 빌드가 깨지지 않는다.
@@ -656,10 +678,13 @@ def render_all(site_dir: Path, news_days: dict[str, dict],
 
     briefs = briefs or []
     pbriefs = pbriefs or []
+    cf_beacon = _cf_beacon_markup(CF_BEACON)
     feed = {
         "generated": generated,
         "title": SITE_TITLE, "tagline": SITE_TAGLINE, "org": SITE_ORG,
         "orgUrl": SITE_ORG_URL, "club": SITE_CLUB,
+        # 바닥글이 '방문 통계를 어디서 세는지' 밝히는 데 쓴다(실제로 붙였을 때만).
+        "analytics": "cloudflare" if cf_beacon else "",
         "brief": briefs[0] if briefs else None,   # 최신(홈 상단)
         "briefs": briefs,                          # 최신순 전체(타임라인)
         "patentBrief": pbriefs[0] if pbriefs else None,   # 최신(특허 탭 상단)
@@ -714,7 +739,8 @@ def render_all(site_dir: Path, news_days: dict[str, dict],
                .replace("__FAVICON__", _favicon.data_uri()) \
                .replace("__CSS__", _CSS) \
                .replace("__JS__", _JS) \
-               .replace("__FEED__", payload)
+               .replace("__FEED__", payload) \
+               .replace("__CFBEACON__", cf_beacon)
     if not GSV_TOKEN:
         html = re.sub(r'\n<meta name="google-site-verification"[^>]*>', "", html)
     (site_dir / "index.html").write_text(html, encoding="utf-8")
@@ -1597,6 +1623,7 @@ _PAGE = """<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <button id="toTop" class="totop" aria-label="맨 위로" title="맨 위로 (스크롤)" hidden>↑</button>
 <script id="feed" type="application/json">__FEED__</script>
 <script>__JS__</script>
+__CFBEACON__
 </body></html>"""
 
 _JS = r"""
@@ -4362,6 +4389,9 @@ $('#foot').innerHTML = '뉴스: Google 뉴스 RSS(매일 수집) · 특허: KIPR
   + '제목·요약·링크는 원문으로 연결됩니다. 본 사이트는 이슈 아카이브용이며 특정 투자·정책 판단을 권유하지 않습니다.'
   + '<br>최종 갱신 <b class="mono">'+esc(FEED.generated)+'</b> · 뉴스 '+count('news')
   + '건 · 특허 '+count('patents')+'건'
+  // 외부로 무엇이 나가는지 밝힌다. 방문 기록이 외부 업체(Cloudflare)로 간다.
+  + (FEED.analytics==='cloudflare'
+      ? '<br>방문 통계: Cloudflare Web Analytics(쿠키를 쓰지 않으며, 집계는 운영 담당자만 봅니다)' : '')
   // 기관 홈페이지로 되걸어 공식 서비스임을 확인할 수 있게 한다(주소가 기관 도메인이 아니다).
   + (FEED.org? '<br>운영 <b>'+esc(FEED.org)+'</b>'
       + (FEED.orgUrl? ' · <a href="'+esc(safeUrl(FEED.orgUrl))+'" target="_blank" rel="noopener">'

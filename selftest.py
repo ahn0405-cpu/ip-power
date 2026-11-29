@@ -3063,6 +3063,45 @@ def _https_checks() -> None:
     check(not bad, f"키를 싣는 KIPRIS 요청이 모두 https 다 (http: {bad})")
 
 
+def _analytics_checks() -> None:
+    """방문 통계(Cloudflare Web Analytics) 비콘 — 실제로 페이지를 그려 본다.
+
+    지키는 것: 토큰이 없으면 아무것도 붙이지 않는다(끄는 방법) · 모양이 틀린 값은
+    HTML 에 넣지 않는다(환경변수가 속성에 그대로 들어간다) · 붙였으면 바닥글에
+    밝힌다(방문 기록이 외부 업체로 간다).
+    """
+    import pathlib
+    import shutil
+    import tempfile
+
+    import site_render as _sr
+
+    print("\n· 방문 통계 비콘")
+    d = pathlib.Path(tempfile.mkdtemp())
+    keep = _sr.CF_BEACON
+
+    def page(tok: str) -> str:
+        _sr.CF_BEACON = tok
+        _sr.render_all(d, {}, {}, "2026-11-29 15:00 KST")
+        return (d / "index.html").read_text(encoding="utf-8")
+    try:
+        off = page("")
+        good = page("0123456789abcdef0123456789abcdef")
+        bad = page('abc" onload="alert(1)')
+    finally:
+        _sr.CF_BEACON = keep
+        shutil.rmtree(d, ignore_errors=True)
+    check("cloudflareinsights" not in off and '"analytics": "cloudflare"' not in off,
+          "토큰이 없으면 비콘도 바닥글 안내도 없다")
+    check(good.count("static.cloudflareinsights.com/beacon.min.js") == 1
+          and '"token": "0123456789abcdef0123456789abcdef"' in good,
+          "토큰이 있으면 비콘을 한 번 붙인다")
+    check('"analytics": "cloudflare"' in good and "FEED.analytics==='cloudflare'" in _sr._JS,
+          "비콘을 붙였으면 바닥글이 방문 통계를 어디서 세는지 밝힌다")
+    check("cloudflareinsights" not in bad and "alert(1)" not in bad,
+          "토큰 모양이 아니면 HTML 에 넣지 않는다 (속성을 깨고 스크립트를 끼우지 못한다)")
+
+
 def _slim_home_checks() -> None:
     """홈은 가벼운 사본으로 그리고, 나머지 목록은 필요할 때만 받는가.
 
@@ -3630,6 +3669,7 @@ def main() -> int:
     _probe_secret_checks()
     _abroad_checks()
     _https_checks()
+    _analytics_checks()
 
     print(f"\n{'실패 ' + str(len(FAILS)) + '건' if FAILS else '전부 통과'}")
     return 1 if FAILS else 0
