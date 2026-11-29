@@ -125,9 +125,11 @@ def main() -> None:
             fresh, mock = news_source.collect(now)
         except news_source.CollectFailed as e:
             print(f"⚠️ 뉴스 수집 실패 — 기존 아카이브로 사이트를 짓습니다: {e}")
+            _HEALTH["news"] = {"ok": False, "why": str(e)}
         else:
             _, added = news_archive.merge_today(news_days, today, fresh, mock)
             print(f"  뉴스 신규 {added}건 (수집 {len(fresh)}{' MOCK' if mock else ''})")
+            _HEALTH["news"] = {"ok": True, "added": added, "day": today}
 
     # ── 특허 수집 (주 단위) ──
     if what in ("patents", "both"):
@@ -210,7 +212,77 @@ def main() -> None:
     if _kipris_note:
         print(f"       {_kipris_note}")
         print("       ↑ 이번 특허 수집은 불완전합니다. KIPRIS 상태를 확인하세요.")
+    _write_health(news_days, brief_list, pbrief_list, _kipris_note)
     _report_payload(index)
+
+
+# ── 건강 기록 ────────────────────────────────────────────────────────
+# 왜 파일로 남기나. 이 빌드는 수집이 실패해도 일부러 살아남는다(기존 아카이브로
+# 사이트를 짓는다). 그 선택은 옳았지만 값을 치렀다 — **요란한 실패가 조용한
+# 실패로 바뀌었다.** 2026-11-28 에 열한 카테고리가 전부 503 으로 실패해 그날
+# 뉴스가 통째로 비었는데, 워크플로는 success 로 끝나 아무도 몰랐다.
+#
+# 그래서 '사이트는 지었다' 와 '오늘 할 일을 다 했다' 를 갈라 둔다. 빌드는 계속
+# 성공하고, 이 파일을 읽는 워크플로의 마지막 단계가 **배포를 끝낸 뒤** 실행을
+# 실패로 표시한다. 그러면 GitHub 이 기본 설정으로 실패 알림을 보낸다 — 새 비밀값
+# 없이 쓸 수 있는 유일한 알림 경로다.
+_HEALTH: dict = {}
+
+# 브리핑이 최신 뉴스보다 이만큼(일) 넘게 뒤처지면 서술 담당(Claude Routine)이
+# 멈춘 것으로 본다. 평상시 지연은 1일이다 — Routine 이 아침 08:04 KST 에
+# '어제까지의 뉴스' 를 읽고 쓰기 때문이다(실측: 11-12~11-27 내내 1일).
+# 3 으로 둬서 하루치 사고는 넘긴다.
+BRIEF_LAG_MAX = int(os.getenv("NEWS_BRIEF_LAG_MAX", "3"))
+# 특허 브리핑은 주 1회(월요일)다. 2주를 넘기면 멈춘 것이다.
+PBRIEF_LAG_MAX = int(os.getenv("NEWS_PBRIEF_LAG_MAX", "16"))
+
+
+def _lag_days(newer: str, older: str) -> int | None:
+    try:
+        return (datetime.fromisoformat(newer) - datetime.fromisoformat(older)).days
+    except Exception:                            # noqa: BLE001
+        return None
+
+
+def _write_health(news_days: dict, briefs: list, pbriefs: list,
+                  kipris_note: str) -> None:
+    """오늘 실행이 제 할 일을 했는지를 한 파일에 적는다."""
+    health: dict = {"news": _HEALTH.get("news", {"ok": None, "why": "수집 안 함"})}
+
+    latest_news = max(news_days) if news_days else ""
+    health["news_latest"] = latest_news
+
+    # 서술형 브리핑이 뒤처지지 않았는지. 사이트는 멀쩡해 보이므로 이것이 조용히
+    # 낡는 것은 눈에 띄지 않는다 — 날짜로만 잡을 수 있다.
+    bdate = max((b.get("date", "") for b in briefs), default="")
+    lag = _lag_days(latest_news, bdate) if (latest_news and bdate) else None
+    health["brief"] = {"date": bdate, "lag_days": lag,
+                       "ok": lag is None or lag <= BRIEF_LAG_MAX,
+                       "max": BRIEF_LAG_MAX}
+
+    pweek = max((b.get("week", "") for b in pbriefs), default="")
+    plag = _lag_days(latest_news, pweek) if (latest_news and pweek) else None
+    health["patent_brief"] = {"week": pweek, "lag_days": plag,
+                              "ok": plag is None or plag <= PBRIEF_LAG_MAX,
+                              "max": PBRIEF_LAG_MAX}
+
+    health["kipris"] = {"ok": not kipris_note, "note": kipris_note}
+
+    bad = [k for k in ("news", "brief", "patent_brief", "kipris")
+           if health[k].get("ok") is False]
+    health["ok"] = not bad
+    health["bad"] = bad
+
+    Path("build_health.json").write_text(
+        json.dumps(health, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if bad:
+        print(f"\n⚠️ 오늘 실행이 제 할 일을 다 하지 못했습니다: {', '.join(bad)}")
+        if health["brief"]["ok"] is False:
+            print(f"   서술형 브리핑이 {lag}일 뒤처졌습니다 "
+                  f"(브리핑 {bdate} · 최신 뉴스 {latest_news}). "
+                  f"Claude Routine 이 멈췄는지 확인하세요.")
+        print("   (사이트는 기존 아카이브로 정상 배포됩니다 — 자료만 덜 찼습니다)")
 
 
 # 전체 아카이브를 index.html 에 인라인하는 구조라 페이지 용량이 계속 자란다.

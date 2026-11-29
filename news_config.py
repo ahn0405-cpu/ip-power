@@ -33,6 +33,13 @@ DATA_SUBDIR = "data"          # 사이트 안에서 원자료(JSON)가 담기는
 MOCK_MODE = os.getenv("NEWS_MOCK", "auto")     # auto | on | off
 PER_CATEGORY_LIMIT = int(os.getenv("NEWS_PER_CATEGORY", "14"))
 REQUEST_TIMEOUT = int(os.getenv("NEWS_TIMEOUT", "20"))
+# RSS 한 갈래를 몇 번까지 시도하나(첫 시도 포함). 일시 장애(503·429·시간초과)만
+# 다시 한다 — 질의가 틀린 실패는 되풀이해도 같다.
+# 3 인 이유: 2026-11-28 에 열한 카테고리가 전부 503 으로 한 번에 실패해 그날
+# 뉴스가 통째로 비었다. 한 번 두드리고 포기했기 때문이다. 그렇다고 많이 둘 수도
+# 없다 — 503 은 '지금 과부하' 라는 뜻이라 빠른 재시도는 상대를 더 밀어붙인다.
+RSS_TRIES = int(os.getenv("NEWS_RSS_TRIES", "3"))
+RSS_RETRY_WAIT = float(os.getenv("NEWS_RSS_RETRY_WAIT", "5"))
 # 유사 기사(같은 사건, 다른 매체) 제거 임계값(제목 2-gram 자카드). 높을수록 관대.
 DEDUP_SIM = float(os.getenv("NEWS_DEDUP_SIM", "0.55"))
 

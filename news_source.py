@@ -12,6 +12,9 @@ from __future__ import annotations
 import hashlib
 import html
 import re
+import socket
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -61,11 +64,50 @@ def _split_title_source(title: str) -> tuple[str, str]:
     return title.strip(), ""
 
 
+def _transient(e: Exception) -> bool:
+    """다시 해 볼 만한 실패인가.
+
+    503·429·5xx 와 시간초과는 소스 쪽 일시 장애다. 404·400 은 질의가 틀린 것이라
+    다시 해도 같다 — 그런 것을 되풀이하면 소스를 괴롭히기만 한다(KIPRIS 에서 배운
+    것: 빠른 실패를 되풀이하는 것이 가장 위험하다).
+    """
+    if isinstance(e, (TimeoutError, socket.timeout)):
+        return True
+    code = getattr(e, "code", None)
+    if isinstance(code, int):
+        return code == 429 or 500 <= code <= 599
+    # URLError(연결 자체가 안 됨)는 일시적인 쪽으로 본다. HTTPError 는 위에서
+    # 코드로 갈라지므로 여기 오지 않는다.
+    return isinstance(e, urllib.error.URLError)
+
+
 def _fetch_rss(query: str) -> bytes:
+    """RSS 한 갈래. 일시 장애면 cfg.RSS_TRIES 번까지 다시 해 본다.
+
+    왜 필요한가 — 2026-11-28, 열한 카테고리가 **전부** HTTP 503 으로 한 번에
+    실패해 그날 뉴스가 통째로 비었다(아카이브에 11-28 이 아예 없다). 한 번
+    두드려 보고 포기했기 때문이다. 소스가 잠깐 막히는 일은 드물지 않으니
+    몇 초 뒤 다시 해 본다.
+
+    되풀이 횟수를 작게 묶어 두는 이유: 503 은 '지금 과부하' 라는 뜻이고,
+    거기에 빠르게 재시도를 얹으면 상대를 더 밀어붙인다.
+    """
     url = _RSS.format(q=urllib.parse.quote(query))
-    req = urllib.request.Request(url, headers={"User-Agent": _UA})
-    with urllib.request.urlopen(req, timeout=cfg.REQUEST_TIMEOUT) as r:
-        return r.read()
+    last: Exception | None = None
+    for attempt in range(1, max(1, cfg.RSS_TRIES) + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": _UA})
+        try:
+            with urllib.request.urlopen(req, timeout=cfg.REQUEST_TIMEOUT) as r:
+                return r.read()
+        except Exception as e:                   # noqa: BLE001
+            last = e
+            if attempt >= max(1, cfg.RSS_TRIES) or not _transient(e):
+                break
+            wait = cfg.RSS_RETRY_WAIT * attempt  # 5초, 10초 … 선형
+            print(f"    · 재시도 {attempt}/{cfg.RSS_TRIES - 1} "
+                  f"({type(e).__name__}: {e}) — {wait:.0f}초 뒤")
+            time.sleep(wait)
+    raise last if last else RuntimeError("RSS 수집 실패")
 
 
 def _parse_items(xml_bytes: bytes) -> list[dict]:

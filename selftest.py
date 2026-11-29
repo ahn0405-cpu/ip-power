@@ -1779,7 +1779,26 @@ def _origin_checks() -> None:
         check(not _ext,
               f"{_p}: 표준 라이브러리와 저장소 모듈만 쓴다 (밖의 것: {_ext})")
 
-    ROUTINE_MIN = 23 * 60 + 5          # 브리핑 Routine 이 뜨는 시각(UTC) 뒤
+    # 수집이 **들어오면 안 되는 창**: KST 00:00 ~ 08:04 = UTC 15:00 ~ 23:04.
+    # 브리핑 Routine 은 08:04 KST 에 '최신 뉴스 날짜' 를 읽어 그날을 정리하고,
+    # 의도는 어제치다. 수집은 실행된 KST 날짜의 칸을 만든다. 그러니 KST 자정
+    # 뒤 Routine 앞에 수집이 돌면 오늘치(몇 시간 분량) 칸이 먼저 생겨 브리핑이
+    # 조용히 당일치로 바뀐다. 그 밖의 시각은 안전하다 — 예전 검사는 '23:05 UTC
+    # 이후만' 이라 더 좁게 막았는데, 예약이 하나일 때의 단순화였다.
+    #
+    # 예약은 **늦게** 뜬다(2026-11 실측 4시간 30분~7시간 39분). 그래서 적힌
+    # 시각만이 아니라 지연을 더한 구간 전체가 창 밖이어야 한다.
+    BAD_FROM, BAD_TO = 15 * 60, 23 * 60 + 5     # UTC 분, [from, to)
+    DRIFT = 8 * 60                              # 예약 지연 상한으로 볼 값
+
+    def _lands_in_bad(t: int) -> int | None:
+        """t 부터 t+DRIFT 사이에 위험 창에 들어가는 첫 시각(UTC 분), 없으면 None."""
+        for d in range(DRIFT + 1):
+            u = (t + d) % 1440
+            if BAD_FROM <= u < BAD_TO:
+                return u
+        return None
+
     for wf in sorted(_glob.glob(".github/workflows/*.yml")):
         for line in open(wf, encoding="utf-8"):
             m = _re.search(r'^\s*-\s*cron:\s*"(\S+)\s+(\S+)\s', line)
@@ -1790,9 +1809,20 @@ def _origin_checks() -> None:
             check(mi != "0",
                   f"{name}: 예약이 정시가 아니다 (분={mi} — 정시는 누락된다)")
             if mi.isdigit() and hh.isdigit():
-                check(int(hh) * 60 + int(mi) >= ROUTINE_MIN,
-                      f"{name}: 수집이 브리핑 Routine 뒤에 온다 "
-                      f"({hh}:{mi} UTC — 앞서면 브리핑이 당일치로 바뀐다)")
+                hit = _lands_in_bad(int(hh) * 60 + int(mi))
+                check(hit is None,
+                      f"{name}: {hh}:{mi} UTC 예약이 지연 {DRIFT // 60}시간까지 "
+                      f"늦어도 KST 자정~브리핑 Routine 창에 들지 않는다"
+                      + (f" (들어가는 시각 {hit // 60:02d}:{hit % 60:02d} UTC"
+                         f" — 브리핑이 당일치로 바뀐다)" if hit is not None else ""))
+
+    # 위 판정 자체가 맞는지 — 창 안팎의 대표 시각으로 확인한다.
+    check(_lands_in_bad(23 * 60 + 19) is None and _lands_in_bad(4 * 60 + 37) is None,
+          "판정: 23:19·04:37 UTC 는 안전하다")
+    check(_lands_in_bad(22 * 60 + 50) is not None
+          and _lands_in_bad(16 * 60) is not None
+          and _lands_in_bad(10 * 60) is not None,
+          "판정: 22:50·16:00 UTC 와, 지연되면 창에 닿는 10:00 UTC 는 막는다")
 
 
 def _foreign_checks() -> None:
@@ -2516,6 +2546,229 @@ def _probe_fail_reporting() -> None:
               f"(실패 {got['fail']} · 성공 {got['ok']})")
 
 
+def _rss_retry_checks() -> None:
+    """RSS 재시도 — 503 하나에 그날 뉴스를 잃지 않는가.
+
+    2026-11-28, 열한 카테고리가 **전부** HTTP 503 으로 한 번에 실패해 그날
+    아카이브에 날짜가 아예 생기지 않았다. 한 번 두드려 보고 포기했기 때문이다.
+    동시에, 되풀이해도 같은 실패(404 등)를 되풀이하면 소스를 괴롭히기만 한다.
+    두 쪽을 함께 본다.
+    """
+    import io
+    import urllib.error
+    import urllib.request
+
+    import news_config as _nc
+    import news_source as _ns
+
+    print("\n· 뉴스 RSS 재시도")
+
+    class _R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def _calls(seq: list) -> tuple[int, bool]:
+        """seq 를 차례로 돌려주는 가짜 urlopen. 반환 (호출 수, 성공 여부)."""
+        n = [0]
+
+        def fake(req, timeout=None):
+            i = n[0]
+            n[0] += 1
+            v = seq[min(i, len(seq) - 1)]
+            if v is None:
+                return _R(b"<rss><channel></channel></rss>")
+            if isinstance(v, int):
+                raise urllib.error.HTTPError("u", v, "x", {}, None)
+            raise v()
+
+        keep_open = urllib.request.urlopen
+        keep_wait = _nc.RSS_RETRY_WAIT
+        _nc.RSS_RETRY_WAIT = 0.0       # 시험은 기다리지 않는다
+        urllib.request.urlopen = fake
+        try:
+            try:
+                _ns._fetch_rss("q")
+                ok = True
+            except Exception:          # noqa: BLE001
+                ok = False
+        finally:
+            urllib.request.urlopen = keep_open
+            _nc.RSS_RETRY_WAIT = keep_wait
+        return n[0], ok
+
+    check(_nc.RSS_TRIES >= 2,
+          f"재시도가 켜져 있다 (RSS_TRIES={_nc.RSS_TRIES})")
+
+    n, ok = _calls([503, None])
+    check(ok and n == 2, f"503 한 번 뒤 성공하면 건진다 (호출 {n}회)")
+
+    n, ok = _calls([503])
+    check(not ok and n == _nc.RSS_TRIES,
+          f"계속 503 이면 정해진 횟수만 시도하고 포기한다 (호출 {n}회)")
+
+    n, ok = _calls([TimeoutError, None])
+    check(ok and n == 2, f"시간초과도 다시 해 본다 (호출 {n}회)")
+
+    # 핵심 구분 — 되풀이가 무의미한 실패는 한 번만. KIPRIS 에서 배운 것이다:
+    # 빠른 실패를 되풀이하는 것이 가장 위험하다.
+    for code in (400, 404):
+        n, ok = _calls([code])
+        check(not ok and n == 1,
+              f"HTTP {code} 는 다시 하지 않는다 (호출 {n}회) — 질의가 틀린 것이다")
+
+
+def _health_gate_checks() -> None:
+    """건강 기록과 워크플로 점검 — 조용한 실패가 눈에 보이는가.
+
+    빌드는 수집이 실패해도 일부러 살아남는다. 그 대가로 요란한 실패가 조용한
+    실패가 됐다(11-28: 뉴스 0건인데 워크플로는 success). 점검 단계가 배포 뒤에
+    실행을 실패로 떨어뜨려 GitHub 기본 실패 알림을 띄우는 것이 그 대비다.
+
+    판정은 health_gate.py 한 곳에 있고 일일·주간 워크플로가 둘 다 그것을 부른다.
+    그래서 (1) 두 워크플로가 **배포 뒤 · if: always()** 로 그것을 부르는지와
+    (2) 그 파일을 실제로 실행했을 때의 판정을 따로 본다.
+    """
+    import json as _json
+    import os as _os
+    import pathlib
+    import re
+    import subprocess
+    import tempfile
+
+    print("\n· 실행 건강 점검 (조용한 실패 막기)")
+
+    # 두 워크플로가 점검을 **배포 뒤**에, 앞 단계가 실패해도 돌게 부르는지.
+    # 앞에 두면 수집이 실패한 날 사이트가 아예 갱신되지 않는다 — 9월에 일부러
+    # 고른 '사이트는 살린다' 를 되돌리는 셈이다. 주석은 걷어내고 본다.
+    for name in ("daily-power-news.yml", "weekly-power-patents.yml"):
+        raw = pathlib.Path(".github/workflows", name).read_text(encoding="utf-8")
+        lines = [l for l in raw.split("\n") if not l.strip().startswith("#")]
+        steps, cur = [], None
+        for l in lines:                     # '      - name:' 단위로 단계를 자른다
+            if re.match(r"^\s{6}- name:", l):
+                cur = [l]
+                steps.append(cur)
+            elif cur is not None:
+                cur.append(l)
+        blocks = ["\n".join(s) for s in steps]
+        i_dep = next((i for i, b in enumerate(blocks) if "gh-pages 로 배포" in b), -1)
+        i_gate = next((i for i, b in enumerate(blocks)
+                       if re.search(r"run:\s*python3?\s+health_gate\.py", b)), -1)
+        check(i_dep >= 0 and i_gate > i_dep,
+              f"{name}: 점검 단계가 배포 뒤에 있다 (수집이 실패한 날에도 사이트는 갱신된다)")
+        check(i_gate >= 0 and "if: always()" in blocks[i_gate],
+              f"{name}: 점검 단계는 앞 단계가 실패해도 돈다 (if: always())")
+
+    gate = pathlib.Path("health_gate.py").resolve()
+
+    def _gate(health: dict) -> tuple[bool, int]:
+        """반환 (실패로 표시했나, ::error:: 줄 수)."""
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "build_health.json").write_text(
+            _json.dumps(health, ensure_ascii=False), encoding="utf-8")
+        env = dict(_os.environ, GITHUB_STEP_SUMMARY=str(d / "s.md"))
+        r = subprocess.run([sys.executable, str(gate)], cwd=d, env=env,
+                           capture_output=True, text=True, timeout=60)
+        errs = sum(1 for l in r.stdout.split("\n") if l.startswith("::error::"))
+        return r.returncode != 0, errs
+
+    base = {"news": {"ok": True}, "news_latest": "2026-11-29",
+            "brief": {"date": "2026-11-28", "lag_days": 1, "ok": True, "max": 3},
+            "patent_brief": {"week": "2026-11-23", "lag_days": 6, "ok": True,
+                             "max": 16},
+            "kipris": {"ok": True, "note": ""}, "ok": True, "bad": []}
+
+    def _with(**kw) -> dict:
+        h = _json.loads(_json.dumps(base))
+        h.update(kw)
+        return h
+
+    failed, _ = _gate(base)
+    check(not failed, "평상시(브리핑 지연 1일)에는 통과한다 — 거짓 경보가 없다")
+
+    failed, errs = _gate(_with(news={"ok": False, "why": "모든 카테고리(11개) 수집 실패"}))
+    check(failed and errs == 1, "뉴스가 통째로 빈 날은 실패로 표시한다 (11-28 재현)")
+
+    failed, _ = _gate(_with(brief={"date": "2026-11-20", "lag_days": 9,
+                                   "ok": False, "max": 3}))
+    check(failed, "서술형 브리핑이 멈추면 실패로 표시한다 (Claude Routine 정지)")
+
+    failed, _ = _gate(_with(kipris={"ok": False, "note": "차단기 작동"}))
+    check(failed, "KIPRIS 차단기가 내려가면 실패로 표시한다")
+
+    # 주간 워크플로는 뉴스를 모으지 않는다 → ok 가 None 이다. 이것을 실패로 보면
+    # 특허 실행이 매주 거짓 경보를 낸다.
+    failed, _ = _gate(_with(news={"ok": None, "why": "수집 안 함"}))
+    check(not failed, "뉴스를 모으지 않은 실행은 실패가 아니다 (주간 특허 워크플로)")
+
+    failed, errs = _gate(_with(news={"ok": False, "why": "503"},
+                               brief={"date": "2026-11-10", "lag_days": 19,
+                                      "ok": False, "max": 3}))
+    check(failed and errs == 2, f"여러 문제를 모두 보고한다 (오류 {errs}개)")
+
+    # 빌드가 건강 기록을 실제로 쓰는지. 점검만 있고 기록이 없으면 늘 통과한다.
+    # 문자열로 찾으면 안 된다 — 'def _write_health(' 정의에도 걸려서, main 의
+    # 호출을 지워도 통과했다(실측: 변이를 놓쳤다). 그래서 main() 안의 **호출**을
+    # 구문 트리에서 찾는다.
+    import ast as _ast
+    bs = pathlib.Path("build_site.py").read_text(encoding="utf-8")
+    code = "\n".join(re.sub(r"#.*$", "", l) for l in bs.split("\n"))
+    _main = next((n for n in _ast.walk(_ast.parse(bs))
+                  if isinstance(n, _ast.FunctionDef) and n.name == "main"), None)
+    _calls = [] if _main is None else [
+        n for n in _ast.walk(_main)
+        if isinstance(n, _ast.Call) and getattr(n.func, "id", "") == "_write_health"]
+    check(bool(_calls) and "build_health.json" in code,
+          "빌드가 main() 끝에서 건강 기록을 남긴다")
+
+    # 브리핑 지연 임계값이 평상시 지연(1일)보다 넉넉한지. 1 로 조이면 하루만
+    # 늦어도 매일 실패 알림이 와서 아무도 안 보게 된다.
+    import build_site as _bs
+    check(_bs.BRIEF_LAG_MAX >= 2,
+          f"브리핑 지연 임계값이 평상시 지연보다 넉넉하다 ({_bs.BRIEF_LAG_MAX}일)")
+
+    # 빌드가 **쓰는** 기록 자체가 맞는지. 위 점검 시험은 기록을 지어서 먹이므로,
+    # 빌드가 기록을 틀리게 쓰는 경우는 못 잡는다 — 그래서 직접 돌려 본다.
+    def _written(news_ok, news_days: dict, brief_date: str) -> dict:
+        d = pathlib.Path(tempfile.mkdtemp())
+        keep_cwd, keep_h = _os.getcwd(), dict(_bs._HEALTH)
+        _bs._HEALTH.clear()
+        if news_ok is not None:
+            _bs._HEALTH["news"] = ({"ok": True} if news_ok
+                                   else {"ok": False, "why": "503"})
+        _os.chdir(d)
+        try:
+            _bs._write_health(news_days, [{"date": brief_date}],
+                              [{"week": "2026-11-23"}], "")
+            return _json.loads((d / "build_health.json").read_text(encoding="utf-8"))
+        finally:
+            _os.chdir(keep_cwd)
+            _bs._HEALTH.clear()
+            _bs._HEALTH.update(keep_h)
+
+    days = {"2026-11-27": {}, "2026-11-29": {}}
+    h = _written(True, days, "2026-11-28")
+    check(h["ok"] and h["brief"]["lag_days"] == 1,
+          f"평상시 기록: 정상 · 브리핑 지연 1일 (받은 값 {h['brief']['lag_days']})")
+    h = _written(False, days, "2026-11-28")
+    check(not h["ok"] and "news" in h["bad"],
+          "수집이 통째로 실패하면 기록에 news 실패로 남는다")
+    h = _written(True, days, "2026-11-20")
+    check(not h["ok"] and "brief" in h["bad"] and h["brief"]["lag_days"] == 9,
+          f"브리핑이 9일 뒤처지면 기록에 brief 실패로 남는다 "
+          f"(받은 값 {h['brief']['lag_days']}일)")
+    h = _written(None, days, "2026-11-28")
+    check(h["ok"] and h["news"]["ok"] is None,
+          "뉴스를 모으지 않은 실행은 기록에서도 실패가 아니다")
+
+    # 빌드 경로가 수집 실패를 실제로 기록에 옮기는지 — CollectFailed 를 잡는
+    # 자리에서 _HEALTH 를 채우지 않으면 위 기록은 늘 '수집 안 함' 이 된다.
+    seg = code[code.find("except news_source.CollectFailed"):]
+    seg = seg[:seg.find("# ── 특허 수집")]
+    check('_HEALTH["news"]' in seg and '"ok": False' in seg,
+          "수집 실패를 잡는 자리에서 건강 기록에 실패를 적는다")
+
+
 def main() -> int:
     today = datetime(2026, 7, 27)
     orig = (ps._search, ps._get_token, cfg.OPS_KEY, cfg.OPS_SECRET, cfg.REQUEST_DELAY)
@@ -2744,6 +2997,8 @@ def main() -> int:
     _news_outage_checks()
     _site_url_checks()
     _kipris_rate_checks()
+    _rss_retry_checks()
+    _health_gate_checks()
 
     print(f"\n{'실패 ' + str(len(FAILS)) + '건' if FAILS else '전부 통과'}")
     return 1 if FAILS else 0

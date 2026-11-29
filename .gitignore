@@ -3,3 +3,6 @@ site/
 _prev/
 __pycache__/
 *.pyc
+
+# 빌드가 매번 새로 쓰는 실행 건강 기록(워크플로 점검 단계가 읽는다). 커밋하지 않는다.
+build_health.json
