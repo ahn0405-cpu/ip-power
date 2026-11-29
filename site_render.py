@@ -915,7 +915,9 @@ a{color:inherit}
 .spk circle{fill:var(--accent2)}
 .trow .tr{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--muted);font-weight:700;
   word-break:keep-all;cursor:help}
-.trow .tcaveat{margin:7px 0 0;font-size:11px;line-height:1.6;color:var(--muted);opacity:.85}
+/* 표 밖에서도 쓰인다(국유특허 출처 줄·분야별 경쟁 구도 단서). 예전엔 .trow 안에만
+   걸려 있어 그 두 줄이 본문 크기·본문 색으로 크게 나왔다. */
+.tcaveat{margin:7px 0 0;font-size:11px;line-height:1.6;color:var(--muted);opacity:.85}
 /* ① 지분 막대 — 칸 사이는 테두리가 아니라 배경색 틈(2px)으로 가른다 */
 .shbar{display:flex;gap:2px;height:9px;margin:10px 0 6px;border-radius:999px;overflow:hidden}
 .shbar i{display:block;height:100%}

@@ -2928,6 +2928,12 @@ console.log(JSON.stringify(r));""".replace("ITEM", json.dumps(item, ensure_ascii
     check("ststale" in r["oldPage"] and "배전반 절연파괴 감시" in r["oldPage"],
           "실제 국유특허 화면에 경고가 붙고, 목록은 그대로 보인다 (내리지 않는다)")
     check("ststale" not in r["newPage"], "오늘 받은 목록에는 경고가 없다")
+    # 출처 줄(tcaveat)은 표(.trow) 밖에서도 쓰인다. 규칙이 .trow 안에만 걸려 있으면
+    # 그 줄이 본문 크기·본문 색으로 나온다(실측: 국유특허 출처·경쟁 구도 단서 16px).
+    import re as _re
+    css = _re.sub(r"/\*.*?\*/", "", _sr._CSS, flags=_re.S)
+    check(bool(_re.search(r"(?:^|\})[ \t]*\.tcaveat\s*\{", css, _re.M)),
+          "출처 줄 스타일(.tcaveat)이 표 밖에서도 걸린다 (부모 선택자에 묶이지 않는다)")
 
 
 def _slim_home_checks() -> None:
