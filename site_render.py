@@ -570,6 +570,46 @@ def _patent_feed(patent_weeks: dict[str, dict], stats: dict | None = None) -> di
     }
 
 
+# 홈의 두 패널(출원인×분야 매트릭스, 해외 출원인의 국내 공개)이 특허에서 읽는
+# 필드는 이 다섯뿐이다. 브라우저의 homePatents() 가 같은 이름으로 되살린다 —
+# 패널 함수가 새 필드를 읽기 시작하면 여기에도 넣어야 한다(selftest 가 지킨다).
+SLIM_FIELDS = ("aName", "aCountry", "aFlag", "category", "office")
+
+
+def _slim_patents(items: list[dict]) -> dict:
+    """홈 패널용 가벼운 사본 — **전체** 특허의 다섯 필드만, 열 단위로 접는다.
+
+    왜 필요한가. 홈 아래쪽 두 패널은 특허 전체(약 5만 건)를 세서 그린다. 그래서
+    홈만 열어도 나머지 목록 두 묶음(실측 gzip 1.7 MB + 3.7 MB)을 곧바로 받았고,
+    그것이 다 올 때까지 두 패널은 비어 있었다. 방문 한 번에 약 5.9 MB.
+
+    다섯 필드만 접어 인라인하면 gzip 약 318 KB 로 같은 그림을 첫 화면에 그린다.
+    나머지 목록은 뉴스·특허·경쟁·활용 탭으로 가거나 검색할 때 받는다.
+
+    출원인 세 필드(이름·국적·국기)는 출원인마다 같으므로 표로 한 번만 싣고,
+    행은 [출원인 번호, 분야 번호, 공개국 번호, 건수] 로 같은 조합을 묶는다
+    (실측 49,703행 → 19,783행). 묶을 때 처음 나온 순서를 지킨다 — 패널이 동률을
+    순서로 가르는 곳이 있으면 결과가 달라질 수 있어서다.
+    """
+    tables: dict[str, list] = {"apps": [], "cats": [], "offices": []}
+    index: dict[str, dict] = {k: {} for k in tables}
+
+    def ix(name: str, key):
+        if key not in index[name]:
+            index[name][key] = len(tables[name])
+            tables[name].append(list(key) if isinstance(key, tuple) else key)
+        return index[name][key]
+
+    combo: dict[tuple, int] = {}        # dict 는 넣은 순서를 지킨다
+    for it in items:
+        k = (ix("apps", (it.get("aName") or "", it.get("aCountry") or "",
+                         it.get("aFlag") or "")),
+             ix("cats", it.get("category") or ""),
+             ix("offices", it.get("office") or ""))
+        combo[k] = combo.get(k, 0) + 1
+    return {**tables, "rows": [[*k, n] for k, n in combo.items()]}
+
+
 def _split_items(sec: dict, keep: int, name: str, site_dir: Path) -> int:
     """items 를 '최근 keep 건'(인라인)과 나머지(별도 파일)로 가른다. 반환: 뒷부분 건수.
 
@@ -583,6 +623,8 @@ def _split_items(sec: dict, keep: int, name: str, site_dir: Path) -> int:
     sec["total"] = len(items)          # 화면이 '전체 몇 건인지'는 늘 알아야 한다
     if INLINE_ALL or len(items) <= keep:
         return 0
+    if name == "patents":
+        sec["slim"] = _slim_patents(items)
 
     def when(it):
         return (it.get("published") or it.get("pub_date")
@@ -861,7 +903,6 @@ a{color:inherit}
 .trow .tout{font-size:10px;font-weight:800;color:var(--accent);cursor:help;
   border:1px solid var(--accent);border-radius:999px;padding:1px 7px;margin-left:6px;
   white-space:nowrap}
-.trow .thp{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .trow .tb{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700}
 .trow .tb span{border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);
   font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px}
@@ -891,12 +932,6 @@ a{color:inherit}
 .blk .blkd{margin-left:auto;font-weight:600;letter-spacing:0;
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .subrow{margin-top:2px}
-/* 좁은 화면에서 분야 이름이 낱말 가운데서 잘렸다('전력수급·수 / 요관리') — 머리글이
-   한 줄에 묶여 있어서다. 줄바꿈을 허용하고 건수를 통째로 아랫줄로 내린다. */
-.subrow .subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;
-  font-size:13px;font-weight:700;word-break:keep-all}
-.subrow .subd{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);
-  white-space:nowrap;font-variant-numeric:tabular-nums}
 /* 카드 안 두 막대는 **같은 높이**다. 처음에는 기술 막대만 24px 로 키웠는데(칸 안에
    이름을 넣느라), 출원인 막대가 9px 로 남아 기술 쪽이 더 중요해 보였다 — 이 카드의
    머리 물음은 '누가' 쪽이다. 칸 안 글자는 진한 파랑 위 흰색이라 대비가 충분하다. */
@@ -939,7 +974,6 @@ a{color:inherit}
   min-width:2.4em;text-align:right}
 .shns .sbn.rest b{color:var(--muted)}
 .shns .sbn.rest>i{background:var(--line)}
-@media (max-width:560px){ .subrow .subd{margin-left:0;flex-basis:100%} }
 /* ③ 국내 권리는 '누가 갖고 있나' 와 성격이 다른 신호 → 모양을 달리한다 */
 .tkr{margin:9px 0 0;padding:7px 10px;border-radius:8px;background:var(--bg);
   border:1px solid var(--line);border-left:3px solid var(--accent);
@@ -949,9 +983,6 @@ a{color:inherit}
   font-variant-numeric:tabular-nums}
 .tkr .krmore{color:var(--muted);font-weight:700;cursor:help;
   border-bottom:1px dotted var(--muted)}
-.trow .nonews{color:var(--muted);opacity:.8}
-.golink{font:inherit;font-size:12px;font-weight:700;color:var(--accent2);background:none;
-  border:0;padding:0;cursor:pointer;text-decoration:underline}
 /* 절 바로가기 — 서브탭 대신. 내용을 숨기지 않고 이동만 빠르게 한다 */
 .jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}
 .jump button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;
@@ -1135,9 +1166,6 @@ a{color:inherit}
 .kafoot{margin:13px 0 0;padding-top:11px;border-top:1px solid var(--line);
   font-size:12.5px;line-height:1.65;color:var(--muted)}
 .kafoot b{color:var(--ink)}
-.kalist{margin-top:18px}
-.kalist .kah{margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.kasub{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
 .ksolo{margin-top:14px;border-top:1px solid var(--line);padding-top:11px}
 .ksolo>summary{cursor:pointer;font-size:12.5px;font-weight:800;list-style:none}
 .ksolo>summary::-webkit-details-marker{display:none}
@@ -1358,7 +1386,6 @@ a{color:inherit}
 .lead .nm .rk{color:var(--muted);font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
 .lead .bar{height:15px;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
 .lead .bar.cap{background:repeating-linear-gradient(135deg,var(--accent) 0 7px,var(--line) 7px 10px)}
-.lead .val .plus{color:var(--muted);font-weight:700;margin-left:1px}
 .lead .val{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lead .val .co{color:var(--muted);font-weight:500;font-size:11.5px;margin-left:5px}
 .pmxwrap{overflow-x:auto}
@@ -1589,6 +1616,35 @@ function _grab(url, retry){
       return new Promise(ok=>setTimeout(ok, 1500)).then(()=>_grab(url, 0)); });
 }
 
+// 홈 두 패널(매트릭스·해외 국내공개)이 쓸 특허 목록. 다 받았으면 진짜 목록을,
+// 아니면 서버가 접어 보낸 가벼운 사본(전체 건수 · 다섯 필드)을 펼쳐 쓴다.
+// 사본은 전체를 담고 있어 숫자가 다 받은 뒤와 같다 — 그래서 홈은 나머지 목록을
+// 기다리지 않는다. (홈만 보고 가는 사람이 5 MB 넘게 받던 이유가 이 두 패널이었다.)
+let _slimCache = null;
+function homePatents(){
+  if(FULL) return FEED.patents.items||[];
+  const s = FEED.patents.slim;
+  if(!s) return null;                 // 사본이 없으면 예전처럼 다 받을 때까지 기다린다
+  if(!_slimCache){
+    _slimCache = [];
+    s.rows.forEach(r => {               // [출원인, 분야, 공개국, 건수] — 건수만큼 펼친다
+      const a = s.apps[r[0]];
+      const it = {aName:a[0], aCountry:a[1], aFlag:a[2], category:s.cats[r[1]], office:s.offices[r[2]]};
+      for(let i=0;i<r[3];i++) _slimCache.push(it);
+    });
+  }
+  return _slimCache;
+}
+
+// 나머지 목록은 **필요해질 때** 받는다 — 홈 밖으로 가거나(뉴스·특허·경쟁·활용),
+// 공유 주소로 다른 탭에서 시작할 때. 한 번만 시작한다.
+let HYDRATING = false;
+function ensureFull(){
+  if(FULL || HYDRATING) return;
+  HYDRATING = true;
+  hydrate();
+}
+
 function hydrate(){
   if(FULL) return;
   const jobs = ['news','patents'].filter(t=>FEED[t].rest).map(t =>
@@ -1597,6 +1653,7 @@ function hydrate(){
   Promise.all(jobs).then(()=>{
     FULL = true; HYDFAIL = '';
     ['news','patents'].forEach(t=>{ delete FEED[t].rest; });
+    delete FEED.patents.slim; _slimCache = null;   // 진짜 목록이 왔으니 사본은 버린다
     // 항목에서 만든 캐시는 전부 버린다. 지연 로딩 전에는 items 가 바뀌는 일이
     // 없어서 한 번 만들고 끝이었지만, 이제는 남겨 두면 화면이 '다 받았다'고
     // 하면서 최근분으로만 계산한 값을 계속 보여준다.
@@ -1738,8 +1795,6 @@ function filtered(){
 function fmtDate(iso){ if(!iso) return ''; const t=Date.parse(iso); if(isNaN(t)) return esc(iso);
   const d=new Date(t); const p=n=>String(n).padStart(2,'0');
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
-function fmtDay(iso){ if(!iso) return ''; const t=Date.parse(iso); if(isNaN(t)) return esc(iso);
-  const d=new Date(t); const p=n=>String(n).padStart(2,'0'); return (d.getMonth()+1)+'-'+p(d.getDate()); }
 
 function card(it, cm){
   const c = cm[it.category] || {emoji:'',name:it.category};
@@ -1819,7 +1874,10 @@ function briefHTML(){
   const pts=(b.points||[]).map(p=>'<div class="pt"><div class="pl">'+esc(p.emoji||'')+' '+esc(p.label||'')
     +'</div><div class="px">'+esc(p.text||'')+'</div></div>').join('');
   const foot=[];
-  if(b.author) foot.push('✍️ '+esc(b.author)+(b.mode?' · '+esc(b.mode):''));
+  // 저장된 b.mode 는 쓰지 않는다. 브리핑마다 '반자동(사람 확인 후 커밋)' 이 적혀
+  // 있지만 사실이 아니게 됐다 — 지금은 매일 아침 Routine 이 쓰고 중계 워크플로가
+  // 사람 손 없이 반영한다. 지난 브리핑 121개를 고쳐 쓰는 대신 화면에서 바로잡는다.
+  if(b.author) foot.push('✍️ '+esc(b.author)+' · 자동 작성');
   if(b.basis) foot.push('<span class="sep">·</span> '+esc(b.basis));
   if(b.note) foot.push('<span class="sep">·</span> '+esc(b.note));
   return '<div class="brief'+(briefCollapsed?' collapsed':'')+'" id="sec-brief">'
@@ -2283,10 +2341,11 @@ function renderHome(){
   // 일인가' 를 말하는 자리고, 분야를 하나씩 견주는 일은 '누구와 부딪히나' 를 묻는
   // 자리에서 필요하다 — 거기 창구가 바로 아래 있다.
   const pb=patentBriefHomeHTML(), pk=patentPickPanelHTML();
-  const mx=FULL ? matrixHomeHTML(FEED.patents.items||[]) : '';
+  const hp=homePatents();
+  const mx=hp ? matrixHomeHTML(hp) : '';
   // 해외 국내공개는 **맨 아래**다. 앞의 것들이 '우리 쪽에 무엇이 있나' 를 말하고
   // 이것은 '밖에서 무엇이 들어와 있나' 를 말한다 — 안을 다 보고 밖을 보는 차례다.
-  const kr=FULL ? krHomeHTML(FEED.patents.items||[]) : '';
+  const kr=hp ? krHomeHTML(hp) : '';
   if(pb||pk||mx||kr){
     parts.push('<div class="sec">📄 특허</div>'
       + ((pb||pk)? '<div class="homebot'+((pb&&pk)?'':' single')+'">'+(pb||'')+(pk||'')+'</div>' : '')
@@ -3073,6 +3132,9 @@ function renderGuide(){
 
 function render(){
   const home = state.tab==='home', guide = state.tab==='guide';
+  // 홈은 가벼운 사본으로 다 그린다. 사본이 없는 빌드(INLINE_ALL 이 아닌데 사본이
+  // 빠진 경우)라면 홈도 예전처럼 나머지를 받아야 패널이 채워진다.
+  if(!home || !FEED.patents.slim) ensureFull();
   document.querySelector('.wrap').classList.toggle('homemode', home||guide);
   $('#home').hidden = !home;
   $('#guide').hidden = !guide;
@@ -4133,7 +4195,7 @@ $('#savedonly').setAttribute('aria-pressed', state.savedOnly);
 $('#unreadonly').setAttribute('aria-pressed', state.unreadOnly);
 document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===state.tab));
 updateViewToggle(); renderChips(); wire(); render();
-// 첫 화면을 그린 **뒤에** 나머지를 받는다. 순서가 바뀌면 지연 로딩의 뜻이 없다.
-hydrate();
+// 나머지 목록은 render() 가 홈 밖에서 처음 불릴 때 받는다(ensureFull). 홈에서
+// 시작했으면 여기서는 받지 않는다 — 홈은 인라인 데이터만으로 다 그려진다.
 localStorage.setItem(LS_KEY, Date.now());
 """

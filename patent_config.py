@@ -30,7 +30,6 @@ REGION_LABEL = {
     "JP": ("🇯🇵", "일본"), "EU": ("🇪🇺", "유럽"),
 }
 # (구)코드 호환: site_render 가 참조하던 이름 유지
-COUNTRIES = REGIONS
 COUNTRY_LABEL = REGION_LABEL
 
 # 서지상세가 주는 applicantCountry 는 실제 나라 코드(DE·DK·TW·CA…)다. 화면의
@@ -681,7 +680,6 @@ def classify(codes: list[str], fallback: str = "") -> str:
 
 
 CATEGORY_BY_KEY = {c["key"]: c for c in CATEGORIES}
-APPLICANT_BY_NAME = {a["name"]: a for a in APPLICANTS}
 
 
 def is_mock() -> bool:

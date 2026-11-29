@@ -49,7 +49,7 @@ else:
 
 def _load_brief(name: str = "brief.json") -> dict | None:
     """저장소에 커밋된 서술형 브리핑을 읽는다(뉴스=brief.json 매일, 특허=patent_brief.json
-    매주). 반자동(사람이 갱신·커밋)이라 수집·빌드 자동화와 분리돼 있고, 파일이 없거나
+    매주). Claude Routine 이 쓰고 중계 워크플로가 반영해 수집·빌드와 분리돼 있고, 파일이 없거나
     깨지면 조용히 건너뛴다(수집·렌더는 정상)."""
     f = Path(__file__).resolve().parent / name
     if not f.exists():
@@ -285,12 +285,16 @@ def _write_health(news_days: dict, briefs: list, pbriefs: list,
         print("   (사이트는 기존 아카이브로 정상 배포됩니다 — 자료만 덜 찼습니다)")
 
 
-# 전체 아카이브를 index.html 에 인라인하는 구조라 페이지 용량이 계속 자란다.
-# 항목별 필드를 다듬는 최적화는 실측상 의미가 없었다 — 중복 필드(특허 url·country·
-# aFlag·week)를 다 걷어내도 gzip 기준 3.6% 뿐이다. 반복이 많은 데이터는 압축이 이미
-# 처리한다. 실제로 관리해야 하는 건 총량이라, 매 빌드마다 압축 전송량을 찍고 임계를
-# 넘으면 경고한다. 넘어가면 최근 구간만 인라인하고 과거분은 따로 받는 구조를 볼 시점이다.
-PAYLOAD_WARN_KB = int(os.getenv("NEWS_PAYLOAD_WARN_KB", "700"))
+# 첫 화면(index.html)의 압축 전송량을 매 빌드 찍고, 기준을 넘으면 경고한다.
+# 항목별 필드를 다듬는 최적화는 실측상 의미가 작다 — 반복이 많은 데이터는 압축이
+# 이미 처리한다(중복 필드를 다 걷어내도 3.6%). 관리할 것은 총량이다.
+#
+# 기준 1,000 KB 인 이유(2026-11-29): 홈 두 패널용 가벼운 사본(site_render.
+# _slim_patents, 실측 약 250 KB)을 인라인하면서 첫 화면이 약 520 → 780 KB 가 됐다.
+# 대신 홈 방문 한 번의 총 전송량은 약 5.9 MB → 0.78 MB 로 줄었다 — 예전에는 홈만
+# 열어도 나머지 목록(1.7 + 3.7 MB)을 곧바로 받았다. 사본은 출원인 수에 비례해
+# 자라므로 여유를 두되, 넘으면 원인을 짚을 수 있게 아래 경고에 함께 적는다.
+PAYLOAD_WARN_KB = int(os.getenv("NEWS_PAYLOAD_WARN_KB", "1000"))
 
 
 def _report_payload(index_path) -> None:
@@ -305,8 +309,8 @@ def _report_payload(index_path) -> None:
         # 남은 원인은 둘 중 하나다 → 아무거나 줄이라고 하면 엉뚱한 데를 깎는다.
         print(f"       ⚠️ 압축 전송량이 기준({PAYLOAD_WARN_KB} KB)을 넘었습니다 — "
               "분리 로딩은 이미 켜져 있으니 (1) NEWS_INLINE_ALL 로 빌드했는지, "
-              "(2) 인라인 분량(NEWS_INLINE_NEWS·NEWS_INLINE_PATENTS)이 커졌는지 "
-              "보세요.")
+              "(2) 인라인 분량(NEWS_INLINE_NEWS·NEWS_INLINE_PATENTS)이 커졌는지, "
+              "(3) 홈 패널용 사본이 출원인 수와 함께 커졌는지 보세요.")
 
 
 if __name__ == "__main__":

@@ -1523,9 +1523,11 @@ def _origin_checks() -> None:
     # 정의만 보면 안 된다 — 부르는 줄이 있어야 화면에 뜬다.
     # 부르기만 해서는 모자란다 — 부른 값이 홈 마크업에 **들어가야** 뜬다.
     # (변이시험: 'FULL ?' 를 'false ?' 로 바꿔도 '부른다' 만 보면 통과했다.)
-    check("const mx=FULL ? matrixHomeHTML(FEED.patents.items" in js
-          and "+mx+" in js,
-          "홈이 매트릭스 축약판을 부르고 그 값을 화면에 넣는다")
+    # 홈 두 패널은 homePatents()(다 받았으면 전체 목록, 아니면 전체를 담은 가벼운
+    # 사본)로 그린다. 걸러진 목록이 아니라 전체여야 한다.
+    check("const hp=homePatents();" in js
+          and "const mx=hp ? matrixHomeHTML(hp)" in js and "+mx+" in js,
+          "홈이 매트릭스 축약판을 (전체로) 부르고 그 값을 화면에 넣는다")
     mh = js[js.find("function matrixHomeHTML"):]
     mh = mh[:mh.find("\n}")]
     check("top:MTX_HOME" in mh and "const MTX_HOME = 3;" in js and "fixed:true" in mh,
@@ -1617,15 +1619,15 @@ def _origin_checks() -> None:
     khome = khome[:khome.find("\n}")]
     check("krAnalysisHTML(rows, krAll, cm)" in khome and "homepanel" in khome,
           "홈 판본이 그림을 그린다")
-    check("const kr=FULL ? krHomeHTML(FEED.patents.items" in js
+    check("const kr=hp ? krHomeHTML(hp)" in js
           and "+ (kr? '<div class=\"homemx\">'+kr+'</div>' : '')" in js,
-          "홈이 그 판본을 부르고 그 값을 화면에 넣는다")
+          "홈이 그 판본을 (전체로) 부르고 그 값을 화면에 넣는다")
     # 홈은 걸러진 목록이 아니라 **전체**를 센다 — filtered() 를 넘기면 검색 상태에
     # 따라 홈의 수치가 흔들린다.
     check("krHomeHTML(filtered())" not in js,
           "홈은 걸러진 목록이 아니라 전체에서 센다")
     # 목록이 맨 아래에 오려면 매트릭스 뒤에 놓여야 한다.
-    check(js.find("const mx=FULL ? matrixHomeHTML") < js.find("const kr=FULL ? krHomeHTML"),
+    check(0 <= js.find("const mx=hp ? matrixHomeHTML") < js.find("const kr=hp ? krHomeHTML"),
           "해외 국내공개가 홈 맨 아래에 온다")
     ka = js[js.find("function krAnalysisHTML("):]
     ka = ka[:ka.find("\nfunction ", 10)]
@@ -2617,6 +2619,90 @@ def _rss_retry_checks() -> None:
               f"HTTP {code} 는 다시 하지 않는다 (호출 {n}회) — 질의가 틀린 것이다")
 
 
+def _slim_home_checks() -> None:
+    """홈은 가벼운 사본으로 그리고, 나머지 목록은 필요할 때만 받는가.
+
+    예전에는 홈만 열어도 나머지 목록(gzip 1.7 + 3.7 MB)을 곧바로 받았다. 홈 두
+    패널이 특허 전체를 세서 그렸기 때문이다. 이제 서버가 그 패널이 읽는 다섯
+    필드만 접어 인라인하고(_slim_patents), 나머지는 홈 밖으로 갈 때 받는다.
+    실측: 홈 방문 5.9 MB → 0.78 MB, 사본으로 그린 패널 == 전체로 그린 패널.
+    """
+    import collections
+    import re
+
+    import site_render as _sr
+
+    print("\n· 홈 가벼운 사본 · 필요할 때 받기")
+
+    # (1) 접었다 펴면 원래와 같다 — 다섯 필드 기준 다중집합이 같아야 한다.
+    items = [
+        {"aName": "한국전력공사", "aCountry": "KR", "aFlag": "🇰🇷", "category": "y04s10", "office": "KR", "title": "x"},
+        {"aName": "한국전력공사", "aCountry": "KR", "aFlag": "🇰🇷", "category": "y04s10", "office": "KR", "title": "y"},
+        {"aName": "Toyota", "aCountry": "JP", "aFlag": "🇯🇵", "category": "y04s30", "office": "KR"},
+        {"aName": "Toyota", "aCountry": "JP", "aFlag": "🇯🇵", "category": "y04s30", "office": "US"},
+        {"aName": "", "category": None, "office": "CN"},
+    ]
+    s = _sr._slim_patents(items)
+    back = []
+    for a_i, c_i, o_i, n in s["rows"]:
+        a = s["apps"][a_i]
+        back += [(a[0], a[1], a[2], s["cats"][c_i], s["offices"][o_i])] * n
+    want = [tuple((it.get(f) or "") for f in _sr.SLIM_FIELDS) for it in items]
+    check(collections.Counter(back) == collections.Counter(want),
+          "사본을 펴면 다섯 필드가 원래 목록과 같다 (건수 포함)")
+    check(len(s["rows"]) == 4 and len(s["apps"]) == 3,
+          f"같은 조합은 건수로 묶고 출원인은 표로 한 번만 싣는다 "
+          f"(행 {len(s['rows'])} · 출원인 {len(s['apps'])})")
+    check("title" not in str(s),
+          "사본에는 다섯 필드 말고는 담지 않는다")
+
+    # (2) 홈 패널이 읽는 필드가 사본에 다 있는가. 패널 함수가 새 필드를 읽기
+    #     시작했는데 사본에 없으면, 홈에서만 그 값이 빈 채로 그려진다(조용한 오류).
+    #     두 패널에서 출발해 부르는 함수를 따라가며 항목 필드(it.X)를 모은다.
+    js = _sr._JS
+
+    def body(name: str) -> str:
+        i = js.find("function " + name + "(")
+        if i < 0:
+            return ""
+        j = js.index("{", i)
+        depth = 0
+        for k in range(j, len(js)):
+            depth += {"{": 1, "}": -1}.get(js[k], 0)
+            if depth == 0:
+                return js[i:k + 1]
+        return ""
+
+    seen, todo, fields = set(), ["matrixHomeHTML", "krHomeHTML"], set()
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        b = body(f)
+        fields |= set(re.findall(r"\bit\.([a-zA-Z]\w*)", b))
+        todo += [c for c in set(re.findall(r"\b([A-Za-z_]\w*)\(", b))
+                 if c not in seen and ("function " + c + "(") in js]
+    check(len(seen) >= 5 and bool(fields) and fields <= set(_sr.SLIM_FIELDS),
+          f"홈 패널이 읽는 항목 필드가 모두 사본에 있다 "
+          f"(읽는 것 {sorted(fields)} · 거쳐 간 함수 {len(seen)}개)")
+    hp = body("homePatents")
+    check(all(f + ":" in hp for f in _sr.SLIM_FIELDS),
+          "브라우저가 사본을 펼 때 다섯 필드를 같은 이름으로 되살린다")
+
+    # (3) 홈에서 시작하면 나머지를 받지 않는다 — 초기화 끝에 hydrate() 를 바로
+    #     부르면 사본을 넣은 뜻이 없다. 홈 밖으로 가면 render() 가 받기 시작한다.
+    code = "\n".join(re.sub(r"//.*$", "", l) for l in js.split("\n"))
+    tail = code[code.rfind("loadHash();"):]
+    check("hydrate()" not in tail and "ensureFull()" not in tail,
+          "홈에서 시작하면 초기화가 나머지 목록을 받지 않는다")
+    rb = body("render")
+    check("ensureFull()" in rb and "!home" in rb[:rb.find("ensureFull()")],
+          "홈 밖으로 가면 render() 가 나머지 목록을 받기 시작한다")
+    check("delete FEED.patents.slim" in body("hydrate"),
+          "다 받은 뒤에는 사본을 버린다 (같은 자료를 두 벌 들고 있지 않는다)")
+
+
 def _backfill_checks() -> None:
     """빠진 날짜 사후 보충 — 평소 규칙대로 채우고, 멀쩡한 날은 건드리지 않는가.
 
@@ -3143,6 +3229,7 @@ def main() -> int:
     _rss_retry_checks()
     _health_gate_checks()
     _backfill_checks()
+    _slim_home_checks()
 
     print(f"\n{'실패 ' + str(len(FAILS)) + '건' if FAILS else '전부 통과'}")
     return 1 if FAILS else 0
