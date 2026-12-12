@@ -1,0 +1,486 @@
+{
+  "date": "2026-11-30",
+  "articles": [
+    {
+      "title": "NEA, 원전·SMR 시뮬레이션 인재 양성…한국 SMR의 과제",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5sV0t1eWkzRFFvQ21zdmw4QzdVNTZLMnN1d2c4M0hKbndaUDB6V2hhZ0EtVU51MWROa0ZNY3pSTXFXWXVZcmhFZ2Vka1k4dnU0M2VuanVLMWVmREg3eTdLaDMyY2s?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-29T22:13:27+00:00",
+      "summary": "NEA, 원전·SMR 시뮬레이션 인재 양성…한국 SMR의 과제 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "대만 탈원전 접은 날 … 李 \"원전 더 짓는 것 검토\"",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EVE40WEJKQ01OcXpiVGxjYi1VU0EtdWtOZmM2S3pUQWpucUdzaTcwVXItOTRPWTVWNTJUVlFxdVJKelE3akkxdkZjMEJ4c0tJbEhpVmdn?oc=5",
+      "source": "매일경제",
+      "published": "2026-11-29T09:01:03+00:00",
+      "summary": "대만 탈원전 접은 날 … 李 \"원전 더 짓는 것 검토\" 매일경제",
+      "category": "nuclear"
+    },
+    {
+      "title": "李대통령 \"전력수요 폭증…기존 계획 외 원전 추가 건설도 검토해야\"",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YRUQzSS1WTzQ2emR3azZVRThWWjBzbFFLMHd5S0JOd21FdFYxbkM1SE9Fc1BYNEg0SC1KdGhMVWV4RFdrNnBMcEZxbG5QQXBTcnFacFdRNjB2QzJfTkdJXzFjQzBuYkI2SnpUNVFVZzc?oc=5",
+      "source": "연합인포맥스",
+      "published": "2026-11-29T09:16:03+00:00",
+      "summary": "李대통령 \"전력수요 폭증…기존 계획 외 원전 추가 건설도 검토해야\" 연합인포맥스",
+      "category": "nuclear"
+    },
+    {
+      "title": "[사설] 원전 공론화위 파행 에너지 정책 흔드나",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTQUpDd0F2eDNXYk9NOFlOUFJrbFhHVU8yVFpFWEVjM2o3TExJZFRQb1BrZTBBNXY1ZVo1NWR4SFgyU0U2RFk1UnJSY1NoWHBLN3FGVUE1ZEY2OTQtNWFQcW56RGwtNWo1b3RKUmhB?oc=5",
+      "source": "투데이에너지",
+      "published": "2026-11-29T22:00:00+00:00",
+      "summary": "[사설] 원전 공론화위 파행 에너지 정책 흔드나 투데이에너지",
+      "category": "nuclear"
+    },
+    {
+      "title": "대만 '탈원전 폐기' 수순…국민 60% 찬성",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56U1VRNkIxcGFhSXlYTkVpdnA4OG5uRmU5WmhhZ0RPQTFqQVBxTm5OREQ2VERBS3ZwVGw5WFBCTWh1SnFJY0k1YWNLcHRZODIzRllieHMxSGhFUQ?oc=5",
+      "source": "한국경제",
+      "published": "2026-11-29T09:13:57+00:00",
+      "summary": "대만 '탈원전 폐기' 수순…국민 60% 찬성 한국경제",
+      "category": "nuclear"
+    },
+    {
+      "title": "원전 설비 11배 키우는 인도…K기자재, 14건 협약으로 현지 공급망 진입",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB0ck04czdJS3ZYcDNGMC1MNnRfMmY5NDdQMzY5NnhadTlmbGdJeXY0cE1GZUlCQy1kR1VRdllYbmJTZjg2aVY5QlBBcE5WSktvNjI1SURqdGVmaDJMX0ZSSw?oc=5",
+      "source": "아시아경제",
+      "published": "2026-11-29T21:00:00+00:00",
+      "summary": "원전 설비 11배 키우는 인도…K기자재, 14건 협약으로 현지 공급망 진입 아시아경제",
+      "category": "nuclear"
+    },
+    {
+      "title": "LNG 발전-차세대 원전 등 에너지 사업 속도",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBwM2s1aE1Ib29WVFBsbmpMaGRDczJjcExGY2hJSmJyVkwwZXBaSlFHcV9VVTNWNWJUamZEYVEzN3h4U2VHY0l4RnlMYjlkQk9mQ2ozaEVqbDdIYWZHNGROSDlFWFp3UjE4ZGt5OXRkaDRGX01idEHSAWZBVV95cUxOVHpHdDJ5RHdQZHdYYnFxT19yeDZvb3dpYm1tR0tuWTZ6bkNhcTNSUWRCajVBLWhxN3p6WVdJaG1ZaEo0WmdXb1ZtVjRRaDd2Vmhpa0JSLVRMM0E2SnM3U2dYR2h4aHc?oc=5",
+      "source": "동아일보",
+      "published": "2026-11-29T19:30:00+00:00",
+      "summary": "LNG 발전-차세대 원전 등 에너지 사업 속도 동아일보",
+      "category": "nuclear"
+    },
+    {
+      "title": "인천시의회, 수소버스 확대 대비 충전거점 확충·해상풍력 연계 제안",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5pd2hiYnNvUnlhaUNhMXBkc1o1c0diN21ZRXI5MzU3ZVJHRm4tTFo3MnNSWVR2QXhwQnBzeVVsbWw1NWc0Qk9jSGQ4ZFJJanQzUWNuQ0ItRjZPclE?oc=5",
+      "source": "에너지경제신문",
+      "published": "2026-11-29T21:15:23+00:00",
+      "summary": "인천시의회, 수소버스 확대 대비 충전거점 확충·해상풍력 연계 제안 에너지경제신문",
+      "category": "renew"
+    },
+    {
+      "title": "설치보다 운영이 답… 전기차 충전의 새 기준",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAyVk1vRUxtTUVsMDh1Ty1HVjN2SGdET1lXWEN5Z3B4UGZGYk9LTmN3YnBMZk1aUDBQZEd2d0NybDhWWDVhRXloRVBiY0VmQW1nX0xBS2N3TkhQX3NyNHE4cERRbU5WMzR4Sjc40gFmQVVfeXFMTm9KYXAzYkx6TVkxb0lIYmtNdzgtUjNiX1dIQXFkczFIdmxjWC1aTTFjNlpKZ3Z5bWxTRVpwWHVGRWEyejdHY2hmOHM1NjJ2UGtycHlnblZnbG5UVjVkYzJsV3RacHhn?oc=5",
+      "source": "동아일보",
+      "published": "2026-11-29T19:30:00+00:00",
+      "summary": "설치보다 운영이 답… 전기차 충전의 새 기준 동아일보",
+      "category": "ev"
+    },
+    {
+      "title": "안성시, 시비 없이 터미널에 100억 원 규모 수소충전소 구축",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5Gc2Z1aWUtd1Bod0tHT1huSkMxMTVyWlM1VGJfQ1NFOXk0U2QwZmZXYjNVN2NiMi1CbC1XNC1kQ0FJdmo2TTZfeTBvNzYzTmtGZEpCYjRURkpFQ0RLZlc0RUtJRWxQaWUxVWhrakRR?oc=5",
+      "source": "뉴스타운",
+      "published": "2026-11-29T14:53:20+00:00",
+      "summary": "안성시, 시비 없이 터미널에 100억 원 규모 수소충전소 구축 뉴스타운",
+      "category": "ev"
+    },
+    {
+      "title": "AI 전력난 해법으로 '수소' 꺼낸 중국…\"한국도 생태계 확장 시급\"",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPR2V1dldBRTgzQ2FsdzRDelFJVHUtWDJIVWdiRWVFcHd1amFocW5IUnZ4TlFmZ1lZajY1NUc4QjVKc3pzVllYOTlwZGpCX3FuWi0wMVRsNTJqdUVRbTFHUmIzZS00eEhOR1p3S2JOX1psa3hpRkFSY1JEczJoajBzTA?oc=5",
+      "source": "이데일리",
+      "published": "2026-11-29T23:30:03+00:00",
+      "summary": "AI 전력난 해법으로 '수소' 꺼낸 중국…\"한국도 생태계 확장 시급\" 이데일리",
+      "category": "supply"
+    },
+    {
+      "title": "기후변화재단, 산업 전기화 위한 청정전력 공급·전력망 확충 논의",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Tzl1elpkb1k4MXYtYmxnMkp6b0RkbkNPWWNPV19heXR6aE9FUE9CSkpWUWpLdmRsbG1hbXItZW03d2Y3cVF5eHlCemcwdHF6b1M0YWx3dHJndTg?oc=5",
+      "source": "경기일보",
+      "published": "2026-11-30T00:13:20+00:00",
+      "summary": "기후변화재단, 산업 전기화 위한 청정전력 공급·전력망 확충 논의 경기일보",
+      "category": "grid"
+    },
+    {
+      "title": "HVDC·해상풍력 수요 커진다…대한전선·LS에코에너지 매수해 볼까",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE80V3hpR280OXN6aVhmVmZnYkxoSXg1SUkzNmVnSk1JLVNkVGVCNkxuR3hEcVlqNUIwRDhYVF9UQ0xfUEdFeXV6Sng4Qm9xeU1YNUtEOFFsX3dVQUFERjVmTk54TVVCWGtLX3lIdGxSbHA5bEHSAXdBVV95cUxQQXN2cTVFQURXOUh5QURySzNPV3lPbjA5VWZlYXVNeVpkZENwZ3RZRG0xb1h0NlAwZnlNM1cyeEtwRDE3azR6dTdMLUtrRE53NG8xajQ1ZnNia0tuMjJVZHM0NHMwUkItQnE1LWZJZlgyUktveTFXSQ?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-11-30T00:44:20+00:00",
+      "summary": "HVDC·해상풍력 수요 커진다…대한전선·LS에코에너지 매수해 볼까 핀포인트뉴스",
+      "category": "grid"
+    },
+    {
+      "title": "괴산 백두대간 송전탑 건설 갈등 확산…주민 청와대 집회 예고",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE55WUFzYmJIOV8yQTlwRm9ZSWMtYXpDcmxDMk9zVmF1MnpiY0JlRi0ySkttM3hPZEVYTGJpT21QM2hoek1oNXJ3bHk5TFEwN1RJVkhBVXVBZElkYUg5em5oa3FFTHd6MUszVnhIRHFB?oc=5",
+      "source": "아시아투데이",
+      "published": "2026-11-30T00:15:21+00:00",
+      "summary": "괴산 백두대간 송전탑 건설 갈등 확산…주민 청와대 집회 예고 아시아투데이",
+      "category": "grid"
+    },
+    {
+      "title": "한전원자력연료, UAE 바라카 원전 6개 주기 추가 공급 확정",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1NVFdqUE0xRFlUZVlNRVphMUlFSUJGVVNFRW5wVF9KUGVkQkxDeUVSdk5QcllBVDlYd2JuMWYzMFJibmZ1WGVTeGRvVHAxNkQ5M3lqa2hueGdidmxlTDdfdkE1RXpsN3ZJdlB2eTdJRXA?oc=5",
+      "source": "연합인포맥스",
+      "published": "2026-11-30T02:30:55+00:00",
+      "summary": "한전원자력연료, UAE 바라카 원전 6개 주기 추가 공급 확정 연합인포맥스",
+      "category": "nuclear"
+    },
+    {
+      "title": "한전원자력연료, UAE 원전에 6주기 추가 공급 따냈다",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDMHAydmpLT2VsN1E5S0xscHFSanhMLVBiV2ZmdzlIaUF2YWlHXzRkVGZ4Q29JTHlOc0Fqc0I3UmRkM3lzc3k4ZW9ENnI5OC00M2FuVHVjcFR4VnJyc3lFd1ZZMElxc0RSQzJFatIBcEFVX3lxTE9jdk5xZ3kwWWdIYjMtVjlSbW5GMjlRNDRpTFJfb3FIRFJCVlFGbjJDcjEteFZ1N2pPY2ExbUlPSmhhazBpamF1cjI0WjhfNWJ0aThkZjBWckRneXF2SFF1V1RDNEk1d0EtejlqVXc1MnU?oc=5",
+      "source": "전기신문",
+      "published": "2026-11-30T02:10:27+00:00",
+      "summary": "한전원자력연료, UAE 원전에 6주기 추가 공급 따냈다 전기신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "[분석] 체코 원전 시공사 재선정 돌입…현대건설·삼성물산 다시 손잡나",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE80QXNMUkljZkpnQWFhS21Bd0tYR0s3MXhYaFdKNFliVHFkODI4dnRJME5lYzlJc0NZNzU2OVlnQk1KbG5ZQWM5T2U4aUpSZkMtOWMtaFJQaTdvc0VTcm95ZFU3bGdwa05kNENYODJn?oc=5",
+      "source": "이코노미톡뉴스",
+      "published": "2026-11-30T01:55:28+00:00",
+      "summary": "[분석] 체코 원전 시공사 재선정 돌입…현대건설·삼성물산 다시 손잡나 이코노미톡뉴스",
+      "category": "nuclear"
+    },
+    {
+      "title": "미국 원전·SMR 건설, 세액공제 30%…한국 원전 수출 과제",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAySkpPLS15LWI0d1JpeXZHSXRsNl9FMHFVWWZtUEluSzN0QTR1TXc0UFJXUVVnV1RXYWhaU2doWUNobGt3emZ5aThvOGt5bFF6T2dFNVh5T21kd1RibjJfSHJtTGQ?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-29T23:12:25+00:00",
+      "summary": "미국 원전·SMR 건설, 세액공제 30%…한국 원전 수출 과제 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "대구·경북 주민 83.3% \"원전 확대 또는 유지\"",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUXVITUlyLXBqbVQtUnIxVFBQWV9obGY5YU5sNW16SzhPWDNzdmZwZF9wZi1HZWJlSVdMQ2piRnBKenVqVzBHYnlyUWZaUmYydVMxZzd6LVZBc1BSMFlscktOWWUzOHVKZlltWklSVl9SNjlaa2d1YldHbVV1U1hvWHFEcENmUQ?oc=5",
+      "source": "Tbc.co.kr",
+      "published": "2026-11-30T00:33:11+00:00",
+      "summary": "대구·경북 주민 83.3% \"원전 확대 또는 유지\" Tbc.co.kr",
+      "category": "nuclear"
+    },
+    {
+      "title": "다시 원전의 시대…두산에너빌리티, 글로벌 공급망 선점 나선다",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE94SklTZ2paZS1ic0ZLRDlGZ0xtV2J4Mkd1NFBNUEtjbDNKTjFjNzV5clNGY2NsenBKUEtpM3UtZVhkcUxMMFJzdENsbTNfSDc1b0tZV1NjY1Iwd29DMEJKTmE0U1VKd2pB?oc=5",
+      "source": "녹색경제신문",
+      "published": "2026-11-30T03:25:55+00:00",
+      "summary": "다시 원전의 시대…두산에너빌리티, 글로벌 공급망 선점 나선다 녹색경제신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "한·체코, 두코바니 원전 인허가 규제협력 본격화",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBldkZEdzhmaDVpMkpQWEZQQnR2cEY1ZHE1QVJlSDRZaElKWGVXR3JJVFRDa1MxREhuSlQ1N0hES0NfcFUyV21DekJ6NUlfUQ?oc=5",
+      "source": "전자신문",
+      "published": "2026-11-30T03:24:48+00:00",
+      "summary": "한·체코, 두코바니 원전 인허가 규제협력 본격화 전자신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "튀르키예 원전 실무진, 韓 기술기준 ‘KEPIC’ 살폈다",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE12QTlmVUY1aHJVaGsxSnVsVFpoRDNYT1NXd2pJbEI3NXhPUThIb3ZMVlQ3MXJkYTkwY3dwTFRvMV9pcG9RdWtOMU8zVTYtVDhZYkNKQkI0SnpYVUlDcG1fcnl3U0lLNVZ4Z3l4YkpZd0xfdw?oc=5",
+      "source": "에너지신문",
+      "published": "2026-11-30T02:55:28+00:00",
+      "summary": "튀르키예 원전 실무진, 韓 기술기준 ‘KEPIC’ 살폈다 에너지신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "[초점]한·베트남, 원전·LNG·청정에너지 협력 확대…닌투언 2 원전 수주 외교 본격화",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9WWDhmNUVHV3JWblFJcG9JajYzMm1nYXBranpfWFZod3lrdXEyQ21QaWQ3cG5RZ05WUDIyOU5XTF9OemIxWEZzWDdUQUJFbW5ROTF4U3JQNkxhYlpKNEpGeWNHNjNmTENOVlloWVVZR3lFZw?oc=5",
+      "source": "에너지데일리",
+      "published": "2026-11-29T23:17:00+00:00",
+      "summary": "[초점]한·베트남, 원전·LNG·청정에너지 협력 확대…닌투언 2 원전 수주 외교 본격화 에너지데일리",
+      "category": "nuclear"
+    },
+    {
+      "title": "\"26조 체코 원전, 공사비 확정방식으론 단군이래 최대 적자 우려”",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1BWEtudnhVWVR2Y1FQSUdZVlgzcXlpTVdjVEJtQ2ZZc0NsZGZ1VS1SV1F2b2RfdDhseEpHaTdKV0UzZ01mcFRpTV92VVpCUVFCbXJRUm9RRFpyUmFGVU5aOHBUcVJFQlZtQ2tvTlI4WFdQYk5IMHNoOWcwS0NQcTDSAXNBVV95cUxNd3ItUGJzRWJuRmRvMGhzaG9uWGNRWlI4akFkR2tEWFJhS3lkdG1UemhBQXZsSkZ0WDJKeUFia29MSWkzV2ZBVmhDeUJLZmZLSGpqRTJwa2hWeDZVcm5ZZmZ4NVJhUnJrc0JtaWdJZzQ2ZTNr?oc=5",
+      "source": "땅집고",
+      "published": "2026-11-29T21:00:00+00:00",
+      "summary": "\"26조 체코 원전, 공사비 확정방식으론 단군이래 최대 적자 우려” 땅집고",
+      "category": "nuclear"
+    },
+    {
+      "title": "원전 구조물도 공장에서 만들어 조립…한수원, 공정 최대 40% 단축",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE80S2VNbTVSMjFTZmdDLU9NWk1LaGlPSUxuR181SllldTZUWkxrcXhrM3JwcjZMaGh1dnE5RG50SVc1TnhGbTNNVnNvaXhWdVJzVDQ4TVl6NUEtSWVJVUlVYU1GSmxQaHlnNTdqTVEyUQ?oc=5",
+      "source": "뉴스퀘스트",
+      "published": "2026-11-30T02:59:34+00:00",
+      "summary": "원전 구조물도 공장에서 만들어 조립…한수원, 공정 최대 40% 단축 뉴스퀘스트",
+      "category": "nuclear"
+    },
+    {
+      "title": "체코원전 내년 4월 건설허가 신청…규제협력 속도 낸다",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xMGdLZ0pUMW04VFJ6N1Bsc25CUVhxTV8tSFl3QzY2ZF95dXN2ZWdqUnVhbDZNcGtOQ3NJWU80M2o5U2hNM3o5cW5wZ1FHZTYwNUQ5R09aWlRPU09vLVBqX2VQR0pKd0duOUxxZdIBcEFVX3lxTE5tQ0tLZlpfWE1aSUY2UHZwaUcwLWJWVkZITzJNOFFrT3RsaHRody10Vk1nOTk4TjJUSndOeFlVTUJKbDlyZjRSNEFZNms3V0h6cTROZ0p4LTQ5eHFSNDg3a19WNEFwRHJDdE0zUVNKdFU?oc=5",
+      "source": "전기신문",
+      "published": "2026-11-30T03:13:44+00:00",
+      "summary": "체코원전 내년 4월 건설허가 신청…규제협력 속도 낸다 전기신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "인천시, 내년 6월 송도서 '2027년 해상풍력 대전' 개최",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ibU5teUVfT1BnZFVZQmNIWW5CNWF2aW14N3F4eGt5UjNVQ2Z6Q3pwVHdFbzBJZzkwczluNnN5ZEN1ZTlfNzZUbm9OR09neHJNSFB5LU5STlhIajYzQVRhNjQza1dHUlQ1UWc?oc=5",
+      "source": "철강금속신문",
+      "published": "2026-11-30T01:56:48+00:00",
+      "summary": "인천시, 내년 6월 송도서 '2027년 해상풍력 대전' 개최 철강금속신문",
+      "category": "renew"
+    },
+    {
+      "title": "인천시, 내년 6월 '대한민국 해상풍력 대전' 개최",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB4SWNqVDU1ejNCeDRaVlpheU9HWVBRakRGUWlLd202R1gzWjhNR3kwU3ZyWlRQSThiQkpXRTl6R09fMDhzLW1XaUpKMHhlQ2FhYks2RjBONWZCcmJuNjF5dDEyMmNKcDZKU0Ew?oc=5",
+      "source": "해사신문",
+      "published": "2026-11-30T01:21:32+00:00",
+      "summary": "인천시, 내년 6월 '대한민국 해상풍력 대전' 개최 해사신문",
+      "category": "renew"
+    },
+    {
+      "title": "인천시, '2027 대한민국 해상풍력 대전' 송도컨벤시아에서 개최",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9rYVcxeUdHTlBtN3ZzTm9PRWhaWWQ3TzBrT3ZGNG56aVlDdkVNUVlTTm40c3cyU3YzZWNSREc2R3NVSDJhNWtjOVZ1VUJ2di1SR2RXcXhneDRHaUdCT29YOWs4M0o?oc=5",
+      "source": "매일일보",
+      "published": "2026-11-30T04:05:10+00:00",
+      "summary": "인천시, '2027 대한민국 해상풍력 대전' 송도컨벤시아에서 개최 매일일보",
+      "category": "renew"
+    },
+    {
+      "title": "'2027 대한민국 해상풍력대전' 내년 6월 인천 송도서 개최",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1HempqbFBEODZkOUdVa2VzN2JSeWFGWGlJQlRfTGRQdWtUcEJSTEU2MzI0b1luZzY5aU5VZEdjb0k5dHlONXhaX1RkdHJHa19taFpnd0pWaGdGbEHSAWBBVV95cUxNOVNydGdQUmN0UERVM0pSMHJJd3UwbVVnM1FwNmdNNVZqUFBYU2hfZWNYcFJwN0hkaVNvQ2tLMnMwblliUUwtWHZxb296Q2NsVDVjaFBLVzBqWUN1TlNQeHo?oc=5",
+      "source": "연합뉴스",
+      "published": "2026-11-30T00:03:05+00:00",
+      "summary": "'2027 대한민국 해상풍력대전' 내년 6월 인천 송도서 개최 연합뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "현대스틸산업, 신안에 1100억원 투자…해상풍력 공급망 완성 나선다",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pekExZ2Fva3A2N1FxTkdFdUJLZkMtbHFoRDBuamQ1dVdobGVJX0owczB4WWVjNW9qWmdhOGhNMjRsV3M2bmlRbDlmYnlMUm5DaFEzR2hiQXBsaUJ5bkd2Z2xRZmEwajlldmfSAW5BVV95cUxQd0dONlFlZjZEamc4MFpFSk9nRGVZVWUtaTdaZVdRMjJXSzBaZF9xWDFYcy1UQ203bVRvZ0hkR1Z4dGl2bDV4U29RRUpwSzhMckNYS0R2WkpQLXBWcTUzWUo2dU5aSHpjb09jMDJuZw?oc=5",
+      "source": "넷제로뉴스",
+      "published": "2026-11-30T03:23:42+00:00",
+      "summary": "현대스틸산업, 신안에 1100억원 투자…해상풍력 공급망 완성 나선다 넷제로뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "인천시, 2027 대한민국 해상풍력 대전 송도서 개최…글로벌 에너지 산업 허브 도약",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nbVg2UDBpVzNobTdCV3lBbmtMWVBvVFdmMUFrZGxrVUxVS3ZkMkdlMEJoSzlGV2ZteU5BcXZnS0tRak5Ra3NYUEpYUnJHSmJ4UzRhbFFSNFFZZ0R6ZG9lOGw2U1paM2dQNzZEeA?oc=5",
+      "source": "영종뉴스",
+      "published": "2026-11-29T23:36:28+00:00",
+      "summary": "인천시, 2027 대한민국 해상풍력 대전 송도서 개최…글로벌 에너지 산업 허브 도약 영종뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "[초점] 인천 해상풍력의 허와 실…탄소중립과 ‘어민 생존권’ 살펴야",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNY0dwUHR3Nmk5MXNDZlJLSXc5RlRlRHdHa1p4bmZUdkplamdGMkQtVGE1amd1RWFwdkJjdF81RWNybExzMXZ2cVVHUjN5RXg2LWQ1TGhybkFJZnNPQ0pXYmZlYmpQbkkyWDZRWXU1dng3QThHdjdxaWc3eEtHTXBfZ1NWa0JFWXhsMnZj?oc=5",
+      "source": "글로벌이코노믹",
+      "published": "2026-11-30T03:42:11+00:00",
+      "summary": "[초점] 인천 해상풍력의 허와 실…탄소중립과 ‘어민 생존권’ 살펴야 글로벌이코노믹",
+      "category": "renew"
+    },
+    {
+      "title": "인천, 2027 대한민국 해상풍력 대전 유치…지역기업 글로벌 공급망 진입 지원",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5aajR5NnZnQ2ZiYjg3MVoxRGNpMWhWcTRHNXBYQWExZDVNSERTNDd4U2g5c3hmSHNOdHRCUnhSYUp1X0lwNllJNEoxek9jV3d1aG0zNm5JLUMtLUpzOVN3?oc=5",
+      "source": "자치의정브리핑",
+      "published": "2026-11-30T01:23:37+00:00",
+      "summary": "인천, 2027 대한민국 해상풍력 대전 유치…지역기업 글로벌 공급망 진입 지원 자치의정브리핑",
+      "category": "renew"
+    },
+    {
+      "title": "인천시, 내년에 '대한민국 해상풍력 대전' 개최…그로벌 네트워크 강화",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5DLWU0R0dBUnRYRjVMc2xiSDZwc1NRQ3pjZ1c2aXAyQmRiYXdWdFZoTWlpWTZuRnFvdzU5SEQtbVpmTXZpd0VUamhDa2JSWEdMZ2VwTFRhZlhLajF4UV9qd3BINUZvbzBVTWc?oc=5",
+      "source": "미디어인천신문",
+      "published": "2026-11-29T23:47:03+00:00",
+      "summary": "인천시, 내년에 '대한민국 해상풍력 대전' 개최…그로벌 네트워크 강화 미디어인천신문",
+      "category": "renew"
+    },
+    {
+      "title": "인천시 글로벌 해상풍력 산업 거점 노린다…내년 6월 송도서 국제 대전",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBudnVFNkIyR3ZMMlZ1X2FGTUlxU3BUTjJYN2NWNE5IbjM0VUJGcTBISGRtd1hZRFJxY09jUUxRWXJfd3kxc24wdHR1dzZHeGluanFna1FZMDRJQQ?oc=5",
+      "source": "브릿지경제",
+      "published": "2026-11-30T00:16:00+00:00",
+      "summary": "인천시 글로벌 해상풍력 산업 거점 노린다…내년 6월 송도서 국제 대전 브릿지경제",
+      "category": "renew"
+    },
+    {
+      "title": "인천시, 2027년 6월 송도서 해상풍력 대전 개최…글로벌 기업 참여 확대",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE94Z1VobFRvdDZ2Z3pxX1ZNY1pvbW9qN3NNMHBZNTd5c1ZiMk9mcG9OMnd3OW85MXZveGNKNGpIb0tzS1BiaXVXWXN3OXljOHBVanVfWGdFVmVmOUV0bmtzaVBPMVo4dG42?oc=5",
+      "source": "한국NGO신문",
+      "published": "2026-11-30T01:41:57+00:00",
+      "summary": "인천시, 2027년 6월 송도서 해상풍력 대전 개최…글로벌 기업 참여 확대 한국NGO신문",
+      "category": "renew"
+    },
+    {
+      "title": "인천시, 2027 대한민국 해상풍력 대전 송도 개최로 글로벌 공급망 협력·지역 에너지산업 육성 추진",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HNVhfN3lFLWFkRm9UOEJyV3NvQU1YblViYVQ3WU5oRExDVkRjQUM1NGEzZmE0M1ZienhCR3hLMkppTEpNWklwMFk0OEtfZFRuUmlpeFpyOEJMWG9adUZXYjdaX1hJLXRM?oc=5",
+      "source": "경인매일",
+      "published": "2026-11-29T23:58:17+00:00",
+      "summary": "인천시, 2027 대한민국 해상풍력 대전 송도 개최로 글로벌 공급망 협력·지역 에너지산업 육성 추진 경인매일",
+      "category": "renew"
+    },
+    {
+      "title": "글로벌 해상풍력 공급망 한자리에… 내년 6월 송도서 ‘해상풍력 대전’ 개최",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0zNkFleVEzUGJvZXZKcXdsSUh4TG9KNTBaYjltdjRBU0s0VDFoNVE4UFBFcTJFanRqR1FBWkxJckI5cld2dEZ4ek1henI0cUtnakdpQjNCRXIxQlBteWtMUEFJRmtBRVZONGdHMA?oc=5",
+      "source": "복지투데이",
+      "published": "2026-11-30T01:43:28+00:00",
+      "summary": "글로벌 해상풍력 공급망 한자리에… 내년 6월 송도서 ‘해상풍력 대전’ 개최 복지투데이",
+      "category": "renew"
+    },
+    {
+      "title": "SK에코플랜트, 효성중공업과 MOU…AI 데이터센터 전력 설계 고도화 |",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBJb3pCSXZ2TDF5NjJWS2ZfS2E3bThxWDRpMEYtamxIbG9nR2YyblpXTG5POFp0MHRNYTlKMUsyMnBzSjYzT2JtS2RJbmFiMy1PN0tlVWU2Y0s1dXB1S1doYmNqUTlVYW9ZYzV3UEJxNVVPWlc0?oc=5",
+      "source": "연합인포맥스",
+      "published": "2026-11-30T01:02:37+00:00",
+      "summary": "SK에코플랜트, 효성중공업과 MOU…AI 데이터센터 전력 설계 고도화 | 연합인포맥스",
+      "category": "datacenter"
+    },
+    {
+      "title": "SK에코플랜트, AI 데이터센터 전력 인프라 고도화",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oeFlBbWFTQlNPSmJ2Qk81c1RLNEs3RDhYOHc5Y1FBZUVDUE1zVXNLQ2FKeDFaYzdXR2VxdU5QMUltdVZnU1lMdzk1Y3RJTGFxcnRvQk9DR3lrekJxVWM3ZGhKNU9tbFlWU3dYR2NNeHJLQQ?oc=5",
+      "source": "에너지신문",
+      "published": "2026-11-30T00:35:57+00:00",
+      "summary": "SK에코플랜트, AI 데이터센터 전력 인프라 고도화 에너지신문",
+      "category": "datacenter"
+    },
+    {
+      "title": "SK에코·효성중공업, AI 데이터센터 전력기술 공동 개발",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9mdjZVdTJ3WEQxN3NpMHFvS1VUZEhvN2d5Z3pjSmdTZFhycGlWV0tXNmtfbnhhS2lnSDN2VTMzM1Q5NF95Z1lneEZOb0Y3aFZBS0JBSUFObW54M2o1Wk5aSWJGWXlqQUw5Q05fSzh3?oc=5",
+      "source": "중소기업신문",
+      "published": "2026-11-30T02:13:40+00:00",
+      "summary": "SK에코·효성중공업, AI 데이터센터 전력기술 공동 개발 중소기업신문",
+      "category": "datacenter"
+    },
+    {
+      "title": "SK에코플랜트·효성중공업, AI 데이터센터 전력 인프라 협력 … 800V 직류배전 기술 검증",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JRkVKa1hwQzViYkNFZkNyajFCVDAzbll4MnlqM0xJbG5qUmVjanA5UVV2QUhMaWNfWXFrSV9mM054Y1MxVHR3WU93MzJ6VEtNRmp5ZDZWeE54TU5GZUtYLUlOQ1BScmlZOTBEYg?oc=5",
+      "source": "워크투데이",
+      "published": "2026-11-30T02:45:21+00:00",
+      "summary": "SK에코플랜트·효성중공업, AI 데이터센터 전력 인프라 협력 … 800V 직류배전 기술 검증 워크투데이",
+      "category": "datacenter"
+    },
+    {
+      "title": "中, AI 데이터센터 전력도 '수소'로…2030년 수소차 10만대 보급한다",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5oSkZaT1QxVjZtM1dBOGMwd2JUSjdhbXpKd0VxSHhKOEFDNTRLV0Z4c1FJMlBBZ3ZFZS0xQXN0WFFDWm0yRlh6akVnV2Z0QnE2ZElZLWpKOTVLSWZfY0tiaQ?oc=5",
+      "source": "뉴스1",
+      "published": "2026-11-29T23:30:00+00:00",
+      "summary": "中, AI 데이터센터 전력도 '수소'로…2030년 수소차 10만대 보급한다 뉴스1",
+      "category": "datacenter"
+    },
+    {
+      "title": "중국, AI 데이터센터 전력에 수소 연결…산업 육성 속도 : 국제",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9fX2ZlZE9YNTJqNkdxcVNhZmtLelZhbTZDZElBamlZS1BzT3NvUTUxOThZMjhtTldLTHF2Y1JXN0dYVzU1aFNBZ1pCNA?oc=5",
+      "source": "재경일보",
+      "published": "2026-11-29T23:41:00+00:00",
+      "summary": "중국, AI 데이터센터 전력에 수소 연결…산업 육성 속도 : 국제 재경일보",
+      "category": "datacenter"
+    },
+    {
+      "title": "효성중공업, AI 데이터센터 전력설계 협약…오전 186만9000원",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1iQkRIYWNVUlhYc3Y4c1IzTjl2Rkk4ZUNsSlZQaXRwR0k3cTdUMVdBUzl6ejc2aWZ1QU1RZFlPMjZaWXhmc1hvNkY0SVRIMXRDTWZxeFdYUnZrcG95RzJZUGdnN0lxUQ?oc=5",
+      "source": "비건뉴스",
+      "published": "2026-11-30T03:44:45+00:00",
+      "summary": "효성중공업, AI 데이터센터 전력설계 협약…오전 186만9000원 비건뉴스",
+      "category": "datacenter"
+    },
+    {
+      "title": "인천 남동구, 유휴부지 매각·전기요금 절감으로 9억7500만원 재정효과",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5BTTZKcE0zd3NlRm5nRXNJUnE1MkE0SFYyYjdHSnd1NGo0TVJaR1JNZTVBT3lLNDFpSW9EZVUtU0VUbEJCeFZiWEpJYUpfeFo0U3YwbWZ6Q3cyZ1htcVM1VFRCSkhySjBp?oc=5",
+      "source": "녹색경제신문",
+      "published": "2026-11-30T04:11:17+00:00",
+      "summary": "인천 남동구, 유휴부지 매각·전기요금 절감으로 9억7500만원 재정효과 녹색경제신문",
+      "category": "policy"
+    },
+    {
+      "title": "인천 남동구, 안 쓰는 땅 팔고 전기요금 계약 고쳐 9억7500만 원 벌었다",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5fYk5MY1h5Z1FBdEF6SEtBV0JfUGV3OHdsU0Q0Nld1VnVRNGdFaFcyVnZkSERILWdCZnRVanlEa2gtS25ndXNwWG5ua0lFXzZURUVfVF81SzR4NllCakN6enRhR1hfT3Vf?oc=5",
+      "source": "한국NGO신문",
+      "published": "2026-11-30T02:22:59+00:00",
+      "summary": "인천 남동구, 안 쓰는 땅 팔고 전기요금 계약 고쳐 9억7500만 원 벌었다 한국NGO신문",
+      "category": "policy"
+    },
+    {
+      "title": "인천 남동구, 놀리던 땅 팔고 전기요금 새는 곳 막아 9억7500만원 확보",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41THRyUENsOGFrajJNc1hMdjhTYWxYUVFObjRQUXZlSEdLclAtMWpQWDJvemJHNmxMMTVPZnZIbnlFU1F5aWVxb21PWkN4Ymt1?oc=5",
+      "source": "문화일보",
+      "published": "2026-11-30T02:09:19+00:00",
+      "summary": "인천 남동구, 놀리던 땅 팔고 전기요금 새는 곳 막아 9억7500만원 확보 문화일보",
+      "category": "policy"
+    },
+    {
+      "title": "인천 남동구, 재정 효율 높인다...잠자는 땅 팔고 새는 전기요금 막고",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE43bC1wWFIwNU1JdkJ0MXZWdVB6YUxiYThTN2VJNHYyUWVvM1hNOXhtWlFCd0ttVWdWbXJoa3NFRG10aE1yQmtDZnk4QWtmSmFuU1pnTHdqUDItbjA4UG5iTnFIdkdqck9KaldtWjg4UQ?oc=5",
+      "source": "인천뉴스",
+      "published": "2026-11-30T02:13:03+00:00",
+      "summary": "인천 남동구, 재정 효율 높인다...잠자는 땅 팔고 새는 전기요금 막고 인천뉴스",
+      "category": "policy"
+    },
+    {
+      "title": "울산 남구의회, 산업용 전기요금 최대 인하 촉구",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1YODVBM0VRUU9xZDc0YmQ4QTg5b2tnTDYybjVyMDdEWEpjbFhFZHQzeWplTmZCdWhuclMzN2xjRndzUm53VWFnSk5Gb2M4d3Rzdjl1RzRSMXBsSTRzMEl6dHFLLWVBYThJdkRpNVJn?oc=5",
+      "source": "울산종합일보",
+      "published": "2026-11-30T03:40:58+00:00",
+      "summary": "울산 남구의회, 산업용 전기요금 최대 인하 촉구 울산종합일보",
+      "category": "policy"
+    },
+    {
+      "title": "남동구, 유휴재산 매각·전기요금 계약 정비로 9억 7,500만 원 재정 개선 전망",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9fS201QzVHM2lrNHdnNF9FUGlVT3BDWFRTMjJYWFY1UWxfaHB4My1lVUZscURpbWl5a2xQVzJBYWQ4SEF6SjA3LW82UmtTWXpEWnZaenA5MFU2UThybWNR?oc=5",
+      "source": "자치의정브리핑",
+      "published": "2026-11-30T03:49:46+00:00",
+      "summary": "남동구, 유휴재산 매각·전기요금 계약 정비로 9억 7,500만 원 재정 개선 전망 자치의정브리핑",
+      "category": "policy"
+    },
+    {
+      "title": "남동구, 공유재산 팔고 전기료 손질해 9억7500만 원 재정 개선",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE44NXVIa0tDRC05dXJnM0R2QzExV0hHSEpWWk9iQjctcU5ta1FsSzhucXVIMjYwZi1rZFA3ZjIyLTFoTGw2YldDWExoR0Y4Y2NHMmFCczI5bXRUckZMdHEzX1BVTEFNR3AxeDlrTHFvZWpscm_SAXdBVV95cUxPeE5Va1pydHR5QlhONUwtaTVPaGNYWm9oUW0zVHpLT3lGRTBpRkFHNlNyVnV0LUppUk43a2RXa3VIUE1zZGRMZlY3NUYxaXhfSTkyMXdEZ0dDd2Z3VzBoNmdZM29ocTdkSVV4OWFhd2YtNVNqeUhiSQ?oc=5",
+      "source": "뉴스프리존",
+      "published": "2026-11-30T03:59:05+00:00",
+      "summary": "남동구, 공유재산 팔고 전기료 손질해 9억7500만 원 재정 개선 뉴스프리존",
+      "category": "policy"
+    },
+    {
+      "title": "(특별기고) 이상호 한국전기산업진흥회 회장, ‘K-전력기기, 대한민국 수출 2조불 달성을 향해 쉼 없이 달려간다’",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ETTlHMWxpeDdNY1RfbnVTZEZFZXlKUUs2RlNEM01HbG15MTdYN1g2azV2VWctUWg5LWRKUnFxWkQzU2h6NkIzY2oxNzBUSENvTVNSNVdkRWRuTl9wS1BtTVEyb3JXZDlGaHc4bEJrbmXSAXBBVV95cUxPRE05RzFsaXg3TWNUX251U2RGRWV5SlFLNkZTRDNNR2xteTE3WDdYNms1dlVnLVFoOS1kSlJxcVpEM1NoejZCM2NqMTcwVEhDb01TUjVXZEVkbk5fcEtQbU1RMm9yV2Q5Rmh3OGxCa25l?oc=5",
+      "source": "전기신문",
+      "published": "2026-11-29T23:09:44+00:00",
+      "summary": "(특별기고) 이상호 한국전기산업진흥회 회장, ‘K-전력기기, 대한민국 수출 2조불 달성을 향해 쉼 없이 달려간다’ 전기신문",
+      "category": "industry"
+    },
+    {
+      "title": "SK에코·효성중공업, ‘차세대 AI 전력 인프라’ 맞손…EPC에 전력기기 결합",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBFdHpYM1BEbDNfUnRfMjRuSGQwOHVMbm1wV1luN3d1RkxVNk9wbVRCQUpiaVdkUUNIVS1pcDhvS2FRRGw3WXFUaWlFcnJrSno0TmhmSTZmblhfMEwtdlNMd00wUTUxbWpOUUxSQw?oc=5",
+      "source": "뉴시안",
+      "published": "2026-11-30T02:19:37+00:00",
+      "summary": "SK에코·효성중공업, ‘차세대 AI 전력 인프라’ 맞손…EPC에 전력기기 결합 뉴시안",
+      "category": "industry"
+    },
+    {
+      "title": "[오전시황] 외국인이 밀어올린 '5천피'...전력기기·증권주 강세",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE03NWc5OThYamZjZzExRXdQREdSakNRRHAtM19kVlUwVEU0dWxxaVNvQTZJVjMzd1ktQXl6OUxXMTJHQjZxVkhQRXhreW02SUJQWHp0VkFEM3ozUQ?oc=5",
+      "source": "한국경제",
+      "published": "2026-11-30T02:21:33+00:00",
+      "summary": "[오전시황] 외국인이 밀어올린 '5천피'...전력기기·증권주 강세 한국경제",
+      "category": "industry"
+    },
+    {
+      "title": "전력망 현대화 투자 본격화에 스마트그리드·전력기기주 동반 강세…CS·일진전기·LS ELECTRIC 노려라",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5Ia3hJaklpN1ZOUGU2ZzRiRUtZVnVtM29ia1BDVVI2ZG9pZms5czU2cnZqbUhIaE1YejR1SHNoeXVlaW1WTjMzSTg5c3pXanBtMERFNXJFODhJYkxVVXRwN3QxWjl6aWVic2Ztb2VVdGJ5M0nSAXdBVV95cUxQSDNLckZvcEt0aWphQmZIVFU3NjRRMzlRYlZBVEtEeVR6OWNJaVBCVzNoQ1QxczRPZ2liWTFNV0xrTzd6NXMxaDYtNFNBSEV5aEVmaE85bFJ4VnMwZS1IY2s5TEd6UG1HNDRmMjIwNjVJRnF3SmlWZw?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-11-30T04:15:53+00:00",
+      "summary": "전력망 현대화 투자 본격화에 스마트그리드·전력기기주 동반 강세…CS·일진전기·LS ELECTRIC 노려라 핀포인트뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "펌프킨, 전기차 충전·ESS 국책과제 2건 추진…에너지 사업 확대",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE53djNYNzhsalVkc2dqVVhvSThqNmRjcEhYMXRWRzRsTGF2RkFTT2hsS0ZIZ3pfMTBPNzVUM2VVU0hEdVVpOHFOMGpjdmF1RzJHT2hYMHJybWRoNHk2X3VkZFpsNnNaRVVneUg5RTB3?oc=5",
+      "source": "아시아투데이",
+      "published": "2026-11-30T03:40:36+00:00",
+      "summary": "펌프킨, 전기차 충전·ESS 국책과제 2건 추진…에너지 사업 확대 아시아투데이",
+      "category": "ev"
+    },
+    {
+      "title": "전기차 충전비 얼마나 들까? 월 1,000km에 6만~8만원",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9jb1pST1c4T1lGdzFWQWtKbTNUNjVGZ1p6bkd5SktQNEZVbDE5dUZ4UDJZSThOQ2FVX0RHQjVhVWxOYlQ3OW1ySUJRbTFaTG1EeF9MUThaeU5wMm1jSTdLWEFfQk9ZSGxkQkhNeExqbw?oc=5",
+      "source": "강릉뉴스",
+      "published": "2026-11-30T03:37:49+00:00",
+      "summary": "전기차 충전비 얼마나 들까? 월 1,000km에 6만~8만원 강릉뉴스",
+      "category": "ev"
+    },
+    {
+      "title": "전력거래소, 'KICEM 2026' 성황리 개최..선진국 사례 혁신 방향성 논의",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE45NlRxaWo3T25uSG1zZ1p2cWdtN20zTDU4ay1Tb3BoZlZ2MWh0WlZNZXRWNzVuLUVaSVRRakZpQkx1Q1VUaUNFQU4zZUxtT3VPV2c?oc=5",
+      "source": "한국정경신문",
+      "published": "2026-11-30T01:00:37+00:00",
+      "summary": "전력거래소, 'KICEM 2026' 성황리 개최..선진국 사례 혁신 방향성 논의 한국정경신문",
+      "category": "market"
+    }
+  ],
+  "mock": false
+}
