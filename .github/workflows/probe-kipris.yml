@@ -23,7 +23,7 @@ on:
         required: false
         default: ""
       base:
-        description: "기준 경로 고정 (예: http://plus.kipris.or.kr/openapi/rest)"
+        description: "기준 경로 고정 (예: https://plus.kipris.or.kr/openapi/rest)"
         required: false
         default: ""
       service:
@@ -79,9 +79,10 @@ jobs:
           KIPRIS_KEY: ${{ secrets.KIPRIS_KEY }}
           KIPRIS_PATHS: ${{ inputs.paths }}
           KIPRIS_KEYPARAM: ${{ inputs.keyparam }}
-          # 시크릿 값은 로그에 찍지 않는다. 대조는 러너 안에서 하고 결과만 받는다
-          # (러너 마스킹은 '전체 문자열'에만 걸려, 일부만 찍으면 그대로 새어 나간다).
-          KIPRIS_KEY_TAIL: ${{ inputs.keytail }}
+          # keytail 입력은 여기(env)로 넘기지 않는다. 러너가 단계의 env 블록을 로그에
+          # 그대로 찍어서, 넣은 꼬리가 보이고 '일치' 결과가 그것을 확인해 주게 된다.
+          # 프로브가 이벤트 파일(GITHUB_EVENT_PATH)에서 직접 읽는다 — 식으로 참조하지
+          # 않은 입력은 로그에 나오지 않는다.
           KIPRIS_BASE: ${{ inputs.base }}
           KIPRIS_SERVICE: ${{ inputs.service }}
           # 개발 환경은 plus.kipris.or.kr 이 프록시 허용목록 밖이라 명세를 못 연다.

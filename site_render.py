@@ -2284,7 +2284,7 @@ function kpiHTML(){
         '최근 '+lookback+'일 공개분에 문헌이 있는 출원인이 '
         + (ranked.length||0).toLocaleString()+'곳입니다. 국기 옆 숫자는 국적별 출원인 수이고, '
         + '🌐 는 다섯 갈래 밖의 나라입니다. '
-        + (unknown? originNote(unknown) : '국적은 모두 확인됐습니다.'))
+        + (unknown? originNote(unknown, split.blocked) : '국적은 모두 확인됐습니다.'))
     + tile('🏆 최다 출원인', top
         ? '<span class="topap">'+flg(top.flag)+' '+esc(top.name)+'</span><small>'
           + top.total.toLocaleString()+'건 · 최근 '+lookback+'일 국내·해외 공개</small>'
@@ -3282,18 +3282,35 @@ function render(){
 // 넣으면 아는 것을 모른다고 말하는 셈이다. 세는 자리가 둘이라 여기서 한 번만 센다.
 function regionSplit(ranked){
   const known = new Set((FEED.patents.countries||[]).map(c=>c.code));
-  let unknown=0, other=0;
-  (ranked||[]).forEach(r=>{ if(!r.region) unknown++; else if(!known.has(r.region)) other++; });
-  return {unknown:unknown, other:other};
+  // blocked: 미상 가운데 서지상세로도 채울 수 없는 곳. 서버가 전체 기준으로 센 값
+  // (originsBlocked)을 그대로 쓰면 분야로 거른 화면에서 '미확인 35곳(그중 1,294곳은 …)'
+  // 처럼 부분이 전체보다 커진다 — 미상을 센 바로 그 목록에서 함께 센다.
+  let unknown=0, other=0, blocked=0;
+  (ranked||[]).forEach(r=>{
+    if(!r.region){ unknown++; if(!r.fill) blocked++; }
+    else if(!known.has(r.region)) other++; });
+  return {unknown:unknown, other:other, blocked:blocked};
+}
+// 국적별 랭킹에서 빠진 곳을 밝히는 말(통계 탭). split 은 regionSplit 이 **지금 보는
+// 목록**에서 센 값이다 — 괄호 안의 수가 앞의 수보다 클 수 없다.
+function unknownExcludedText(split){
+  const u = split.unknown||0, b = Math.min(u, split.blocked||0);
+  if(!u) return '';
+  return ' 국적 미확인 '+u.toLocaleString()+'곳은 제외했습니다'
+    + (b ? '('+(b<u? '그중 '+b.toLocaleString()+'곳은' : '모두')
+           + ' 원본에 국적 칸이 없고 이름으로도 정하지 못한 곳)'
+         : '(매일 채우는 중)')
+    + ' — 전체는 [전체]·[공개국별]로 보세요.';
 }
 // 국적을 어떻게 알아내고 있는지 — 두 자리(홈 타일·통계 탭)에서 같은 말을 해야 한다.
 // 두 부류를 반드시 갈라 말한다. 하나는 아직 안 채운 것이고, 하나는 원본에 값이
 // 없어 채울 수 없는 것이다. 뭉뚱그려 '채우는 중' 이라고 하면 영영 안 오는 것을
 // 기다리게 만든다.
-function originNote(unknown){
+function originNote(unknown, blockedHere){
   const P = FEED.patents;
   const done = (P.originsFilled||0);
-  const blocked = (P.originsBlocked||0);
+  // 부르는 쪽이 지금 보는 목록에서 센 값을 넘긴다(regionSplit). 안 넘기면 전체 기준.
+  const blocked = Math.min(unknown, blockedHere==null ? (P.originsBlocked||0) : blockedHere);
   const guessed = (P.originsGuessed||0);
   const left = Math.max(0, unknown - blocked);
   let s = '해외 공보 목록에는 출원인 국적 칸이 없어, 문헌마다 있는 서지상세를 '
@@ -3353,6 +3370,9 @@ function _rankApplicants(list){
     const rg=it.aCountry||'';
     o.cnt++; o.grid[it.category]=(o.grid[it.category]||0)+1;
     o.regs[rg]=(o.regs[rg]||0)+1;
+    // 국적 칸이 실려 오는 것은 미국·유럽 공보뿐이다. 미상 항목이 거기에 하나라도 있으면
+    // 서지상세로 채울 수 있는 곳이고, 없으면 채울 길이 없는 곳이다(regionSplit 이 센다).
+    if(!rg && (it.office==='US' || it.office==='EP')) o.fill=1;
     if(it.aFlag){ const f=o.flags[rg]||(o.flags[rg]={}); f[it.aFlag]=(f[it.aFlag]||0)+1; } });
   const _most = m => Object.keys(m).sort((a,b)=> m[b]-m[a] || (b?1:0)-(a?1:0) || (a<b?-1:a>b?1:0))[0];
   Object.keys(byA).forEach(nm=>{ const o=byA[nm];
@@ -4051,7 +4071,7 @@ function renderStats(list){
         + '밖의 나라입니다. 아래 매트릭스의 [기타] 묶음에서 나라별로 볼 수 있습니다.')
         + '">🌐'+split.other.toLocaleString()+'</span>' : '')
     + (unknown? ' <span class="unk" title="'
-        + esc(originNote(unknown)
+        + esc(originNote(unknown, split.blocked)
               + ' 국적별 랭킹에는 국적을 아는 ' + known.toLocaleString() + '곳만 들어갑니다.')
         + '">국적미상 '+unknown.toLocaleString()+'</span>' : '');
   const catLeadRows = concRowsHTML(concentration(list));
@@ -4069,12 +4089,7 @@ function renderStats(list){
         // '해당 나라에 없는 것'으로 읽힌다.
         // 남은 미확인은 대부분 '원본에 국적 칸이 없고 이름으로도 못 정한 곳'이라
         // '매일 채우는 중' 이라고만 쓰면 오지 않을 것을 기다리게 만든다(originNote 와 같은 이유).
-        + (unknown? ' 국적 미확인 '+unknown.toLocaleString()+'곳은 제외했습니다'
-            + ((FEED.patents.originsBlocked||0)
-                ? '(그중 '+(FEED.patents.originsBlocked).toLocaleString()
-                  + '곳은 원본에 국적 칸이 없고 이름으로도 정하지 못한 곳)'
-                : '(매일 채우는 중)')
-            + ' — 전체는 [전체]·[공개국별]로 보세요.' : '')
+        + unknownExcludedText(split)
     : rankMode==='office'
       ? '<b>공개 특허청(시장)별</b> — 그 특허청에 많이 공개한 기업(국적 무관, 상위 5). '
         + (exactOffice? '실제 공개 건수 기준.' : '표본 기반 근사치(다음 수집부터 정확).')

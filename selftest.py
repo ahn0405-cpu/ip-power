@@ -238,10 +238,10 @@ def _lazy_checks(sr) -> None:
     check("국적미상 " in js, "KPI 에 '국적미상 N' 을 함께 보인다")
     # 글자를 그대로 고정하지 않는다 — 문구를 다듬을 때마다 이 검사가 깨진다.
     # 지켜야 할 것은 '빠진 곳의 수를 밝히는가' 이지 어떤 낱말을 쓰는가가 아니다.
+    # (실제로 실행해 보는 검사는 _unknown_scope_checks 에 있다.)
     _rs = js[js.find("const rankSub ="):]
     _rs = _rs[:_rs.find(";\n", 10)]
-    check("unknown.toLocaleString()" in _rs
-          and ("제외" in _rs or "넣지 않" in _rs),
+    check("unknownExcludedText(split)" in _rs,
           "국적별 랭킹이 '빠진 곳이 몇인지'를 밝힌다")
     check("서지상세를\\n    + '출원인당 한 번씩" in js
           or "출원인당 한 번씩 조회해 채웁니다" in js.replace("'\n    + '", ""),
@@ -2706,6 +2706,68 @@ def _name_origin_checks() -> None:
         got = g(name, office)
         check(got == (want, rule), f"{why} (받은 값 {got})")
 
+    # 검토(2026-12-26)에서 찾은 것 — 규칙이 '옆 나라'를 잘못 집던 자리들.
+    review = [
+        # 일본 공보는 한국의 '주식회사'도 株式会社 로 옮겨 적는다(실측 9건이 JP 였다).
+        ("三星電子株式会社", "JP", "KR", "alias", "한국 기업의 일본어 표기(三星電子株式会社)는 KR"),
+        ("エスケーハイニックス株式会社", "JP", "KR", "alias",
+         "가나로 적힌 한국 기업(SK하이닉스)은 KR"),
+        ("三星重工業株式会社", "JP", "", "",
+         "별칭표에 없는 한국 기업 표기는 株式会社 가 붙어도 일본으로 단정하지 않는다"),
+        ("トヨタ自動車株式会社", "JP", "JP", "jp_legal", "일본 기업의 株式会社 는 그대로 JP"),
+        # 병음 규칙이 영어·외래 낱말을 병음으로 읽던 것(실측: CANDU 6건 등).
+        ("CANDU ENERGY INC.", "CN", "", "", "캐나다 CANDU(can·du)를 병음으로 읽지 않는다"),
+        ("CANDU OWNERS GROUP", "CN", "", "",
+         "법인 표기(INC.)가 없어도 CANDU 는 병음의 근거가 아니다 (금지어)"),
+        ("FUTURE MOBILE MINING CO., LTD.", "CN", "", "",
+         "영어 낱말(future·mobile·mining)은 병음의 근거가 아니다"),
+        ("LANJUN NEW ENERGY LLC", "CN", "", "",
+         "북미식 법인 표기(LLC·INC.)가 붙은 이름은 병음 규칙에서 뺀다"),
+        ("JINMAO ELECTRIC POWER HOLDING CO., LTD.", "CN", "CN", "pinyin",
+         "진짜 병음 이름(JINMAO)은 그대로 CN — 금지어가 중국 이름을 지우지 않는다"),
+        ("GREE ELECTRIC APPLIANCES, INC. OF ZHUHAI", "CN", "CN", "cn_place",
+         "INC. 가 붙어도 중국 지명이 있으면 CN (지명 규칙은 법인 표기를 보지 않는다)"),
+        # 대만 도시 이름은 기관 표기가 있을 때만 근거다(高雄 은 일본 사람 이름에도 있다).
+        ("山田 高雄", "JP", "", "", "개인 이름의 高雄(다카오)을 대만 가오슝으로 읽지 않는다"),
+        ("国立高雄科技大学", "JP", "TW", "han", "기관 표기와 함께 있는 高雄 은 대만"),
+        # 中華電信 은 대만이다. 中華 와 華電(화뎬) 두 군데서 대륙으로 걸렸다.
+        ("中華電信股份有限公司", "JP", "", "", "中華電信 을 中華·華電 때문에 대륙으로 보지 않는다"),
+        ("華電国際電力股份有限公司", "JP", "CN", "han", "화뎬(華電)은 그대로 CN"),
+        # 일본어 이름의 박 경계(ta·ka·o·ka)가 병음 겹모음(kao)으로 읽히던 것.
+        ("TAKAOKA TOKO CO., LTD.", "CN", "", "", "…OKA(岡) 꼴의 일본어 이름은 병음으로 보지 않는다"),
+        ("FUKUOKA UNIVERSITY", "CN", "", "", "FUKUOKA(fu·ku·o·ka)는 병음으로 보지 않는다"),
+        ("NAGAO CO., LTD.", "CN", "", "", "일본어 성(NAGAO)은 병음의 근거가 아니다"),
+        # 대만 기관이 대륙 쪽 근거에 걸리던 것, 대륙 기관이 대만 어구에 걸리던 것.
+        ("NATIONAL SUN YAT-SEN UNIVERSITY", "CN", "TW", "cn_place",
+         "대만 국립중산대는 TW ('sun yat-sen' 어구보다 먼저 본다)"),
+        ("SUN YAT-SEN UNIVERSITY", "CN", "CN", "cn_place", "광저우 중산대는 그대로 CN"),
+        ("CHAOYANG UNIVERSITY OF TECHNOLOGY", "CN", "TW", "cn_place",
+         "대만 조양과기대는 TW (어구 안의 chaoyang 을 대륙 지명으로 세지 않는다)"),
+        ("CHAOYANG POWER SUPPLY COMPANY", "CN", "CN", "cn_place",
+         "랴오닝 차오양의 회사는 그대로 CN"),
+        ("NATIONAL CHANGHUA UNIVERSITY OF EDUCATION", "CN", "TW", "cn_place",
+         "대만 국립창화사범대는 TW (병음 규칙까지 내려가지 않는다)"),
+        ("INDUSTRIAL TECHNOLOGY RESEARCH INSTITUTE", "CN", "TW", "cn_place",
+         "대만 ITRI 는 이름 전체가 그것일 때 TW"),
+        ("CHINA COAL INDUSTRIAL TECHNOLOGY RESEARCH INSTITUTE CO., LTD.", "CN", "CN",
+         "cn_place", "대륙의 '○○ 산업기술연구원'을 ITRI 어구 때문에 대만으로 보지 않는다"),
+    ]
+    for name, office, want, rule, why in review:
+        got = g(name, office)
+        check(got == (want, rule), f"{why} (받은 값 {got})")
+
+    # IBM — 가나 표기와 영문 표기가 한 이름으로 합쳐져야 한다(실측: 3건 · 24건 두 줄).
+    ibm = [{"aName": "インターナショナル・ビジネス・マシーンズ・コーポレーション", "aCountry": "",
+            "aFlag": "", "office": "JP", "country": ""},
+           {"aName": "International Business Machines Corporation", "aCountry": "US",
+            "aFlag": "🇺🇸", "office": "US", "country": "US"},
+           {"aName": "INTERNATIONAL BUSINESS MACHINES CORPORATION", "aCountry": "",
+            "aFlag": "", "office": "CN", "country": ""}]
+    ao.apply(ibm)
+    check(len({x["aName"] for x in ibm}) == 1 and {x["aCountry"] for x in ibm} == {"US"},
+          f"IBM 의 가나·영문 표기를 한 출원인으로 합친다 "
+          f"(받은 값 {sorted({x['aName'] for x in ibm})})")
+
     # 이름 맞추기 — 80% 문턱과, 나라마다 따로 있는 이름.
     from collections import Counter
     check(g("ACME WIDGETS INC.", "CN", {"acmewidgets": Counter(US=4, EU=1)}) == ("US", "match"),
@@ -2852,6 +2914,95 @@ def _name_origin_checks() -> None:
           "추정한 곳이 없으면 그 말을 하지 않는다")
 
 
+def _unknown_scope_checks() -> None:
+    """'국적 미확인 N곳(그중 M곳은 …)' — M 은 N 을 센 바로 그 목록에서 세는가.
+
+    검토(2026-12-26): 통계 탭에서 분야를 고르면 '국적 미확인 35곳은 제외했습니다
+    (그중 1,294곳은 …)' 이 나왔다. 앞의 수는 거른 목록에서, 괄호 안은 서버가 전체
+    기준으로 센 값(originsBlocked)에서 왔다. 실제로 실행해 두 수를 받아 본다.
+    """
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+
+    import site_render as _sr
+
+    print("\n· 국적 미확인 수 — 지금 보는 목록 기준")
+    js = _sr._JS
+    if not shutil.which("node"):
+        check(True, "(node 없음 — 국적 미확인 수 실행 검사는 건너뛴다)")
+        return
+
+    def body(name: str) -> str:
+        i = js.find("function " + name + "(")
+        if i < 0:
+            return ""
+        j = js.index("{", i)
+        depth = 0
+        for k in range(j, len(js)):
+            depth += {"{": 1, "}": -1}.get(js[k], 0)
+            if depth == 0:
+                return js[i:k + 1]
+        return ""
+
+    fns = ["_rankApplicants", "regionSplit", "unknownExcludedText", "originNote",
+           "originAuditText"]
+    missing = [f for f in fns if not body(f)]
+    check(not missing, f"세는 함수를 떼어낼 수 있다 (없는 것 {missing})")
+    if missing:
+        return
+
+    def it(name, cc, office, cat="x"):
+        return {"aName": name, "aCountry": cc, "aFlag": "", "office": office,
+                "category": cat}
+    # 분야 x 로 거른 목록이라고 하자. 미상 출원인 셋:
+    #   A — 중국 공보에만 있다(국적 칸이 원본에 없다 → 채울 수 없다)
+    #   B — 일본 공보에만 있다(마찬가지)
+    #   C — 미국 공보에 있다(서지상세로 채울 수 있다 → '채우는 중')
+    # 아는 곳 하나(D). 서버가 전체 기준으로 센 값은 일부러 크게(1294) 둔다.
+    lst = ([it("A", "", "CN")] * 3 + [it("B", "", "JP")] + [it("C", "", "US")] * 2
+           + [it("D", "KR", "KR")])
+    feed = {"patents": {"countries": [{"code": "KR"}, {"code": "US"}], "totals": {},
+                        "originsBlocked": 1294, "originsFilled": 10,
+                        "originsGuessed": 0}}
+    prog = ("const FEED=" + json.dumps(feed) + ";\n" + "\n".join(body(f) for f in fns)
+            + "\nconst sp=regionSplit(_rankApplicants(" + json.dumps(lst) + "));"
+            + "\nconst all=regionSplit(_rankApplicants(" + json.dumps(lst[:4]) + "));"
+            + "\nconsole.log(JSON.stringify({sp:sp, text:unknownExcludedText(sp),"
+            + " allText:unknownExcludedText(all), none:unknownExcludedText({unknown:0}),"
+            + " fill:unknownExcludedText({unknown:2,blocked:0}),"
+            + " note:originNote(sp.unknown, sp.blocked)}));")
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False,
+                                     encoding="utf-8") as f:
+        f.write(prog)
+        path = f.name
+    try:
+        out = subprocess.run(["node", path], capture_output=True, text=True, timeout=30)
+    finally:
+        __import__("os").unlink(path)
+    if out.returncode != 0:
+        check(False, f"국적 미확인 수 JS 가 실행된다 ({out.stderr.strip()[:200]})")
+        return
+    r = json.loads(out.stdout)
+    check(r["sp"].get("unknown") == 3 and r["sp"].get("blocked") == 2,
+          f"미상 3곳 중 채울 수 없는 곳은 미국·유럽 공보에 없는 2곳이다 (받은 값 {r['sp']})")
+    check("미확인 3곳" in r["text"] and "그중 2곳" in r["text"] and "1,294" not in r["text"],
+          f"랭킹 설명의 괄호 안 수는 거른 목록에서 센다 — 전체 기준 값(1,294)을 쓰지 않는다 "
+          f"(받은 글 {r['text'][:60]!r})")
+    check("모두" in r["allText"] and "그중" not in r["allText"],
+          f"전부 채울 수 없는 곳이면 '그중 N곳' 대신 '모두' 라고 한다 ({r['allText'][:50]!r})")
+    check(r["none"] == "" and "채우는 중" in r["fill"],
+          "미상이 없으면 말하지 않고, 전부 채울 수 있으면 '채우는 중' 이라고 한다")
+    check("못한 2곳은 국적 미상" in r["note"] and "나머지 1곳" in r["note"]
+          and "1,294" not in r["note"],
+          f"'국적미상' 칩의 설명도 같은 목록의 수를 쓴다 "
+          f"({r['note'][r['note'].find('이름으로도'):][:60]!r})")
+    # 두 자리(홈 타일·통계 탭)가 실제로 그 값을 넘기는가.
+    check(js.count("originNote(unknown, split.blocked)") == 2,
+          "홈 타일과 통계 탭 둘 다 지금 센 값을 안내문에 넘긴다")
+
+
 def _staown_stale_checks() -> None:
     """국유특허 목록이 낡으면 화면이 그렇다고 말하는가(결정 F, 2026-11).
 
@@ -2950,6 +3101,106 @@ def _probe_secret_checks() -> None:
           f"키는 길이만 찍는다 (받은 값 {out!r})")
     leaked = [c for c in set(key) if c in out and not c.isdigit()]
     check(not leaked, f"키의 글자가 출력에 섞이지 않는다 (섞인 것 {leaked})")
+
+    # 키 꼬리 대조(keytail). 워크플로가 입력을 env 로 넘기면 러너가 그 단계의 env
+    # 블록을 로그에 그대로 찍는다 — 넣은 꼬리가 보이고 '일치' 가 그것을 확인해 준다.
+    # Actions 에서는 이벤트 파일에서만 읽고, env 로 온 값은 쓰지 않는다.
+    import contextlib
+    import io
+    import os
+    import pathlib
+    import tempfile
+    import urllib.request as ur
+
+    keep = {k: os.environ.get(k) for k in
+            ("GITHUB_ACTIONS", "GITHUB_EVENT_PATH", "KIPRIS_KEY_TAIL")}
+    key0 = pk.KEY
+    tmp = tempfile.mkdtemp()
+    ev = os.path.join(tmp, "event.json")
+
+    def tail_run(event: dict | None, env_tail: str, actions: bool) -> tuple[str, str]:
+        for k in keep:
+            os.environ.pop(k, None)
+        if actions:
+            os.environ["GITHUB_ACTIONS"] = "true"
+        if event is not None:
+            pathlib.Path(ev).write_text(__import__("json").dumps(event), encoding="utf-8")
+            os.environ["GITHUB_EVENT_PATH"] = ev
+        if env_tail:
+            os.environ["KIPRIS_KEY_TAIL"] = env_tail
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            got = pk._key_tail_input()
+            pk._tail_check()
+        return got, buf.getvalue()
+
+    try:
+        pk.KEY = key
+        got, log = tail_run({"inputs": {"keytail": " q== "}}, "", True)
+        check(got == "q==" and "✅ 일치" in log,
+              f"Actions 에서는 실행 입력(이벤트 파일)의 꼬리로 대조한다 (받은 값 {got!r})")
+        check("q==" not in log, "대조 결과에 꼬리 값 자체는 찍히지 않는다")
+        got, log = tail_run({"inputs": {}}, "q==", True)
+        check(got == "" and "일치" not in log.replace("불일치", ""),
+              "Actions 에서 env 로 넘어온 꼬리(로그에 찍힌 값)로는 대조하지 않는다 "
+              f"(받은 값 {got!r})")
+        got, _ = tail_run(None, "q==", False)
+        check(got == "q==", "내 컴퓨터에서 돌릴 때는 환경 변수로 받는다")
+        got, _ = tail_run({"inputs": {"keytail": 1234}}, "", True)
+        check(got == "", "입력이 글자가 아니면(깨진 이벤트 파일) 조용히 건너뛴다")
+    finally:
+        pk.KEY = key0
+        for k, v in keep.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        __import__("shutil").rmtree(tmp, ignore_errors=True)
+
+    # 워크플로가 keytail 입력을 식(${{ … }})으로 참조하면 그 값이 로그에 찍힌다.
+    # (설정 파일이라 실행해 볼 수 없다 — 이 한 줄만 글자로 본다.)
+    wf = pathlib.Path(__file__).with_name(".github") / "workflows" / "probe-kipris.yml"
+    refs = [ln.strip() for ln in wf.read_text(encoding="utf-8").splitlines()
+            if "inputs.keytail" in ln and not ln.lstrip().startswith("#")]
+    check(not refs, f"워크플로가 keytail 입력을 env·명령으로 넘기지 않는다 (넘기는 줄 {refs})")
+
+    # 디코딩본 시험 줄은 키에 %XX 가 있든 없든 똑같이 나와야 한다 — 줄이 있느냐가
+    # 키의 성질을 알려 주면 안 된다. 두 가지 키로 돌려 나온 줄의 이름을 견준다.
+    class _Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def getcode(self):
+            return 200
+
+        def read(self):
+            return b"<response><resultCode>00</resultCode></response>"
+
+    def diag_labels(k: str) -> list[str]:
+        key1, orig = pk.KEY, ur.urlopen
+        pk.KEY = k
+        ur.urlopen = lambda req, timeout=None, context=None: _Resp()
+        saved = {n: os.environ.pop(n, None) for n in ("GITHUB_ACTIONS", "KIPRIS_KEY_TAIL")}
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                pk._key_diagnosis("https://plus.kipris.or.kr/kipo-api/kipi", "svc", "ServiceKey")
+        finally:
+            ur.urlopen = orig
+            pk.KEY = key1
+            for n, v in saved.items():
+                if v is not None:
+                    os.environ[n] = v
+        return [ln.split("[")[0].strip() for ln in buf.getvalue().splitlines()
+                if ln.strip().startswith("·") or "디코딩" in ln]
+
+    with_pct, without = diag_labels("Ab3%3DxY%2Bk"), diag_labels("Ab3xYk9Qz")
+    check(with_pct == without and any("디코딩" in x for x in without),
+          f"키 진단이 찍는 줄은 키에 퍼센트 표기가 있든 없든 같다 "
+          f"(있을 때 {len(with_pct)}줄 · 없을 때 {len(without)}줄)")
 
 
 def _abroad_checks() -> None:
@@ -3061,6 +3312,74 @@ def _https_checks() -> None:
     check(len(urls) == 5, f"다섯 가지 요청 주소를 모두 받았다 ({sorted(urls)})")
     bad = {k: v.split("?")[0] for k, v in urls.items() if not v.startswith("https://")}
     check(not bad, f"키를 싣는 KIPRIS 요청이 모두 https 다 (http: {bad})")
+
+    # 진단 프로브도 같은 키를 싣는다. 수집기를 https 로 옮길 때 프로브만 빠져 있었다
+    # (검토 2026-12-26: 기준 경로 둘과 PROBES 의 절대 주소 22곳이 http 였다).
+    # 프로브를 처음부터 끝까지 돌려 **실제로 나가는 주소**를 전부 받는다. 기준 경로를
+    # 사람이 http 로 넣은 경우까지 본다(워크플로 입력 base).
+    import contextlib
+    import io
+    import os
+
+    import probe_kipris as pk
+
+    class _Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def getcode(self):
+            return 200
+
+        def read(self):
+            return b"<response><resultCode>00</resultCode></response>"
+
+    def run_probe(base_env: str) -> list[str]:
+        got: list[str] = []
+
+        def fake(req, timeout=None, context=None):
+            got.append(req.full_url if hasattr(req, "full_url") else str(req))
+            return _Resp()
+        keep = {k: os.environ.get(k) for k in
+                ("KIPRIS_BASE", "KIPRIS_PATHS", "KIPRIS_KEYPARAM", "KIPRIS_SERVICE",
+                 "KIPRIS_DOC_URL", "PROBE_LINKS", "KIPRIS_KEY_TAIL", "GITHUB_ACTIONS")}
+        for k in keep:
+            os.environ.pop(k, None)
+        if base_env:
+            os.environ["KIPRIS_BASE"] = base_env
+        key0, orig0 = pk.KEY, ur.urlopen
+        pk.KEY = "SELFTEST+KEY/not=real=="
+        ur.urlopen = fake
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                pk.main()
+        except Exception as e:                     # 프로브가 죽어도 받은 주소는 본다
+            got.append(f"ERR {type(e).__name__}: {e}")
+        finally:
+            ur.urlopen = orig0
+            pk.KEY = key0
+            for k, v in keep.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        return got
+
+    for label, base_env in (("기본값", ""),
+                            ("기준 경로를 http 로 넣었을 때",
+                             "http://plus.kipris.or.kr/openapi/rest")):
+        got = run_probe(base_env)
+        keyed = [u for u in got if "SELFTEST" in u]
+        plain = sorted({u.split("?")[0] for u in keyed if not u.startswith("https://")})
+        check(len(keyed) >= len(pk.PROBES) and not any(u.startswith("ERR") for u in got),
+              f"프로브({label})를 끝까지 돌려 키가 실린 요청을 받았다 "
+              f"({len(keyed)}건 / 전체 {len(got)}건)")
+        check(not plain, f"프로브({label})가 키를 싣는 요청은 모두 https 다 "
+                         f"(http {len(plain)}곳: {plain[:3]})")
+    check(pk._secure("http://example.com/spec.html") == "http://example.com/spec.html",
+          "키가 없는 주소(명세 페이지·바깥 링크)는 건드리지 않는다")
 
 
 def _analytics_checks() -> None:
@@ -3665,6 +3984,7 @@ def main() -> int:
     _backfill_checks()
     _slim_home_checks()
     _name_origin_checks()
+    _unknown_scope_checks()
     _staown_stale_checks()
     _probe_secret_checks()
     _abroad_checks()

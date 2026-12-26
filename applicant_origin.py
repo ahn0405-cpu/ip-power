@@ -97,6 +97,10 @@ ALIAS_RAW = [
     ("Google", "US", ["google"]),
     ("Apple", "US", ["apple"]),
     ("Westinghouse", "US", ["westinghouse", "westinghouseelectric"]),
+    # 가나 별칭(KANA_ALIASES)의 대표명은 영문 표기도 함께 적는다. 가나만 적으면 대표명
+    # 'IBM' 이 새로 생길 뿐 'International Business Machines Corporation' 과는 합쳐지지
+    # 않는다(2026-12-26 검토: 두 줄로 갈려 있었다).
+    ("IBM", "US", ["ibm", "internationalbusinessmachines"]),
     ("TSMC", "TW", ["tsmc", "taiwansemiconductormanufacturing"]),
     ("Delta Electronics", "TW", ["deltaelectronics", "台達電子工業"]),
     ("Siemens", "DE", ["siemens"]),
@@ -134,6 +138,12 @@ KANA_ALIASES = [
     ("Applied Materials", "US", ["アプライドマテリアルズ"]),                # 3
     ("IBM", "US", ["インターナショナルビジネスマシーンズ"]),                # 3
     ("TerraPower", "US", ["テラパワー"]),                                   # 2
+    # 한국 기업은 일본 공보에 '…株式会社' 로 실리기도 한다 → 별칭이 없으면 규칙 2 가
+    # 일본으로 읽는다(2026-12-26 검토: 아래 넷, 9건이 JP 로 잡혀 있었다).
+    ("삼성SDI", "KR", ["三星エスディアイ"]),                                # 2
+    ("삼성전자", "KR", ["三星電子"]),                                       # 3
+    ("현대자동차", "KR", ["現代自動車"]),                                   # 3
+    ("SK하이닉스", "KR", ["エスケーハイニックス"]),                         # 1
 ]
 
 # ── 법인 표기 ────────────────────────────────────────────────────
@@ -221,17 +231,29 @@ _JP_LEGAL = re.compile(
     r"一般財団法人|公益財団法人|一般社団法人|公益社団法人|国立研究開発法人|"
     r"独立行政法人|地方独立行政法人|社会福祉法人|医療法人|特定非営利活動法人|"
     r"\bkabushiki\s+kaisha\b|\byugen\s+kaisha\b|\bgodo\s+kaisha\b", re.I)
+# 일본 법인 표기가 붙어 있어도 일본 기업이라고 하지 않을 이름. 일본 공보는 한국의
+# '주식회사'도 株式会社 로 옮겨 적는다(三星エスディアイ株式会社 = 삼성SDI,
+# 現代自動車株式会社 = 현대자동차). 아는 것은 별칭표가 먼저 잡고, 여기서는 '일본으로
+# 단정하지 않는다'만 한다 — 三星 은 일본 회사(三星ダイヤモンド工業)에도 있어 한국이라고도
+# 못 한다. 틀리게 채우느니 미상으로 둔다.
+_JP_LEGAL_NOT = re.compile(
+    r"三星|現代自動車|現代モービス|起亜|エルジー|エスケー|サムスン|サムソン|ヒョンダイ|"
+    r"ヒュンダイ|ポスコ|ハンファ|斗山|韓国|韓國")
 
 # ── 규칙 3: 한자만으로 된 이름 ───────────────────────────────────
 _HAN = r"㐀-䶿一-鿿豈-﫿"
 _HAN_ONLY = re.compile(rf"^[{_HAN}々〇\s()（）・]+$")
-_HAN_TW = re.compile(r"臺灣|台湾|台灣|臺湾|台北|臺北|新竹|台中|臺中|高雄|台南|臺南|桃園")
+_HAN_TW = re.compile(r"臺灣|台湾|台灣|臺湾")
+# 도시 이름은 기관 표기(有限公司·大学 …)가 함께 있을 때만 근거로 쓴다. 高雄(다카오)·
+# 新竹 은 일본 사람 이름에도 있다 — 일본 공보에는 개인 출원인이 '山田 高雄' 처럼 실린다.
+_HAN_TW_CITY = re.compile(r"台北|臺北|新竹|台中|臺中|高雄|台南|臺南|桃園")
 _HAN_HK = re.compile(r"香港")
 _HAN_KR = re.compile(r"韓国|韓國|大韓民国")
 # 성·직할시·주요 도시와 국가 기관. 일본 공보는 일본 자형(広東·電網·蘇州)으로
 # 적으므로 두 자형을 다 둔다.
 _HAN_CN = re.compile(
-    r"中国|中國|中华|中華|国家|国網|国网|國網|南方電網|南方电网|"
+    # 中華 는 넣지 않는다 — 中華電信·中華汽車 처럼 대만 이름에 더 흔하다(대륙은 中国).
+    r"中国|中國|人民共和国|国家|国網|国网|國網|南方電網|南方电网|"
     r"北京|天津|上海|重慶|重庆|河北|山西|遼寧|辽宁|吉林|黒龍江|黑龙江|江蘇|江苏|浙江|"
     r"安徽|福建|江西|山東|山东|河南|湖北|湖南|広東|广东|廣東|海南|四川|貴州|贵州|"
     r"雲南|云南|陝西|陕西|甘粛|甘肃|青海|内蒙古|広西|广西|廣西|西蔵|西藏|寧夏|宁夏|"
@@ -239,7 +261,8 @@ _HAN_CN = re.compile(
     r"寧波|宁波|青島|青岛|合肥|長沙|长沙|鄭州|郑州|済南|济南|大連|大连|瀋陽|沈阳|"
     r"無錫|无锡|常州|佛山|東莞|东莞|珠海|昆明|貴陽|贵阳|南寧|南宁|寧徳|宁德|"
     r"哈爾浜|哈尔滨|長春|长春|太原|石家荘|石家庄|蘭州|兰州|烏魯木斉|乌鲁木齐|"
-    r"天合|長江|长江|三峡|大唐|華能|华能|華電|华电|国電|国电|西電|西电")
+    # 華電(화뎬)은 앞이 中 이면 中華電信(대만 중화전신)의 가운데 토막이다.
+    r"天合|長江|长江|三峡|大唐|華能|华能|(?<!中)華電|(?<!中)华电|国電|国电|西電|西电")
 _HAN_CN_ONLY_FORM = re.compile(r"有限責任公司|有限责任公司")
 _HAN_ORG = re.compile(r"有限公司|股份|研究院|大学|大學")
 
@@ -291,6 +314,7 @@ svolt calb sunwoda desay geely chery saic faw gac dongfeng changan
 baic jac nio xpeng leapmotor zeekr lixiang tsinghua sinochem sinosteel
 chinalco baosteel ansteel shougang cosco comac avic casic casc cetc norinco
 hohai pla cas chn pipechina sinohydro cnpc cssc csic crcc crec cccc cscec cnpe
+scegc
 """
 _CN_PHRASES = [
     "state grid", "china ", " china", "chinese academy", "people's republic",
@@ -302,6 +326,9 @@ _CN_PHRASES = [
     "sun yat-sen", "northwestern polytechnical", "central south university",
     "northwest a&f", "northeast petroleum", "southwest petroleum",
     "southwest university of science and technology",
+    # 영어 낱말(mobile)을 병음 근거에서 빼면서 미상으로 떨어진 중국 기업. 'vivo' 낱말
+    # 하나로는 못 쓴다 — 브라질 통신사 Vivo 도 있다.
+    "vivo mobile communication",
 ]
 _TW_WORDS = """
 taiwan taipei hsinchu taichung tainan kaohsiung keelung chungli
@@ -310,9 +337,21 @@ pingtung hualien taitung chiayi miaoli yunlin nantou
 # 대만식(웨이드-자일스) 철자와 대만에만 있는 지명만 둔다. 병음 철자가 대륙
 # 지명과 같은 것(CHANGHUA·TAOYUAN·YILAN)은 뺐다 — 실측으로
 # NEW CHANGHUA HUASHU BROADCAST(저장성 新昌) 가 대만으로 잡혔다.
-_TW_PHRASES = ["industrial technology research institute", "national tsing hua",
+_TW_PHRASES = ["national tsing hua",
                "national cheng kung", "national taiwan", "national yang ming",
-               "national chiao tung", "national central university"]
+               "national chiao tung", "national central university",
+               # 대만 기관인데 이름이 대륙 쪽 근거에 걸리는 것(검토 2026-12-26).
+               # 국립중산대는 'sun yat-sen'(광저우 중산대) 어구에, 조양과기대는 지명
+               # chaoyang(랴오닝 차오양)에, 국립창화사범대·국립정치대는 병음 규칙에
+               # 걸려 CN 이 됐다. 'national'·학교 이름까지 붙여 적어 대륙 쪽과 가른다.
+               "national sun yat-sen", "national changhua", "national chengchi",
+               "chaoyang university of technology"]
+# 이름 **전체**가 이것일 때만 대만으로 본다(열쇠로 비교 — 법인 표기·기호는 뺀다).
+# 예전에는 어구로 두었는데, 대륙에도 '○○ INDUSTRIAL TECHNOLOGY RESEARCH INSTITUTE' 가
+# 많다(지금 자료에 세 곳). 이름에 성·시 지명이 없으면 대만으로 잡혔다 — 실측:
+# CHINA COAL INDUSTRIAL TECHNOLOGY RESEARCH INSTITUTE CO., LTD. → TW.
+_TW_EXACT = {"industrialtechnologyresearchinstitute",
+             "industrialtechnologyresearchinstituteitri"}
 _HK_PHRASES = ["hong kong"]
 # 중국 지명과 철자가 같은 외국 기관(실측: 싱가포르 난양공대가 NANYANG 으로 걸렸다).
 _NOT_CN = {"nanyang technological": "SG"}
@@ -357,25 +396,61 @@ wa wai wan wang wei wen weng wo wu
 PINYIN = frozenset(_PINYIN.split())
 _PY_MAXLEN = max(map(len, PINYIN))
 
-# 병음 음절로 깔끔하게 쪼개지는 영어·외래 낱말. 실측(2026-11-29): 국적을 아는
-# **비중국** 이름 전부에 규칙 5 를 걸어 보고, 병음으로 읽힌 낱말을 사람이 골랐다.
-# 첫 줄은 그전부터 알던 영어 낱말, 둘째·셋째 줄은 그 실측에서 나온 영어·유럽
-# 낱말과 사람 이름, 넷째 줄은 일본(yuasa·sansha)·대만(nanya·quanta …) 회사 이름이다.
+# 병음 음절로 깔끔하게 쪼개지는 영어·외래 낱말. 병음의 근거로 치지 않는다.
+#
+# 실측(2026-11-29): 국적을 아는 **비중국** 이름 전부에 규칙 5 를 걸어 보고, 병음으로
+# 읽힌 낱말을 사람이 골랐다(첫 묶음).
+# 검토(2026-12-26): 그 표본에 없던 영어 낱말이 그대로 근거로 쓰이고 있었다 —
+# mobile(mo·bi·le)·mining(mi·ning)·future(fu·tu·re)·defence 하나만으로 CN 이 된 이름이
+# 13건, 캐나다 원전 회사 CANDU ENERGY INC.(can·du, 6건)도 중국으로 잡혀 있었다.
+# 영어 낱말 목록(SCOWL 의 흔한 낱말)에서 병음으로 쪼개지는 것을 기계로 뽑은 뒤,
+# 기관 이름에 나올 만한 것을 사람이 골라 둘째 묶음에 넣었다.
+# 넣지 않은 것: 중국 이름으로도 흔한 꼴(liming 黎明·jinxing 金星·hexing·boxing 博兴·
+# hailing·fuming·keying …). 이런 낱말을 막으면 진짜 중국 이름이 미상으로 떨어진다.
 # 대만 회사 이름은 병음과 구조가 같아 일반 규칙으로는 못 가른다 — 아는 것만 막는다.
+# 셋째 묶음은 일본어 성·이름·지명이다. 박의 경계가 병음 겹모음(ao·uo)처럼 보여
+# 일본어 판별(romaji_like)을 빠져나가고 병음으로도 쪼개진다: na·gao, ka·zuo, ao·ya·ma.
+# '…oka' 는 꼴로 거르고(_JP_OKA), 꼴이 중국 이름과 같은 것만 여기 낱말로 적는다.
 _PY_STOP = frozenset("""
 change changes human humans panda banana cabana machine machines tango mango
 defense channing manitou delaware reliance sanayi fabian catalunya aachen
 duran aresia quaze asian heidi modula sandia beier bakelite maria dipaola
 fariba pierre senva nadishan remote guide
 yuasa sansha nanya quanta senao wentai kutai
+
+candu linde leica titan genie dubai milan yemen candela caiman manila mandala
+panama tonga penang
+balance chance cheque citizen danger decade defence desire future house
+language nature piece police range release route secure share woman women
+antique career chase cheer courier dance disease fence guidance leisure
+licence license linkage mature mileage mobile module molecule mouse palace
+polite shade shake sheer silver warehouse
+cabin cache capacitance cashier chandelier chili chute diligence facade
+foliage foreman lance latitude leakage lease linen liner miner miniature niche
+ranger retina rouge safari salvage seaside siren silverware tuner
+laminate outage acetate antigen bitumen dipole kaolin shale silica silicate
+manga karaoke mocha academia
+banning bending binding canning dating dining foaming gaining gaming guiding
+handing hunting laminating landing leaning limiting lining machining mailing
+mining mixing modeling naming paying pending piping regulating generating
+riding routing ruling running sailing sanding sending shading shaping shining
+tailing tiling timing tubing tuning waiting waxing
+
+aoyama aoshima naoshima nagao takao nakao miyao kaoru naoya naomi
+masao tadao sadao kazuo yasuo haruo teruo takuo
 """.split())
 
-# 유럽 법인 표기 — 붙어 있으면 병음 규칙을 쓰지 않는다. 독일어·이탈리아어 낱말이
-# 병음 음절로 쪼개지는 일이 잦다(BAYERISCHE MOTOREN WERKE AG 의 경우).
-_EU_FORMS = re.compile(
+# 다른 나라의 법인 표기 — 붙어 있으면 병음 규칙을 쓰지 않는다.
+#   · 유럽(AG·GmbH·S.A. …): 독일어·이탈리아어 낱말이 병음 음절로 쪼개지는 일이 잦다
+#     (BAYERISCHE MOTOREN WERKE AG 의 경우).
+#   · 북미·영연방(INC.·LLC·L.P.·PLC·PTE·PTY·BHD): 대륙 기업은 'CO., LTD.'·'CORPORATION'·
+#     'GROUP' 을 쓰고 이 표기는 거의 쓰지 않는다. 실측(2026-12-26) 병음 규칙으로 채운
+#     2,945건 중 이 표기는 7건뿐이었고 그중 6건이 CANDU ENERGY INC.(캐나다)였다.
+_FOREIGN_FORMS = re.compile(
     r"(?:^|[\s,.(])(?:ag|gmbh|kg|kgaa|se|s\.?a\.?|s\.?a\.?s\.?|s\.?p\.?a\.?|s\.?r\.?l\.?|"
     r"b\.?v\.?|n\.?v\.?|a/?s|ab|oy|oyj|aps|sarl|s\.?l\.?|ltda|a\.?\s?s\.?|"
-    r"aktiengesellschaft|gesellschaft)(?=$|[\s,.)])", re.I)
+    r"aktiengesellschaft|gesellschaft|"
+    r"inc|incorporated|l\.?l\.?c|l\.?p|plc|pte|pty|bhd|sdn)(?=$|[\s,.)])", re.I)
 # 나라를 직접 말하는 낱말이 있으면 병음 규칙은 비킨다(그 나라 이름이 근거다).
 _FOREIGN_HINT = re.compile(
     r"\b(korea|korean|japan|japanese|nippon|kabushiki|kaisha|germany|german|"
@@ -424,13 +499,19 @@ ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa
 ga gi gu ge go za ji zu ze zo da de do ba bi bu be bo pa pi pu pe po
 """.split())
 _PINYIN_ONLY = re.compile(r"ng|ao|ia|ie|iu|ua|uo|ue|ou")
+# 겹모음처럼 보이지만 일본어에서는 박의 경계인 꼴. 岡(-oka)이 붙은 성·지명이 그렇다:
+# ta·ka·o·ka, fu·ku·o·ka, shi·zu·o·ka — 'ao'·'uo' 가 들어 있어 위 규칙이 일본어가
+# 아니라고 했고, 병음으로도 쪼개져(ta·kao·ka) 중국으로 잡혔다(검토 2026-12-26:
+# 국적을 일본으로 아는 KATAOKA CORPORATION 이 이 규칙으로는 CN 이었다).
+# 병음 이름이 '…oka' 로 끝나려면 끝 음절이 ka(卡)여야 해서 거의 없다. 실측으로
+# 병음 규칙이 채운 2,924건 중 이 꼴은 0건 — 잃는 것이 없다.
+# 꼴로 못 거르는 것(-ao 로 끝나는 NAGAO·TAKAO, 이름 KAZUO·MASAO)은 중국 이름
+# (JINMAO·HAITAO)과 생김새가 같아 _PY_STOP 에 낱말로 적는다.
+_JP_OKA = re.compile(r"[aiueo]oka$")
 
 
-def romaji_like(word: str) -> bool:
-    """병음에만 있는 소리가 없고 일본어 박으로만 쪼개지면 True."""
-    w = word.lower()
-    if _PINYIN_ONLY.search(w):
-        return False
+def _mora_split(w: str) -> bool:
+    """일본어 박(자음+모음, 홀로 선 모음, ㄴ받침)으로만 빈틈없이 쪼개지는가."""
     n = len(w)
     ok = [False] * (n + 1)
     ok[0] = True
@@ -445,6 +526,16 @@ def romaji_like(word: str) -> bool:
     return ok[n]
 
 
+def romaji_like(word: str) -> bool:
+    """병음에만 있는 소리가 없고 일본어 박으로만 쪼개지면 True."""
+    w = word.lower()
+    if _JP_OKA.search(w) and "ng" not in w:
+        return _mora_split(w)
+    if _PINYIN_ONLY.search(w):
+        return False
+    return _mora_split(w)
+
+
 def pinyin_words(name: str) -> list[str]:
     """이름에서 병음으로 읽히는 낱말(5자 이상, 2음절 이상, 금지어·일본어 아님)."""
     out = []
@@ -453,7 +544,10 @@ def pinyin_words(name: str) -> list[str]:
             if len(w) < 5 or w in _PY_STOP or romaji_like(w):
                 continue
             syl = pinyin_split(w)
-            if syl and len(syl) >= 2:
+            # 낱말 가운데의 홀로 선 'a' 는 병음 이름에 거의 없다(阿 는 맨 앞에 온다).
+            # 영어 -ea- 낱말이 이 꼴로 쪼개진다: heating = he·a·ting, leading = le·a·ding,
+            # sealing·reading·healing·seating … 낱말마다 막지 않고 꼴로 거른다.
+            if syl and len(syl) >= 2 and "a" not in syl[1:]:
                 out.append(w)
     return out
 
@@ -478,14 +572,19 @@ def _cn_en(name: str) -> str:
             return cc
     toks = _tokens(name)
     cn = bool(toks & _CN_TOKENS) or any(p in low for p in _CN_PHRASES)
-    tw = bool(toks & _TW_TOKENS) or any(p in low for p in _TW_PHRASES)
+    tw_hits = [p for p in _TW_PHRASES if p in low]
+    tw = bool(toks & _TW_TOKENS) or bool(tw_hits) or name_key(name) in _TW_EXACT
     hk = any(p in low for p in _HK_PHRASES)
     mo = any(p in low for p in _MO_PHRASES)
     if tw:
         # 'Republic of China'·'China Steel' 처럼 대만 이름에도 CHINA 가 들어간다.
         # 대만 지명이 있으면 대만으로 보되, 대륙 **지명**이 함께 있으면(현지 법인)
-        # 판단하지 않는다.
-        return "" if toks & (set(_CN_PLACES.split()) - {"tsinghua"}) else "TW"
+        # 판단하지 않는다. 대만 어구 자체에 든 낱말(CHAOYANG UNIVERSITY OF TECHNOLOGY
+        # 의 chaoyang)은 대륙 지명으로 세지 않는다 — 어구를 지운 나머지에서 찾는다.
+        rest = low
+        for p in tw_hits:
+            rest = rest.replace(p, " ")
+        return "" if _tokens(rest) & (set(_CN_PLACES.split()) - {"tsinghua"}) else "TW"
     # 홍콩·마카오 이름에 대륙 지명이 함께 있으면 대륙 캠퍼스·법인이다
     # (THE CHINESE UNIVERSITY OF HONG KONG, SHENZHEN).
     if hk or mo:
@@ -505,6 +604,8 @@ def _cn_han(name: str) -> str:
         return "KR"
     if not _HAN_ORG.search(name):
         return ""          # 개인 이름(温毅·甲斐 尚任)·지자체(秋田県)는 손대지 않는다
+    if _HAN_TW_CITY.search(name):
+        return "TW"
     if _HAN_CN.search(name) or _HAN_CN_ONLY_FORM.search(name):
         return "CN"
     # 股份有限公司·研究院·大学 만으로는 대륙·대만·일본(대학)이 갈리지 않는다
@@ -552,7 +653,7 @@ def guess(name: str, office: str, votes: dict | None = None) -> tuple[str, str]:
         top, n = c.most_common(1)[0]
         if n >= 0.8 * sum(c.values()):
             return top, "match"
-    if _JP_LEGAL.search(name):
+    if _JP_LEGAL.search(name) and not _JP_LEGAL_NOT.search(name):
         return "JP", "jp_legal"
     if _HAN_ONLY.match(name):
         cc = _cn_han(name)
@@ -562,7 +663,7 @@ def guess(name: str, office: str, votes: dict | None = None) -> tuple[str, str]:
         cc = _cn_en(name)
         if cc:
             return cc, "cn_place"
-        if not _EU_FORMS.search(name) and not _FOREIGN_HINT.search(name) \
+        if not _FOREIGN_FORMS.search(name) and not _FOREIGN_HINT.search(name) \
                 and pinyin_words(name):
             return "CN", "pinyin"
     return "", ""

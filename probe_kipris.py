@@ -28,6 +28,7 @@
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import ssl
@@ -48,17 +49,19 @@ PICK = (os.getenv("KIPRIS_PICK") or "").strip()
 
 # 명세서 두 건에서 확인된 요청 주소(추측 아님):
 #   국내 특허·실용 공개·등록공보
-#     http://plus.kipris.or.kr/kipo-api/kipi/patUtiModInfoSearchSevice/getWordSearch
+#     https://plus.kipris.or.kr/kipo-api/kipi/patUtiModInfoSearchSevice/getWordSearch
 #       ?word=센서&year=0&ServiceKey=…
 #   해외특허
-#     http://plus.kipris.or.kr/openapi/rest/ForeignPatentGeneralSearchService/wordSearch
+#     https://plus.kipris.or.kr/openapi/rest/ForeignPatentGeneralSearchService/wordSearch
 #
 # 두 계열이 실제로 공존한다 — 국내는 kipo-api/kipi, 해외는 openapi/rest 다.
 # 앞서 '/openapi/rest 계열은 죽었다'고 판단한 것은 틀렸다. 없는 서비스 이름에
 # 포털 HTML 이 오는 바람에 경로 전체가 죽은 것처럼 보였을 뿐이다.
+# 전부 https 다. 키를 질의(ServiceKey=·accessKey=)로 보내므로 http 면 키가 평문으로
+# 오간다 — 수집기는 2026-11-29 에 https 로 옮겼는데 프로브만 http 로 남아 있었다.
+# 명세서의 예시 주소는 http 로 적혀 있지만 같은 경로가 https 로도 열린다(수집기가
+# 매주 그렇게 받는다). 주소를 직접 넣어 돌릴 때를 위해 _fetch() 가 한 번 더 막는다.
 BASES = [
-    "http://plus.kipris.or.kr/kipo-api/kipi",
-    "http://plus.kipris.or.kr/openapi/rest",
     "https://plus.kipris.or.kr/kipo-api/kipi",
     "https://plus.kipris.or.kr/openapi/rest",
 ]
@@ -128,36 +131,36 @@ PROBES = [
 
     # ── 해외특허 — 계열이 달라 키 질의 이름도 다르다 ────────────────
     ("[문서] 해외특허 단어검색 · 미국 (키질의=accessKey)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FG}/wordSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FG}/wordSearch",
      {"searchWord": "power converter", "searchWordRange": "10",
       "currentPage": "1", "collectionValues": "US"}, "accessKey"),
 
     # ── 해외 항목별검색 — 명세서에서 확인 (추측 아님) ───────────────
     # 단어검색은 검색어 하나만 받아 분야 매트릭스를 못 세운다. 분류로 조회하는
     # 것은 별도 **서비스**다(오퍼레이션이 아니라):
-    #   http://plus.kipris.or.kr/openapi/rest/ForeignPatentAdvancedSearchService/
+    #   https://plus.kipris.or.kr/openapi/rest/ForeignPatentAdvancedSearchService/
     #   오퍼레이션 advancedSearch · 입력 ipc · applicant · openDate ·
     #   collectionValues(US·EP·PCT…) · free · inventionName · abstracts …
     # 국내는 ipcNumber, 해외는 ipc 로 이름이 다르다 — 섞으면 조용히 빈 결과가 된다.
     ("[문서] 해외 항목별검색 — IPC (H02M · 미국)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "collectionValues": "US", "currentPage": "1"}, "accessKey"),
     ("[문서] 해외 항목별검색 — IPC × 기간 (공개일 2026)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "openDate": "20260101~20260825",
       "collectionValues": "US", "currentPage": "1"}, "accessKey"),
     ("[문서] 해외 항목별검색 — 출원인 (Siemens · 유럽)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"applicant": "Siemens", "collectionValues": "EP", "currentPage": "1"},
      "accessKey"),
     ("[대조] 해외 항목별검색 — 철자를 고친 이름(Advanced)",
-     "http://plus.kipris.or.kr/openapi/rest/"
+     "https://plus.kipris.or.kr/openapi/rest/"
      "ForeignPatentAdvancedSearchService/advancedSearch",
      {"ipc": "H02M", "collectionValues": "US", "currentPage": "1"}, "accessKey"),
     # 해외 서지정보: 문헌번호+국가코드로 CPC·패밀리·청구항·인용까지 받는다.
     # 국내 CPC 보강(patentCpcInfo)에 대응하는 자리다.
     ("[문서] 해외 서지상세 (문헌번호+국가코드)",
-     "http://plus.kipris.or.kr/openapi/rest/"
+     "https://plus.kipris.or.kr/openapi/rest/"
      "ForeignPatentBibliographicService/bibliographicInfo",
      {"literatureNumber": "10539396", "countryCode": "US"}, "accessKey"),
 
@@ -167,52 +170,52 @@ PROBES = [
     #
     # (가) 성공/실패를 무엇으로 가르나 — resultCode 가 비면 판정 근거가 없다.
     ("[실측] 해외 · 일부러 틀린 키 (실패는 어떻게 생겼나)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "collectionValues": "US", "currentPage": "1",
       "__badkey__": "1"}, "accessKey"),
     ("[실측] 해외 · 없는 파라미터를 넣으면",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "collectionValues": "US", "currentPage": "1",
       "nosuchparam": "1"}, "accessKey"),
     # (나) openDate 가 실제로 거르나 — 1차에서는 범위를 넣으나 빼나 첫 건이 같아
     #      걸러진 것인지 무시된 것인지 갈리지 않았다. 결과가 있을 수 없는 범위를
     #      넣어 본다. 그래도 결과가 나오면 그 파라미터는 무시되는 것이다.
     ("[실측] 해외 · 결과가 있을 수 없는 기간 (1900년)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "openDate": "19000101~19000102",
       "collectionValues": "US", "currentPage": "1"}, "accessKey"),
     ("[실측] 해외 · 좁은 기간 (2026년 7월 한 달)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "openDate": "20260701~20260731",
       "collectionValues": "US", "currentPage": "1"}, "accessKey"),
     # (다) 전수 수집의 전제 — 총 건수를 주나? 한 번에 몇 건을 주나?
     ("[실측] 해외 · 한 쪽에 몇 건을 주나 (numOfRows 시도)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "collectionValues": "US", "currentPage": "1",
       "numOfRows": "5"}, "accessKey"),
     ("[실측] 해외 · 2쪽은 다른 내용인가",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "collectionValues": "US", "currentPage": "2"}, "accessKey"),
     # (라) 대상국을 여러 개 줄 수 있나 (한 번에 US+EP+JP+CN 이면 요청이 4분의 1)
     ("[실측] 해외 · 대상국 여러 개 (US,EP,JP,CN)",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "collectionValues": "US,EP,JP,CN",
       "currentPage": "1"}, "accessKey"),
     ("[실측] 해외 · 대상국을 비우면",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "currentPage": "1"}, "accessKey"),
     # (마) CPC — 국내는 검색 파라미터가 없어 출원번호로 되받아 보강했다.
     #      해외 응답에 epc 칸이 있는데 1차 표본에서는 비어 있었다. 별도 CPC
     #      파라미터가 있는지, 서지상세에 CPC 가 실려 오는지 확인한다.
     ("[실측] 해외 · cpc 파라미터가 있나",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"cpc": "Y04S", "collectionValues": "US", "currentPage": "1"}, "accessKey"),
     ("[실측] 해외 서지상세 · 1차에서 받은 실제 문헌번호로",
-     "http://plus.kipris.or.kr/openapi/rest/"
+     "https://plus.kipris.or.kr/openapi/rest/"
      "ForeignPatentBibliographicService/bibliographicInfo",
      {"literatureNumber": "202600213551A1", "countryCode": "US"}, "accessKey"),
     ("[실측] 해외 서지상세 · 공개번호 표기로",
-     "http://plus.kipris.or.kr/openapi/rest/"
+     "https://plus.kipris.or.kr/openapi/rest/"
      "ForeignPatentBibliographicService/bibliographicInfo",
      {"literatureNumber": "20260213551", "countryCode": "US"}, "accessKey"),
 
@@ -221,33 +224,62 @@ PROBES = [
     # 쪽 번호가 아니라 시작 위치(1부터)다. 잘못 읽으면 같은 건을 반복해 받거나
     # 사이를 건너뛴다 — 전수 수집에서 둘 다 치명적이다. 세 쪽을 나란히 본다.
     ("[실측] 해외 쪽넘김 · currentPage=1",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "openDate": "20260701~20260731",
       "collectionValues": "US", "currentPage": "1"}, "accessKey"),
     ("[실측] 해외 쪽넘김 · currentPage=2",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "openDate": "20260701~20260731",
       "collectionValues": "US", "currentPage": "2"}, "accessKey"),
     ("[실측] 해외 쪽넘김 · currentPage=3",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "openDate": "20260701~20260731",
       "collectionValues": "US", "currentPage": "3"}, "accessKey"),
     # 한 쪽 건수를 늘릴 수 있나 — 못 늘리면 요청 수가 그대로 건수가 된다.
     ("[실측] 해외 · docsCount 로 쪽 크기 조절",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "openDate": "20260701~20260731",
       "collectionValues": "US", "currentPage": "1",
       "docsCount": "50"}, "accessKey"),
     ("[실측] 해외 · rows 로 쪽 크기 조절",
-     f"http://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
+     f"https://plus.kipris.or.kr/openapi/rest/{_FGA}/advancedSearch",
      {"ipc": "H02M", "openDate": "20260701~20260731",
       "collectionValues": "US", "currentPage": "1",
       "rows": "50"}, "accessKey"),
 ]
 
 
+def _carries_key(url: str) -> bool:
+    """이 주소에 인증키(또는 키 자리)가 실려 있는가."""
+    try:
+        query = urllib.parse.urlsplit(url).query
+    except ValueError:
+        return True                       # 못 읽는 주소는 실린 것으로 본다
+    names = {k.lower() for k, _ in urllib.parse.parse_qsl(query, keep_blank_values=True)}
+    kps = {k.lower() for k in KEY_PARAMS}
+    fixed = (os.getenv("KIPRIS_KEYPARAM") or "").strip().lower()
+    if fixed:
+        kps.add(fixed)
+    if names & kps:
+        return True
+    return bool(KEY) and (KEY in url or urllib.parse.quote_plus(KEY) in url
+                          or urllib.parse.quote(KEY, safe="") in url)
+
+
+def _secure(url: str) -> str:
+    """키가 실린 요청은 https 로만 나간다 — http 로 적힌 주소는 https 로 올린다.
+
+    기준 경로(base)·경로(paths)는 워크플로 입력으로도 들어온다. 거기에 http 주소를
+    넣어도 키가 평문으로 나가지 않게, 요청이 나가는 한 곳(_fetch)에서 막는다.
+    """
+    if url[:7].lower() == "http://" and _carries_key(url):
+        return "https://" + url[7:]
+    return url
+
+
 def _fetch(url: str) -> tuple[int, str, str]:
     """(HTTP 코드, 본문, 오류설명). 코드 0 은 연결 자체가 안 된 것."""
+    url = _secure(url)
     req = urllib.request.Request(url, headers={
         "User-Agent": "ip-power-probe/1.0",
         "Accept": "application/xml, application/json;q=0.9, */*;q=0.5"})
@@ -347,11 +379,15 @@ def _discover() -> tuple[str, str, str] | None:
     기준 호출은 이제 추측이 아니라 **명세서에 적힌 그대로**다(해외특허 1/3쪽).
     서비스 이름을 지어내던 때는 없는 이름마다 포털 HTML 이 와서 경로 전체가 죽은
     것처럼 보였다 — 그 오판을 반복하지 않으려면 기준은 문서에서 와야 한다.
-    남은 미지수는 '어느 스킴이냐'와 '키 질의 이름이 무엇이냐' 둘뿐이다.
+    남은 미지수는 '어느 계열이냐'와 '키 질의 이름이 무엇이냐' 둘뿐이다(스킴은 https 고정).
     """
     path = (os.getenv("KIPRIS_SERVICE") or "").strip() or DISCOVERY_PATH
     params = DISCOVERY_PARAMS
     fixed_base = (os.getenv("KIPRIS_BASE") or "").strip()
+    if fixed_base[:7].lower() == "http://":
+        # 로그에 찍히는 주소와 실제로 나가는 주소가 같아야 읽는 사람이 속지 않는다.
+        fixed_base = "https://" + fixed_base[7:]
+        print("  (기준 경로가 http 로 들어왔습니다 → 키가 실리므로 https 로 올려 보냅니다)")
     fixed_kp = (os.getenv("KIPRIS_KEYPARAM") or "").strip()
     bases = [fixed_base] if fixed_base else BASES
     kps = [fixed_kp] if fixed_kp else KEY_PARAMS
@@ -398,6 +434,34 @@ def _shape(k: str) -> str:
     return f"{len(k)}자"
 
 
+def _key_tail_input() -> str:
+    """대조할 꼬리(키의 끝 몇 자)를 **로그에 남지 않는 길**로만 받는다.
+
+    예전에는 워크플로가 `env: KIPRIS_KEY_TAIL: ${{ inputs.keytail }}` 로 넘겼다. 그런데
+    러너는 단계마다 env 블록을 로그에 그대로 찍는다(입력값은 시크릿이 아니라 가려지지
+    않는다) — 넣은 꼬리가 로그에 보이고, 바로 아래 '✅ 일치' 가 그것이 진짜 키의
+    끝이라고 확인해 주는 꼴이었다. 규칙('값·일부도 찍지 않는다')에 어긋난다.
+
+    그래서 Actions 에서는 이벤트 파일($GITHUB_EVENT_PATH 의 inputs.keytail)에서 직접
+    읽는다. 워크플로 식(${{ … }})으로 참조하지 않은 입력은 로그에 나오지 않는다.
+    Actions 안에서는 환경 변수 쪽을 **무시한다** — 누가 그 줄을 되살려도 대조 결과가
+    따라 찍히지 않게. 내 컴퓨터에서 돌릴 때만 환경 변수를 받는다.
+    """
+    if (os.getenv("GITHUB_ACTIONS") or "").lower() == "true":
+        if (os.getenv("KIPRIS_KEY_TAIL") or "").strip():
+            print("\n   (KIPRIS_KEY_TAIL 환경 변수는 Actions 에서 쓰지 않습니다 — env 로 넘기면 "
+                  "값이 로그에 찍힙니다. 실행 입력 keytail 만 받습니다.)")
+        path = os.getenv("GITHUB_EVENT_PATH") or ""
+        try:
+            with open(path, encoding="utf-8") as f:
+                inputs = (json.load(f) or {}).get("inputs") or {}
+        except (OSError, ValueError, AttributeError):
+            return ""
+        val = inputs.get("keytail") if isinstance(inputs, dict) else ""
+        return val.strip() if isinstance(val, str) else ""
+    return (os.getenv("KIPRIS_KEY_TAIL") or "").strip()
+
+
 def _tail_check() -> None:
     """포털에 보이는 키 꼬리와 시크릿이 같은 키인지 확인한다.
 
@@ -406,7 +470,7 @@ def _tail_check() -> None:
     시크릿이 같은 키인가'를 영원히 확인할 수 없다. 비교를 러너 안에서 시키고
     결과(일치/불일치)만 받는다.
     """
-    want = (os.getenv("KIPRIS_KEY_TAIL") or "").strip()
+    want = _key_tail_input()
     if not want:
         return
     print(f"\n   포털 키와 대조 — 끝 {len(want)}자 (값은 찍지 않는다)")
@@ -441,11 +505,10 @@ def _key_diagnosis(base: str, svc: str, kp: str) -> None:
     print(f"     키 생김새: {_shape(KEY)}")
     _tail_check()
 
-    variants = [("있는 그대로", KEY), ("일부러 틀린 키", KEY + "ZZ")]
-    un = urllib.parse.unquote(KEY)
-    if un != KEY:
-        variants.append(("퍼센트 디코딩", un))
-        print("     디코딩본도 함께 시험합니다.")
+    # 디코딩본은 **언제나** 시험한다. 예전에는 키에 %XX 가 있을 때만 이 줄이 나왔다 —
+    # 줄이 있느냐 없느냐가 곧 키의 성질(퍼센트 표기가 들었는지)을 로그에 알려 줬다.
+    variants = [("있는 그대로", KEY), ("일부러 틀린 키", KEY + "ZZ"),
+                ("퍼센트 디코딩", urllib.parse.unquote(KEY))]
     # 키를 URL 에 그대로 붙이는 경로도 본다. urlencode 는 '+' 를 %2B 로 바꾸는데,
     # 서버가 그걸 되돌리지 않으면 다른 키가 되어 버린다(base64 키의 흔한 함정).
     raw_url = (f"{base}/{dpath}?" + urllib.parse.urlencode(dparams)
