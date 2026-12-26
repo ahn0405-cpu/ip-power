@@ -1,0 +1,966 @@
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "title": "[단독]전력난-주민 반대에, 데이터센터 철회 작년의 2배",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43SUFzVjBTUi1IS2tLeDBaTHBBUXloM1ByS0cxUnNzQjNhcXpnLTdCM3o3RVc4UFdDc0FueHh3bUUxTGpFUF96UldIOFo4eXZaRzBjVmkzcmZLVmxjcFAtUlpiR0pkVlhmelQ1c0Y1Tms4LXU3RWfSAWZBVV95cUxQNHg2Y2kySnlfbHdTU2dieUlYbi1LSFg1eEpsTUs5Vms4X1JpV0RzblNrNHJJWVlFQjlxdzBDd0gxaGpad0ZtWXo5ejd5UFFSbXNnT01TN2R1bkF5aGRRZXUyUG9SNlE?oc=5",
+      "source": "동아일보",
+      "published": "2026-12-21T19:30:00+00:00",
+      "summary": "[단독]전력난-주민 반대에, 데이터센터 철회 작년의 2배 동아일보",
+      "category": "supply"
+    },
+    {
+      "title": "예비력 20GW 이상 ‘거뜬’… 올겨울 전력수급, 아직은 파란불",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11cWdsUXBqdFRITGRvbHZKeTJoRkZjeHNpbTNGbk5PczJwZ3NVZ2UxanRLcnhiTi00ek80MjBzU0Q2ME9mMEVDbktDanoyYkQ0RF9Ld1JNeTgyaTU0S1FxRTFteHJacEFDNjlxZ1lB?oc=5",
+      "source": "산업인뉴스",
+      "published": "2026-12-21T17:03:13+00:00",
+      "summary": "예비력 20GW 이상 ‘거뜬’… 올겨울 전력수급, 아직은 파란불 산업인뉴스",
+      "category": "supply"
+    },
+    {
+      "title": "[미국 특징주] 빅테크, 이번엔 '에너지 인재' 쟁탈전…AI 전력난에 트레이더까지 직접 채용",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5GS0Z1RTBtWXhPcWFkZmpYd0k5dXpRc2ZSemdiWk55UVRZX3JRWmNtUjZ2V2kyNGR3VWh3Y0hwMjY5Wk5ZeHRJSkpubnE3WmpKbEZQRUJ3Z2F6UWNx?oc=5",
+      "source": "뉴스핌",
+      "published": "2026-12-21T15:30:00+00:00",
+      "summary": "[미국 특징주] 빅테크, 이번엔 '에너지 인재' 쟁탈전…AI 전력난에 트레이더까지 직접 채용 뉴스핌",
+      "category": "supply"
+    },
+    {
+      "title": "김정현 남원시의원, 햇빛소득마을 전력망 확충 촉구",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5PeVd1MUdEdU5ZVkZ6cjBVM2xIYkdyUDdHMDJYQkdzWV9nZ0t5dlBZUXMzdmNaTFhISzg1bFBGS1JzaTRfajg4ZTY4dlRaUkpXNVAyTDBxRVRLMmt5MkRRVUR2cHdzTUNKbWc?oc=5",
+      "source": "천지일보",
+      "published": "2026-12-21T12:22:32+00:00",
+      "summary": "김정현 남원시의원, 햇빛소득마을 전력망 확충 촉구 천지일보",
+      "category": "grid"
+    },
+    {
+      "title": "초고압 송전선로 경과대역 결정…무주 4개 읍·면 18개 리 포함",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5TVFNfX2l4bFVhOU42ZVZpNzlFMWd1OVR6NmtUc0w1R2tFTmVydENuYWw3MEctVUF5bjVYczk4ZEllTG5CM1AtMEUtQlZ5NGpxWElNdkc0YnFoenlYSDNYX0p1aDVYRzBEenc?oc=5",
+      "source": "무주신문",
+      "published": "2026-12-21T06:11:36+00:00",
+      "summary": "초고압 송전선로 경과대역 결정…무주 4개 읍·면 18개 리 포함 무주신문",
+      "category": "grid"
+    },
+    {
+      "title": "독일 PNE, 5.5MW 풍력단지·변전소 매각… BLG 그룹과 재생에너지 동맹 강화",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5pbVVIdkZLcHhmS1prdUtDYlgya1pNaG4zMFJBZl9ZSnhWSHVweVFjS3h6ckpkYVdvaGtMYWdPQ1VXQmdHRWZkNUtXSWNJYVRyNlNLQnQ2anFlNXhsX2lxcW9RMUpoczI5?oc=5",
+      "source": "www.2news.co.kr",
+      "published": "2026-12-21T21:19:14+00:00",
+      "summary": "독일 PNE, 5.5MW 풍력단지·변전소 매각… BLG 그룹과 재생에너지 동맹 강화 www.2news.co.kr",
+      "category": "grid"
+    },
+    {
+      "title": "[결산&전망] K-SMR, 정부가 키운 원전 이제 기업이 주도한다",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMVmpJT0Fpc18wN1cwZ01ucUlwdUJxNlJUTEdUTUY1WGp6U3YxXzN3UzhERlIzbHBiYk8yMlUtSnJ4czQ2NkhNUXRtYUtMdHFTbkpFQ1FTWUZlazB4b1FWZTY1dnM?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-12-21T08:36:11+00:00",
+      "summary": "[결산&전망] K-SMR, 정부가 키운 원전 이제 기업이 주도한다 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "수명 다한 원전도 돈 된다…경주, 500조 시장 정조준",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1fd1FGWlBvUEpXMmFwSzhGaEppaVR6Zjlhb2JRdzJfRVB2Ym5EMDZqazFZTHNMSWFhekVRRzRFNmlmNUpfdmdfUHo1R2pIV2cwWDFwT013?oc=5",
+      "source": "중앙일보",
+      "published": "2026-12-21T15:02:00+00:00",
+      "summary": "수명 다한 원전도 돈 된다…경주, 500조 시장 정조준 중앙일보",
+      "category": "nuclear"
+    },
+    {
+      "title": "베트남 원전 도입에 힘 보탰다…원자력硏, 정책 노하우 전수",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1VSDhucUNmV0VvYTRZMHlJYzJMcEsySVVOZUV0clNQUkNwZlFSMGRyNmVxVEFaeG15YUtZOVF4ODZGcm01RUk4V2U5c3UwME10S2V4b2VhaEtRTTJlQVNvNmxoWndINmJRVlVsddIBcEFVX3lxTE5QVnd4MkQ0N3U2SXVXWVZ3eW8waDR1U1FuSV8tY0lTeFEtMFZPLUkwWDNlVTFFM3I0alRoUE1KQk1mQ3lsdUdGYTlqM01JVVlJRjBCS04zWlNlYW82dGRqUm10X19LNHhMQ3Y4ZGdnT24?oc=5",
+      "source": "전기신문",
+      "published": "2026-12-21T05:39:31+00:00",
+      "summary": "베트남 원전 도입에 힘 보탰다…원자력硏, 정책 노하우 전수 전기신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "'전력 수요 부풀리기' 원전 확대 공론화 규탄",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA2M0NySVFvYzlPV1N6LWpROWo0UktOdnBoSzRYeFFQX0VQTEJkZHlBcHBNOHpBM3FxMGw0OEFUUmpBVUJXNXRaRGN1enFEOVFRa0FkLQ?oc=5",
+      "source": "부산경남대표방송 KNN 뉴스",
+      "published": "2026-12-21T08:26:00+00:00",
+      "summary": "'전력 수요 부풀리기' 원전 확대 공론화 규탄 부산경남대표방송 KNN 뉴스",
+      "category": "nuclear"
+    },
+    {
+      "title": "두산에너빌리티, 확고한 美 투자 의지…원전·가스터빈에 실린 무게",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5lekZuMzMxRFBXeEk4dnJ0NVI5ejdjNVUtQXRITWl3cDFKQkthSW9JWWp3Y2VSZWM3aTUwV1Q1NUc1aEw5SEE?oc=5",
+      "source": "Daum",
+      "published": "2026-12-21T07:57:12+00:00",
+      "summary": "두산에너빌리티, 확고한 美 투자 의지…원전·가스터빈에 실린 무게 Daum",
+      "category": "nuclear"
+    },
+    {
+      "title": "전북 해상풍력 본격화…‘군산항에 지원항만 추진’",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYVU4yN0otdjFmSzY0a2w0UUdzdmhuZlBZWXAwVEFDeXlPWnNzVDZMM3BYUmhvMTBUVlRmZWpIZ0xyM09tMU9NQzMyNVM2Q0lUQzRqbU4xNDN1MGM?oc=5",
+      "source": "KBS 뉴스",
+      "published": "2026-12-21T12:48:00+00:00",
+      "summary": "전북 해상풍력 본격화…‘군산항에 지원항만 추진’ KBS 뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "[영상] 군산항 해상풍력 지원항만 개발...전북도-군산시, 민간업체와 협약",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9pQ3lQMGZ2NEVCOVdYc00zQ3ByQ0R6QVY5YnJRT2dYSkxKY0h2aUpCN0NWSHpoZml3aUZHY1pqeEpSZG5vSlJLMGd2eFpEN0NEYUhpYkFNdDNtc2dyeTBB?oc=5",
+      "source": "MTN 머니투데이방송",
+      "published": "2026-12-21T22:55:34+00:00",
+      "summary": "[영상] 군산항 해상풍력 지원항만 개발...전북도-군산시, 민간업체와 협약 MTN 머니투데이방송",
+      "category": "renew"
+    },
+    {
+      "title": "[전북 24시] 서남권 해상풍력 '관문' 군산항, 컨소시엄 구성 본격화",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5NT2kwaXBGdjFPMExHU3BrYkRTOWM0cUp1dmFnY2F5M2NQWEpsV3N2LVdiV3lMd3EtS0FPb3pabHM1SXlXVVdkVlNoWVM5d0V1bUVHX05Ed0ppdjh4cHp2VEh1T2Vkam83bDZtajZjVdIBc0FVX3lxTE5McDJvazk1bUVUNGZ5V0JJUkU5RzJXY19ER00waWNMYWwxMGl2S0h0b2RiTG8xZ0pFM09WQ05PVWhaODk3Q2JqaWFQLXl2TWZYQVNhUG9JWVgxZ1Z6T2UyX1RtTEk4a0hmTGlYVG83UHdRcE0?oc=5",
+      "source": "시사저널",
+      "published": "2026-12-21T06:55:00+00:00",
+      "summary": "[전북 24시] 서남권 해상풍력 '관문' 군산항, 컨소시엄 구성 본격화 시사저널",
+      "category": "renew"
+    },
+    {
+      "title": "이재명 대통령도 주목한 충남 ‘공유지 태양광 발전’...박수현 “2.3호기로 확대”",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ZenRMSXhEQTgxNXQzX0pQNTA0SzZVS08wS1czY1lGSTJOdzNKUVhOUXB1WTZ1VDNuQjFPdXR0NUtoQUpUWS1SQ2xwS2J3TV90b0dmMGtoLXI3YzEzQnlIejVGYmtYOGNQUjJIVGFn?oc=5",
+      "source": "뉴스스토리",
+      "published": "2026-12-21T09:37:06+00:00",
+      "summary": "이재명 대통령도 주목한 충남 ‘공유지 태양광 발전’...박수현 “2.3호기로 확대” 뉴스스토리",
+      "category": "renew"
+    },
+    {
+      "title": "美 대형 데이터센터 전력 수요 37%, 규제 우려 5개 주에",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zd0V0ZGEyMmVtOU15QXU2blBmMjNjQlJKLXpTRDRIVjBRdTJSMkVRUGE1eU9iZ0Y5dGhWWGNNdklqNUtvbFF0ZTBRQ1N6eGxKU3dLc2tvekFnQQ?oc=5",
+      "source": "경북매일",
+      "published": "2026-12-21T20:02:00+00:00",
+      "summary": "美 대형 데이터센터 전력 수요 37%, 규제 우려 5개 주에 경북매일",
+      "category": "datacenter"
+    },
+    {
+      "title": "AI 데이터센터 전력 수요 급증…美 온실가스 감축 2035년까지 정체 전망｜Global Money Club",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1odHAxYzdyZFVRSmpQaVVqV0duZHUydF85MV9IMTJkUUpRNWxaWnBOTy1laVVmWmpUUGtfdlp4eVhRQWluWXZLRWlYMDNVa3RHRE96MDQ0TXE4eHc?oc=5",
+      "source": "중앙일보",
+      "published": "2026-12-21T14:11:31+00:00",
+      "summary": "AI 데이터센터 전력 수요 급증…美 온실가스 감축 2035년까지 정체 전망｜Global Money Club 중앙일보",
+      "category": "datacenter"
+    },
+    {
+      "title": "강원도의회, 울산 AI데이터센터 전력 공급 방식 살펴",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9mTnBjN2ltWVFOQ0dIVzBVWm1XMDVHRV9GWDVHODlNZVVPSzFYOUhEWDVHVXRWVFZubl9QT0V2em02MXBpbGV2MDZIcHNuVDhyWXcwQ0xfeTljeUhGWnM2MTRtTnFGVndLSDg0?oc=5",
+      "source": "CNB뉴스",
+      "published": "2026-12-21T14:27:00+00:00",
+      "summary": "강원도의회, 울산 AI데이터센터 전력 공급 방식 살펴 CNB뉴스",
+      "category": "datacenter"
+    },
+    {
+      "title": "AI 데이터센터 전력 경쟁이 부르는 메탄 슬립 청구서",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5qblQ2LXNKSFhJbXJqZGlkcC1SOFFRSTdWSUhSMlpwa0dBNWhFQjZoVjAtT3phQXFlVW85YnN1dlpQVlhLLTQ3OGdB?oc=5",
+      "source": "얼리어답터뉴스",
+      "published": "2026-12-21T17:24:49+00:00",
+      "summary": "AI 데이터센터 전력 경쟁이 부르는 메탄 슬립 청구서 얼리어답터뉴스",
+      "category": "datacenter"
+    },
+    {
+      "title": "[사설]한전 적자 쌓이는데 전기요금 또 동결",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4yMl9SZW5qTHBhM1FYSER0VEN4S18tYkhkZXkxZGlSMHl2aU0xdWNLZVAwWHFuMHdueXluWFM1MWFZRmhQaU5mRkNhdmRKa3E4MTFvMnBOMXRnNV9wc2lodEdYRjFwQy1Eai1J0gFwQVVfeXFMTkV1OGQ1ZmxPekZuSnhFMjNhTUJ2LTZoRk5oX1NkODZmRW04ajRuQm1LRG9lVGxUY2lYSTdUcmdBWW9IbTdGVjVZcHhsTHcwQ3I4T2p5QlVVN3psMHlfc05SZUFaYVJkNTZPRS0xN1lPVQ?oc=5",
+      "source": "머니투데이",
+      "published": "2026-12-21T19:00:00+00:00",
+      "summary": "[사설]한전 적자 쌓이는데 전기요금 또 동결 머니투데이",
+      "category": "policy"
+    },
+    {
+      "title": "내년 1분기 전기요금 동결… ‘부채 209조’ 한전 부담",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vTTVNR1NoVTlCZUxmbEFUWVJVd3M2UmZ6bk5OWlNXakxRdGFpQWJZV0V4RzcxZ2NZNkJHOHRtdUpLSlFpUGlnRDNZYmtKWjZ4VGF0bTlIQmdOSEpsWFlOQmdGc3loUUpHRWpmWU9SXy1Qb1FxdnfSAWZBVV95cUxQVnUzenpPN2dNanlleWx5MGU5amZXUzNRam5BQnI2bW9EdDZZRWJ3allXRGpXVnF6S3F6Z2Y1clpZSDkwUnFwM0YxYnRtcHFhSjhZcml6bGQ2Tm12ckFnVnI2c2d3amc?oc=5",
+      "source": "동아일보",
+      "published": "2026-12-21T15:30:00+00:00",
+      "summary": "내년 1분기 전기요금 동결… ‘부채 209조’ 한전 부담 동아일보",
+      "category": "policy"
+    },
+    {
+      "title": "에너지 사각지대 직접 찾아 혜택 알려… 작년 397만명 전기요금 ‘복지할인’",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZW1FczdPTWgya2Zxb24taXFORmd4NzdUb245aElmWGJGVC1YeVZlWlFtdWZucGVxeG9PV29TOTBhcEc0SVl1TFdSUXJjSnRTNFNnNUZkcE1rY1NmYnJ6VVo1R3R2czUyaW1jSjZqdnMteDBoaU5PbjNJWmdEZU51bVdaMGlSUHN6VFMw?oc=5",
+      "source": "조선일보",
+      "published": "2026-12-21T15:53:59+00:00",
+      "summary": "에너지 사각지대 직접 찾아 혜택 알려… 작년 397만명 전기요금 ‘복지할인’ 조선일보",
+      "category": "policy"
+    },
+    {
+      "title": "연료비 12.9원 반영해야 하는데 5원만…전기요금 인상 압박 커진다",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5CdXl1alpZSFRiZ3k4UGpuX28ycW1NMHVUTFpSSEYtc3ZRNGlOWU52ckR0WWxQLUdHNkd5Z0twaXV5YTV6Nk1fNU5jTHFURG1PcmtKdGYyb3B1cWhlZUFCatIBeEFVX3lxTFA5LWZ6cEVqOHR0TTBMMlRwbE1vc3pRVE5pMDc4XzlGWTIyd2RFT2o5SkdhdjBBQWdUU29KNGt5UVlLUTEwMUoyOUNQbUR6T1hDYmg5Wld5d2lVb19lNlZ1OGU0d1hXdEhHZlRvUm85VmZrOTg5THBFcw?oc=5",
+      "source": "뉴시스",
+      "published": "2026-12-21T21:00:00+00:00",
+      "summary": "연료비 12.9원 반영해야 하는데 5원만…전기요금 인상 압박 커진다 뉴시스",
+      "category": "policy"
+    },
+    {
+      "title": "내년 1분기 전기요금 동결…한전, 19개 분기 연속 '㎾h당 5원' 유지",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5jRURHaDZPSzNENEI3aHNzZGExb3FTdXd5YmZnekFaLWRSb1RxcUpJWFVETkZXa3JPU0JvazY1WE5QTF9odWtVV2JjVFBvRWtraGdvRUU0bV9EeWlweHFaSWVsRnlHUTZKNGQyYkRucw?oc=5",
+      "source": "톱뉴스",
+      "published": "2026-12-21T22:02:49+00:00",
+      "summary": "내년 1분기 전기요금 동결…한전, 19개 분기 연속 '㎾h당 5원' 유지 톱뉴스",
+      "category": "policy"
+    },
+    {
+      "title": "AI 투자에 성장 버티는 미국…반도체·전력기기주 실적개선 기회 오나",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBaX29iWGZSMXg4Tl9PeTdjTDRiWm9JeVdXbTR5NDhuOUxST21GVUhPWXk1V3pVWWdVUEQycXdVanNYUjZ3dzl6aFpBV2ZwRE5lV0RLOE5HbGRQOXpZdUpHempGM29Ya3ZIRG5INGV4MlZaaVXSAXdBVV95cUxNRHh4NkZDZFhnR0t4ZDV0dkZDODhHN2tkUGZJcGloRGxPYi1HNWp2VU95TzZ0dHRmQ2xDYWxLYzlqR1hid2JpQjhDejVjSGNJdGtKQkZlTVhBdTB5ZmFzamFIX2ZoYS04YTJrTGVJRFlkLVhseWRPMA?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-12-21T20:03:35+00:00",
+      "summary": "AI 투자에 성장 버티는 미국…반도체·전력기기주 실적개선 기회 오나 핀포인트뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "[김필수 칼럼] 전기차의 성공 공식은..급속 충전기 우선 보급이 정답, 왜?",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9nWlV1ZEZURHdwRnhPbk1yWFZUUUEwMWNlcElxeUNzVkpXdjNCYXhJM1hhQkk4ejU2UUN2XzVHbkFlcDJXLWFvX0t6MGs5dUJtT2M1ejVUZjhEUFlHbGFTVzk1UGNqM0hLZHdiUExDbWM1MVJOZlE?oc=5",
+      "source": "데일리카",
+      "published": "2026-12-21T21:51:42+00:00",
+      "summary": "[김필수 칼럼] 전기차의 성공 공식은..급속 충전기 우선 보급이 정답, 왜? 데일리카",
+      "category": "ev"
+    },
+    {
+      "title": "전력거래소, 12월 4주 전력수급 안정 전망",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE50NUJ0NGlESmpVNVRjOGp2TWxUM2tyaHo3M0lDMzdEdVg2cktKczVhVUk5MmN3eDQ1UndzR05tLW9EaTQ3bFZxd05OWmFPemtzSVpQQzVuWE9pZUx4QXMyZGdQeUwtTnIwUlNv?oc=5",
+      "source": "일간투데이",
+      "published": "2026-12-22T00:10:04+00:00",
+      "summary": "전력거래소, 12월 4주 전력수급 안정 전망 일간투데이",
+      "category": "supply"
+    },
+    {
+      "title": "AI 전력난 현실화하나…美 최대 전력망 \"내년 여름 순환정전 우려\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fRUU5MVEwd0NCY2xqVWxaczRxRmJEbzNoZlVvMTVub2VDZUE2T19pTDFFb0ZjaHhOZmZTT0Z3MlU1MUFQeTJiMFhHSURYMTE1c01CVl95dGdiTFl4RmNVQ9IBeEFVX3lxTE1EanhNUnhzcUNhalRQNU9WbHEtdmxHYTNMR1lScl9iTExrX2tINEwyRE1fbDhZdkd0RTdwelVjZDRPMkhSNDhjdlhTSVdfYnlHbUx0SHh4a2l5bDRTbWNiaUhTM2NYYTk5b3JHUVZKbGUzc1hRT0w5UA?oc=5",
+      "source": "뉴시스",
+      "published": "2026-12-22T03:13:15+00:00",
+      "summary": "AI 전력난 현실화하나…美 최대 전력망 \"내년 여름 순환정전 우려\" 뉴시스",
+      "category": "supply"
+    },
+    {
+      "title": "한전, 동서울변전소 증설 인허가 절차 착수",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9DZWJwRGZaZjJzWFlERGpnXzhRSWl2bVdEc1hPLTEzQWc2NjVkUE1wdGFfSlF0TnNsUk5fSEQ5UjhRSWdSV25qVXBOX0JmNzRtZXQzbnFrbEFRanU2M3RUYmVaa2RmRUtsRlE?oc=5",
+      "source": "서울파이낸스",
+      "published": "2026-12-21T23:54:23+00:00",
+      "summary": "한전, 동서울변전소 증설 인허가 절차 착수 서울파이낸스",
+      "category": "grid"
+    },
+    {
+      "title": "하남, 동서울변환소 증설 2.4년 만에 재가동",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9DRTk5N1N6ZVpHZXk4cU91UnA0V2xXbTdxaDc5V3hsV3l3TS1YUFhRMEk1OFU0aVBYUFFCRGVlakpmWjQ?oc=5",
+      "source": "시티뉴스",
+      "published": "2026-12-22T02:11:00+00:00",
+      "summary": "하남, 동서울변환소 증설 2.4년 만에 재가동 시티뉴스",
+      "category": "grid"
+    },
+    {
+      "title": "아마존, 원전 전력 20년 통째 계약…SMR도 검토",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5RdTd0cVZocndhTHZ1X1c4MVRXT29qUG5TalY2MGhRWWI4b2lzNFRNQWpZY1lyTlZ6ZlhYZnViLXdBR1ZQNzRJSmxhaGdaZDluTEtlR2tlM0ZwRknSAWBBVV95cUxQQnRmOUVhRVU0QjNDTTlvbm9VWjAzWGVFdDdxTEp4UVdJbnIybERxTXd0cGc0MTItXzBnalV3ZF83emowQ0tHekwxRVk1MnpEVENrSWh2U08wX1FpOTZNaUc?oc=5",
+      "source": "연합뉴스",
+      "published": "2026-12-21T23:08:55+00:00",
+      "summary": "아마존, 원전 전력 20년 통째 계약…SMR도 검토 연합뉴스",
+      "category": "nuclear"
+    },
+    {
+      "title": "아마존, 원전 전력 20년 장기 구매...SMR 12기 건설도 검토",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5QWDVuOG5iLU5XV2dxT0xJRkdZM3JGQVRZZVY1QXYxM3dKbUx2cXEyWGFNa2pHeGVnUzhlQmhXdVR6WVV1MGpFVzdGVXZocVItNloyOVd2U3Y0NXM2aWdEZUxiZ2FyVmM?oc=5",
+      "source": "산경e뉴스",
+      "published": "2026-12-22T01:31:02+00:00",
+      "summary": "아마존, 원전 전력 20년 장기 구매...SMR 12기 건설도 검토 산경e뉴스",
+      "category": "nuclear"
+    },
+    {
+      "title": "에이치케이, 원전 기자재용 레이저 가공기 공급 확대…SMR 시장 공략",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ndEtLekQ0WmRtUlJDT1NnN2ctTXhKMGZvNjBaV3VNOHMyMzYwS0RKN0VneEg3OE0zR016YmgxQ25hanNOd0NFam9jMGJ3TWh3RWNEVg?oc=5",
+      "source": "이투데이",
+      "published": "2026-12-22T01:59:00+00:00",
+      "summary": "에이치케이, 원전 기자재용 레이저 가공기 공급 확대…SMR 시장 공략 이투데이",
+      "category": "nuclear"
+    },
+    {
+      "title": "신규 원전 ‘0부터 21’까지?… 몇 기를 짓겠다는 걸까",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5INC1BNk9pNnlqRDN3V0tiaDAyaUFvdUlYRWJ5Wmo4TTI5T1FRa05BR2RsTm1PRkFnSVc5NzFPV2JkWmgtLUY3TF9rRUVOVElNQzRmUVJGMHBJYU9yTDF6NTB2WjhHVThSUEE?oc=5",
+      "source": "한겨레21",
+      "published": "2026-12-22T01:31:00+00:00",
+      "summary": "신규 원전 ‘0부터 21’까지?… 몇 기를 짓겠다는 걸까 한겨레21",
+      "category": "nuclear"
+    },
+    {
+      "title": "【ESG Deal】아마존, 1872MW 원전 전력 구매·플루타스AI, 기후보험 기술 투자유치·아크와, 해수담수화 금융조달",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE15TzI4THB5MUNMa1BmME1qZERxYWxZXy10QkpsVlg2Y3llT3RieVhlczVKNWZ2YkFjVkxkdGQzVVFXbkZfVk50cVE4RWY3OGF5bDEyUGdvS2l6ZG1tcnNOekhfUndGY244Y1E?oc=5",
+      "source": "임팩트온",
+      "published": "2026-12-22T01:28:43+00:00",
+      "summary": "【ESG Deal】아마존, 1872MW 원전 전력 구매·플루타스AI, 기후보험 기술 투자유치·아크와, 해수담수화 금융조달 임팩트온",
+      "category": "nuclear"
+    },
+    {
+      "title": "에이치케이, 원전 기자재 업체에 레이저 절단기 공급",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBbGpVZHY0Mm1CNnVlTERRdTVEVnFQcnJNS0xqREgtWnJmTEpiSkpuZUp3cDN2LVc1MG1qTk9HTll1SlVBaU9URzZDX290emFlQnctT2dQR3gyMGY0?oc=5",
+      "source": "뉴스핌",
+      "published": "2026-12-22T01:28:00+00:00",
+      "summary": "에이치케이, 원전 기자재 업체에 레이저 절단기 공급 뉴스핌",
+      "category": "nuclear"
+    },
+    {
+      "title": "원전은 각국이 짓고 우라늄은 금융자본이 쥔다?",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBmR21EY3EyOE1xRUZXZU1XNWh3SmF0YnVMcFJ5WEZ6UEhvNnFLSTNBeGZDOGVDMXlqdzhvZWQwSDRxSFZPZ3pfWHhSYjBPUXdTY25LTG9KY0Frbzc3bWUxSzB1dU8?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-12-21T23:56:41+00:00",
+      "summary": "원전은 각국이 짓고 우라늄은 금융자본이 쥔다? 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "EU, 원전·SMR 유럽산 부품 의무화 제외… 한국 원전수출 `청신호`",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5uSkY5QnJjRUFodkM2ZUpvWjZTZEc0VS00X0l6clFtdlE5eDhoak9rYk5Rb3V5cDhuWnc4cVFpOFRaMWVrb3NFLUYyQy0?oc=5",
+      "source": "에너지프로슈머",
+      "published": "2026-12-21T20:22:00+00:00",
+      "summary": "EU, 원전·SMR 유럽산 부품 의무화 제외… 한국 원전수출 `청신호` 에너지프로슈머",
+      "category": "nuclear"
+    },
+    {
+      "title": "아마존, AI 전력 확보에 원전 ‘낙점’…20년 구매계약에 SMR까지",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBVcS00OGUtVDB2ZWk4OFo4UGlXQXVuQm56ZkcyZHAtdVRRR0R3Nlo3Q0huNkxDRHJHM2VueThmQkFXQWtYWnNZUXFjUW85aHhVZENEaWNYb1duWjRNQWtGSXI3UQ?oc=5",
+      "source": "쿠키뉴스",
+      "published": "2026-12-22T01:40:34+00:00",
+      "summary": "아마존, AI 전력 확보에 원전 ‘낙점’…20년 구매계약에 SMR까지 쿠키뉴스",
+      "category": "nuclear"
+    },
+    {
+      "title": "아마존이 확보한 미국 원전 전력 5.7GW…비버밸리 2기 전량 계약",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82Y1RGenFibU9ZdThoREo5T3phSVhNTGFZYXZVdWZoWVpoQUZtQjJzMU1XZ1NycjMyVl9zTVpGejBDZnFjOUswWFJTRl91d2NwaHoxUmhOSFVwaHdwc3BSNXNPUVI5RDVPR2tia0tsWQ?oc=5",
+      "source": "마켓잉크",
+      "published": "2026-12-22T00:31:42+00:00",
+      "summary": "아마존이 확보한 미국 원전 전력 5.7GW…비버밸리 2기 전량 계약 마켓잉크",
+      "category": "nuclear"
+    },
+    {
+      "title": "에이치케이, 원전 밸류체인 공급 확대…대형원전·SMR 시장 공략",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5MWDg4MmhiZEVGOVAyQ1I2Y1U4YnF6UkdFZGVQaWR1RjZOSy1TRWp4NWxCWTQyTVlhY1ZGdXlGY09ITmU3RWQ0aVZ5cWVKWVhHUEFnbmo5V09MaVFGS3Bycw?oc=5",
+      "source": "아시아경제",
+      "published": "2026-12-22T01:04:16+00:00",
+      "summary": "에이치케이, 원전 밸류체인 공급 확대…대형원전·SMR 시장 공략 아시아경제",
+      "category": "nuclear"
+    },
+    {
+      "title": "아마존, 원전 2GW 전력 20년간 통째 계약…차세대 SMR 건설도 검토",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE02RjJoakc2SVFwS0RwQ3I4YjZzN2FWN29SamszSERkZl96azhIdXl4Y3NxZjdhWlBFSmNiZ3VDMC0yRmc4SVFiSzFxNGhuRWQ2SnQwOFZXcHBvMW83cjlzb3NkVVlGVklHT0U5Yw?oc=5",
+      "source": "생생비즈플러스",
+      "published": "2026-12-22T00:23:04+00:00",
+      "summary": "아마존, 원전 2GW 전력 20년간 통째 계약…차세대 SMR 건설도 검토 생생비즈플러스",
+      "category": "nuclear"
+    },
+    {
+      "title": "日 원전 재가동에 LNG 수입 줄인다…한국도 정책 불확실성 걷어내야",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1kZ1pSTnljajZnT2otSU5HaVpzUHhJc1dUVWxWQ1F4SkNzZVBGZ2pzS3VhbmhTb2E2WEhqZ3NIRk50WHRjODZ2TWc0ZGw?oc=5",
+      "source": "에너지프로슈머",
+      "published": "2026-12-21T20:11:00+00:00",
+      "summary": "日 원전 재가동에 LNG 수입 줄인다…한국도 정책 불확실성 걷어내야 에너지프로슈머",
+      "category": "nuclear"
+    },
+    {
+      "title": "해송해상풍력발전, 지역 내 해상풍력 전문인력 양성에 앞장",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1CdEJ3WF9UNE1mMm5RNHVnTHJIWExoakNINzdBRDR4dnZuamZNOGpaa3RMY0hJR3VhWGxIVkNlRm1ieGZUN0pLblhHTW9USDJRWFJ0Z2loUUttS2c1RlltMjNjSTY3eGduUEE?oc=5",
+      "source": "철강금속신문",
+      "published": "2026-12-22T00:22:42+00:00",
+      "summary": "해송해상풍력발전, 지역 내 해상풍력 전문인력 양성에 앞장 철강금속신문",
+      "category": "renew"
+    },
+    {
+      "title": "인하대, 아시아·태평양 해상풍력 국제학술대회 개최…부유식 해상풍력·AI 유지보수 기술 논의",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE55MXNkbC1BTjVEX0xnQUFBSlBwNS1SOGFqWEhORjFsZHdQYVdGeHRwbTI0SWRGSk9WdEJqaHhVQl9lMWV5SVE1V1VvbWxlMXo5TC1TNEJIczg0M2Q4elpOa0JBblhtMDZ5dUJv?oc=5",
+      "source": "해사신문",
+      "published": "2026-12-22T01:07:40+00:00",
+      "summary": "인하대, 아시아·태평양 해상풍력 국제학술대회 개최…부유식 해상풍력·AI 유지보수 기술 논의 해사신문",
+      "category": "renew"
+    },
+    {
+      "title": "인하대, 송도서 해상풍력 국제학술대회 개최··· 12개 국가·지역 참여",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xa1FzcFYyWEt0TmlqdEpMNnN0dENucWhoT0I2akRabnBGYWFPeGFCQ05wOWhQVTM5UzRwYlBRdlNuc3pGLUthb1RNSWlSTDdwaEZwVnI3NVh5aWFVY0JQWFpQVndVZll2cV9pZzZKZEk?oc=5",
+      "source": "인천투데이",
+      "published": "2026-12-22T00:50:58+00:00",
+      "summary": "인하대, 송도서 해상풍력 국제학술대회 개최··· 12개 국가·지역 참여 인천투데이",
+      "category": "renew"
+    },
+    {
+      "title": "해송해상풍력발전, 산학협력 기반 해상풍력 인재 육성",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1MdG5YeDBkeUlYWV9MeDAtN3BJbGtQOUtLQmxod2tBa2JxdjZCQW1HTFRaUm14eE5oQk91VHM3SnJpUngzS1ZQaVFKSm1CaWx4cERCclEyWTJackJJSTBRTW1LSk0?oc=5",
+      "source": "일렉트릭파워",
+      "published": "2026-12-22T01:23:00+00:00",
+      "summary": "해송해상풍력발전, 산학협력 기반 해상풍력 인재 육성 일렉트릭파워",
+      "category": "renew"
+    },
+    {
+      "title": "통영 해상풍력 사업, 민관협의체 추진",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBYVHM5ek94YXFLOEVZNFBSSlFQU0M2ZmpEMWIzRWw0T1FtYjkyNUpTcVZWbmplYk43U2p1RFFDQ2w0T3NfZUdCV2l3VGdoT3M4RE80aQ?oc=5",
+      "source": "부산경남대표방송 KNN 뉴스",
+      "published": "2026-12-22T01:08:00+00:00",
+      "summary": "통영 해상풍력 사업, 민관협의체 추진 부산경남대표방송 KNN 뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "해송해상풍력, 지역 대학과 해상풍력 인재 육성",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1SSkpnWUR6QXhrb0U4LUp1clZtT2F1Q2ZkTjB4azRvaU1sand5MEE5ZlBZZkJoWXlPa3pGcUhrSm5oU2tBZ3U0MndvWWhnWUNmN1VhdDhKT0NpX0QzVUhtMUl1ZWVCbjd1dEdaUA?oc=5",
+      "source": "투데이에너지",
+      "published": "2026-12-22T02:50:05+00:00",
+      "summary": "해송해상풍력, 지역 대학과 해상풍력 인재 육성 투데이에너지",
+      "category": "renew"
+    },
+    {
+      "title": "인천환경단체, \"해상풍력 사업, 환경 생태계 조사 재점검해야\"",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9WTV84WkZGbG1vUXFsblFpRERFZjRkSUxRU0ZyaUdQai1nWkgxZFJvNzBhQVEtdUdlNEZSSTJuRE5Tbm9GZnliendKTndRaEVyUWVfbk0zOVdrUDlBR00yb1JVMWhyTm5vU3E5Mw?oc=5",
+      "source": "인천in 시민의 손으로 만드는 인터넷신문",
+      "published": "2026-12-22T01:13:36+00:00",
+      "summary": "인천환경단체, \"해상풍력 사업, 환경 생태계 조사 재점검해야\" 인천in 시민의 손으로 만드는 인터넷신문",
+      "category": "renew"
+    },
+    {
+      "title": "한전KDN, 태양광 발전 손실 줄일 인버터 국산화 나선다",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4yeGxrcTNDOFo4b05VWGxWT3hWQ1JoUlZ5LW5jUUZhX2hpNUhyVjk2RkczbXdSRnBJTUVtai1IU1g5MkhEYW1CZXhKR1R3cE8wbHY5ODhtN01CaktKMG1jRU9aUkk?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-12-22T00:46:59+00:00",
+      "summary": "한전KDN, 태양광 발전 손실 줄일 인버터 국산화 나선다 에너지안전신문",
+      "category": "renew"
+    },
+    {
+      "title": "군산, 서해안 해상풍력 지원항만 거점 도약 시동",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4zQ3EyZlo1Yml5RkR1NE1LY3E4bHdDaUN6eHg5SHh5YlRxay1DN25yNHNMbGxYZGVXRjBUejB4RkQ1ZGNLaEpfbndtMXF5azBfdFBPc9IBWEFVX3lxTFA1WDRwSHpnSGdGY05rV0dpRlJKSDg5OXBodVFiNEcyM202cWZWSV8tRTYxYlRyMV9pUm9yUk1nMUk1WlJkSHRleUpsNGJOcWxRNGlYeG1vbVg?oc=5",
+      "source": "전북일보 인터넷신문",
+      "published": "2026-12-22T02:17:30+00:00",
+      "summary": "군산, 서해안 해상풍력 지원항만 거점 도약 시동 전북일보 인터넷신문",
+      "category": "renew"
+    },
+    {
+      "title": "동서발전-로젠, 물류거점 활용 ‘태양광 발전사업’ 확대",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBtYUtuNmdYbUxia0pDSVZadFVXS2l2aUs5clQ0NHNYaTZ4SWFCTkdoZ2NLdHljaWM5TWE2YnlubXp4bXZZZUV6Zm9sSU5IYlgxeWZFUmxpN1NZTFY3c011VVJqN3c1Zw?oc=5",
+      "source": "인사이트N파워",
+      "published": "2026-12-22T00:08:54+00:00",
+      "summary": "동서발전-로젠, 물류거점 활용 ‘태양광 발전사업’ 확대 인사이트N파워",
+      "category": "renew"
+    },
+    {
+      "title": "정부, 해상풍력 경쟁력 강화 전략 마련…비용절감·공급망 육성 추진",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5yR2ZodDF0NVEzbi1LR2JaS3duSUtmMWUtbHJpcWJ2dXh4NzdDRWFWdVVZOVRIYlV4V2o1Rjk2SFlfN2dMQzFIa1J5Uk1QM1ZmeU1fYU9ZcWc4QTl4ZllOTtIBeEFVX3lxTE1LU05PSGRHUzFlT05vZGtoWjNTX1ZNNnRNalMyencxa1FrRXRrdFlIODkzcWppa1pfMFZnSTA2REVfOWs3bnZRS0VJRzZqTzJPMzJKYy00S09uWUNJM1V5RWc5aU1tMTNmQWdFUHdJZlRkb3Q5QVZVNg?oc=5",
+      "source": "뉴시스",
+      "published": "2026-12-22T01:00:00+00:00",
+      "summary": "정부, 해상풍력 경쟁력 강화 전략 마련…비용절감·공급망 육성 추진 뉴시스",
+      "category": "renew"
+    },
+    {
+      "title": "인하대, 아시아·태평양 해상풍력 전문가 집결…국제학술대회 개최",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1CQmxGX2x0R2gwclBjMWJ6S241YUNsOXBwYTFVSFZ5QW91LVBqbXRRRFFQYkszb2Uzak1XNEVXajJvR2tURG1MZU11VXkyQXhuWDNwR2tqWFBjMHB1SnIyandzeDdDWDV1?oc=5",
+      "source": "테크월드",
+      "published": "2026-12-22T00:19:06+00:00",
+      "summary": "인하대, 아시아·태평양 해상풍력 전문가 집결…국제학술대회 개최 테크월드",
+      "category": "renew"
+    },
+    {
+      "title": "AI 전력 수요 못 따라가는 美 발전소… \"워싱턴DC도 내년 정전 위험\"",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWGRFaHFvbXlhV0g1VWFjN2l5aWdZTml3SDJFa2dXUUVhYlJhN3ZxV2lTTDNQdDZMTy1JNW9XTzhtRy1nRUdNdU1TR0E5RjlLNFpUM2hyS19ocXRjd2xNc2xVYmw1ZjdHd2RxOGRzbmxQRlVvWko0WEZvbGVJNG1MeDVVRUFxUG5TSVZaR0szbHh1TmJzVUF1YUxxbGhEQQ?oc=5",
+      "source": "Chosunbiz",
+      "published": "2026-12-22T01:23:00+00:00",
+      "summary": "AI 전력 수요 못 따라가는 美 발전소… \"워싱턴DC도 내년 정전 위험\" Chosunbiz",
+      "category": "datacenter"
+    },
+    {
+      "title": "日, AI 데이터센터 전력 수요 급증…2031년까지 원전 15기 규모 공급력 확보 추진",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9xY1NPVGZXR2pXMEI1c25JcGZfU2c1ZG5tSGhlbEVLdmdmSGNIWWwyT0RadTYwU1hfWTlNVVdndGhkRXYybXR6LVE1OUdicjl0LTdpQlUyM2xoSmNVaUtIZUtuaGgwUEZWZUJLVWNR?oc=5",
+      "source": "알파경제",
+      "published": "2026-12-22T02:15:55+00:00",
+      "summary": "日, AI 데이터센터 전력 수요 급증…2031년까지 원전 15기 규모 공급력 확보 추진 알파경제",
+      "category": "datacenter"
+    },
+    {
+      "title": "미국 셰일 업계 인수합병 규모 1천억 달러 돌파 전망, AI 전력 수요와 LNG 수출 확대 영향",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBPZVBLblFWZ0xqN3hObUlsWEEwd0ptWHE4allGVGNSM2I3Z3BFX2swNjRUamFtMWhSRk9YNC1NWDQtbjRlRkFqODNLTkpneG1PQmdBWVhzdkRwcFNESnRCUm5HdFFaTDZsTTFZWEgteGpSSG8?oc=5",
+      "source": "비즈니스포스트",
+      "published": "2026-12-22T01:50:16+00:00",
+      "summary": "미국 셰일 업계 인수합병 규모 1천억 달러 돌파 전망, AI 전력 수요와 LNG 수출 확대 영향 비즈니스포스트",
+      "category": "datacenter"
+    },
+    {
+      "title": "내년 4월 산업용 전기요금 지역별 차등…남부권 kWh당 최대 16.4원↓",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9FTGNKSmR5NVdhSEJKZWJ4aktPUVV0ZWcwakFVUHRBc0o5THBDQmFiaHh6LTFsYUFPLXIxczlVcEthYzV2cS1ydzBmcS1iZ2hJMDdkRE5HWFBHMjTSAWBBVV95cUxNMnhxdHlrRm9FQWUzUFNxU2p4WDl5eGNyNEQwems5QTR3UzlyVDFTQ0ZLdU5Zc3dPZENvdE9yUlJlbTZDem1rWWUyNWZkV0I3NEd6dklEY0xpLTVTdlFGS24?oc=5",
+      "source": "연합뉴스",
+      "published": "2026-12-22T03:29:38+00:00",
+      "summary": "내년 4월 산업용 전기요금 지역별 차등…남부권 kWh당 최대 16.4원↓ 연합뉴스",
+      "category": "policy"
+    },
+    {
+      "title": "수도권에서 멀수록 산업용 전기요금 줄어든다…최대 kWh당 17.4원",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1peTBPVkZveUc1VzVDekZpc1V6eUxVRWVGYzN2NTNxZmVYQ1plV3FUQmpNV1ZfTVBhWnl3eXFwTmZrTTRtTHAyTS11WUE0YTFaR3VQSEpFaUhhRjhUdllHaDZqTVdva19qQmw2NnNPNVc?oc=5",
+      "source": "연합인포맥스",
+      "published": "2026-12-22T03:32:08+00:00",
+      "summary": "수도권에서 멀수록 산업용 전기요금 줄어든다…최대 kWh당 17.4원 연합인포맥스",
+      "category": "policy"
+    },
+    {
+      "title": "전기요금은 묶고 AI 전력 10GW는 유보…공급대책은?",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9LeUNWdW82RkozaUdNc0tYRDlIOXN2QmlmZ2Vma19CaTFBT0VWYWNVcDdpZXlMWW1lbllzc1RvLWpNYjVHbDA3ZzdwRFJJWVREZ00yenFwRlpGR1pMUTg3cmtYMDg?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-12-22T00:21:36+00:00",
+      "summary": "전기요금은 묶고 AI 전력 10GW는 유보…공급대책은? 에너지안전신문",
+      "category": "policy"
+    },
+    {
+      "title": "내년 4월부터 산업용 전기요금 평균 5% 인하…1kWh당 최대 17.4원↓",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rMnJGTVhya0hqZ09pRWJDUlBrbjRIQTFVckZOU19zRkFBMmdKT09YZ3VzdnZKNmRDRnBORXVSZ2VXVmtqY1BGNk9rbDJIVFVTa3dHalJTQ0xJNHRy?oc=5",
+      "source": "뉴스핌",
+      "published": "2026-12-22T03:37:00+00:00",
+      "summary": "내년 4월부터 산업용 전기요금 평균 5% 인하…1kWh당 최대 17.4원↓ 뉴스핌",
+      "category": "policy"
+    },
+    {
+      "title": "산업용 전기요금 1kWh당 최대 17.4원 인하…새해 4월 1일 시행",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBDb1J3SUt2bEl2b0QyYWdKTXVfWnI5UlJ2cW4xUDZySEdoNW9GNWxvcVFkMW9LRk1IRVZSVzA5WFBMWGNBdDdUY2tmanZPTS1tbXF4VnV3?oc=5",
+      "source": "지디넷코리아",
+      "published": "2026-12-22T03:24:39+00:00",
+      "summary": "산업용 전기요금 1kWh당 최대 17.4원 인하…새해 4월 1일 시행 지디넷코리아",
+      "category": "policy"
+    },
+    {
+      "title": "수도권서 멀수록 전기요금 싸진다⋯최대 17.4원 인하[산업용 지역요금]",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4yM05uQ0g3SUV3Z0RBWlA0a2VmSXdWWWhBN2lBSGZrOW5ob3VpYmpXRWNTamhOR0RETHptVktLYlR6UGwzSHpxaXJwazhQSnZycmVyTQ?oc=5",
+      "source": "이투데이",
+      "published": "2026-12-22T03:14:00+00:00",
+      "summary": "수도권서 멀수록 전기요금 싸진다⋯최대 17.4원 인하[산업용 지역요금] 이투데이",
+      "category": "policy"
+    },
+    {
+      "title": "전기요금 고지서엔 없는 숫자…車 부품 하나의 탄소발자국",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE94c0hTWDdCWnh2NllnQ0tFMXNLMXNlZWFPUElBd3g0RWx0ZGxncy11NkhLNkpnWllkSzhNZlJmZEQ0OUFZTkM4aXo2UFdCOGNfLS1iMFdoRjdBdmVnT0xGcTZQblE?oc=5",
+      "source": "매일일보",
+      "published": "2026-12-22T00:00:00+00:00",
+      "summary": "전기요금 고지서엔 없는 숫자…車 부품 하나의 탄소발자국 매일일보",
+      "category": "policy"
+    },
+    {
+      "title": "[위클리오늘] 내년 1분기 전기요금 동결…한전 부채 209조원, 전력산업 재무 부담은 계속 커진다",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVUU9CUGZQUDlmdkp1cHNTWkliWVF0SXlSeW5sV0lJblUwdTd5c3R3U3JidHdETDNmY2hvLTgyc3U5ZkNBV0FicTVqX3gtV3R6VnpfR3hyV2xpTWtuOFI1YVU0dml0d0d6bFR5eE1B?oc=5",
+      "source": "위클리오늘",
+      "published": "2026-12-22T02:01:24+00:00",
+      "summary": "[위클리오늘] 내년 1분기 전기요금 동결…한전 부채 209조원, 전력산업 재무 부담은 계속 커진다 위클리오늘",
+      "category": "policy"
+    },
+    {
+      "title": "홈플러스 영주점, 전기요금 1억 원 넘게 체납…단전 예고",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPcDcwUVBGUkZpMnNaM2plajJ3OUNyZWlCTlpsR0lWeFVXaVAyXzJkUzlxZC12VTB3SklyQ1JCX01CSzV3R0xXdkhYTkd2NUdCUWtaYWItOXV5amY0YlJ2VzBDeWlDTzR1SnB0TnRNelcyeE1SYmFfbjBpLXlvWXBwNzQ3QWs3QQ?oc=5",
+      "source": "Tbc.co.kr",
+      "published": "2026-12-22T01:38:23+00:00",
+      "summary": "홈플러스 영주점, 전기요금 1억 원 넘게 체납…단전 예고 Tbc.co.kr",
+      "category": "policy"
+    },
+    {
+      "title": "전력기기 넘어 냉각 제어까지…LS일렉트릭, 데이터센터 사업 다각화",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4tekZEQlhUSlhuTTJTc1ZGVG1jb0RHbXR6NjRSOWRaMkRtNDJvZnBsMUNBV3oxcW05RFoxb2ZOM21oZmZFZ0tSbTViNG5TcmQ2b3VUa1c5OUk?oc=5",
+      "source": "더트래커",
+      "published": "2026-12-22T00:36:58+00:00",
+      "summary": "전력기기 넘어 냉각 제어까지…LS일렉트릭, 데이터센터 사업 다각화 더트래커",
+      "category": "industry"
+    },
+    {
+      "title": "고속도로 전기상용차 충전 인프라 확대… 경부선 5개 휴게소 전용시설 가동",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB5amRMWm1kMXQyMEdBMk12THY2RHJNTzNjVXlkSmYxRGRjMm1KLVpFcFVwVVBhTndMQVlvTld3MjI1NnR1QzRFdFNBY1o3WU9Wb0x0UkREWndEeC1nUWtaN3VYTmN2VHRtYVc3Q2lYVEI?oc=5",
+      "source": "Korea IT Times",
+      "published": "2026-12-22T02:30:58+00:00",
+      "summary": "고속도로 전기상용차 충전 인프라 확대… 경부선 5개 휴게소 전용시설 가동 Korea IT Times",
+      "category": "ev"
+    },
+    {
+      "title": "구미시, 이동약자 외출 부담 덜어준다",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9qNXFtUGJyU3pjTmJGdmJMR3kwb0pQa212UklZNVlnR3hQYk9YQ1VyV1VLVU4xVXYtUkJqQ0xiNkpMOEJJSmZyVFdrSE9QNTdOeG96b01UYmF4Ylg0RW4zRDFQYXBrdw?oc=5",
+      "source": "데일리대구경북뉴스",
+      "published": "2026-12-22T00:38:28+00:00",
+      "summary": "구미시, 이동약자 외출 부담 덜어준다 데일리대구경북뉴스",
+      "category": "ev"
+    },
+    {
+      "title": "실시간 거래·가상발전소로 제주 전력시장이 다시 짜인다!!",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nLWlWNHpkbFlXcmYxbWYxbVVDUWF2TFl6T205YWl6alNCYmdaUHpaVE55NTNXeHZteGg1OWRRWkR5eGRWSGlsZXZTbGhHMmZla1ZOOEl6Z0I2RUZnc1NXaUF5UG80S0plWDFreA?oc=5",
+      "source": "일간제주",
+      "published": "2026-12-21T17:19:08+00:00",
+      "summary": "실시간 거래·가상발전소로 제주 전력시장이 다시 짜인다!! 일간제주",
+      "category": "market"
+    },
+    {
+      "title": "AI 전력난에 \"워싱턴도 내년 여름 정전 위험\"…빅테크 장기 수급 경쟁",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90aVBlcko3ekQ2NW9nN0tUZFNjc0xOb21RTGRJSE1JR09jXzYyS2RFYlZEN2ZMWTVFNm9JVTlSQUZLdGZac2JTWXRXLTh4b0J0Q2t4QjJvdmJqWGZBWVB4OEQ0NFF0cEhD0gFuQVVfeXFMTnVPYXkyZ3ptc29hQzQ1Y3NwV1hsVEhkRi00NFhaZGI3OWdhYnIybG5IQWtKeFAwWm1zSTNmQ0t0Q0dkRXJKSkE3NkdCT3dQVktkM0NhWE95bVVnY0tOY2FaNTJ5WEZqS1dtNlBBa2c?oc=5",
+      "source": "머니투데이",
+      "published": "2026-12-22T06:01:16+00:00",
+      "summary": "AI 전력난에 \"워싱턴도 내년 여름 정전 위험\"…빅테크 장기 수급 경쟁 머니투데이",
+      "category": "supply"
+    },
+    {
+      "title": "AI 전력난에 커지는 ESS…포스코퓨처엠, LFP로 시장 공략",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9LSFQ1dFhQOGs4LXJXcExzb2V5bmxQb1Y5UjFsLVBKYjNIZC1WTmEwY1JvdjQ1cnpxVjQtSWNfejR5MmVTZFNjVlUzMTNkUzdQYnhyaGR5aFdpaFNjVE5lcXJyLWQ4ZE9aV25ZQnZfV2o0Zw?oc=5",
+      "source": "프라임경제",
+      "published": "2026-12-22T08:22:11+00:00",
+      "summary": "AI 전력난에 커지는 ESS…포스코퓨처엠, LFP로 시장 공략 프라임경제",
+      "category": "supply"
+    },
+    {
+      "title": "AI 전력난에 베트남 원전 부활… 초대형 '한·베 드림팀' 뜨나",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10cVRzVnlOREt3X1hXZFBPZnEtWk5UV3BvWTRkQjVjc1ZHLXpjeXRVVjhQeDVtQWFMSFQycDczb0R4dGpSWkp5VkxRT0xPdlEtc1VSLUZBWDAwUQ?oc=5",
+      "source": "파이낸셜뉴스",
+      "published": "2026-12-22T09:12:20+00:00",
+      "summary": "AI 전력난에 베트남 원전 부활… 초대형 '한·베 드림팀' 뜨나 파이낸셜뉴스",
+      "category": "supply"
+    },
+    {
+      "title": "한전, 동서울 HVDC 패스트트랙 돌입… 반대 주민들 서명운동 추진",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBwMlA2aVFCV29YYldfUnBIZmFOWnBkeDZKLXpGV3REdnRrMTJlOUNIMlNWTjFKc1BnZUhJWmpSWFNnTUwxQTA5Wi1PSE4tWUE3X0E?oc=5",
+      "source": "경인일보",
+      "published": "2026-12-22T04:24:43+00:00",
+      "summary": "한전, 동서울 HVDC 패스트트랙 돌입… 반대 주민들 서명운동 추진 경인일보",
+      "category": "grid"
+    },
+    {
+      "title": "한전, 경기 하남 동서울변환소 증설 인허가 착수...사업 지연에 따른 국민 부담 우려",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE52Q3RsTzlOTVdNNVpUMld3b1k3Vkt3QnQxd2hpMm5JWkpwa1dHcmhkUktCTkg4QjJibDJoZW1qR2NHOEtYZlpNUTFodVlja19WaVd3VVZmeXdfbVVCc2xuSGdjUWRtQjA?oc=5",
+      "source": "M이코노미뉴스",
+      "published": "2026-12-22T00:25:33+00:00",
+      "summary": "한전, 경기 하남 동서울변환소 증설 인허가 착수...사업 지연에 따른 국민 부담 우려 M이코노미뉴스",
+      "category": "grid"
+    },
+    {
+      "title": "월성 원전 4호기 출력 감소…월성원자력본부 \"안전 상태 유지\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBjTDB4V3Nva0JIczdFNjNmVUNMT0ZVNG5HQnppNEphX0RIRGlQdDJ2ZUprWmlISndGaVRWODVRTzhjbC1CNnplaXlmMDZUNGxEWFR3dVZiZWdlYVXSAWBBVV95cUxNOC02TE8xWnJndzBRUlhIZXp4UWczNDRiN25DRU5ObXVzX21HNmlJUXc0Sk13OUlZSG9QOTZZaDFfbnpyTVJ0YVNQTlZBWlQ2YnFfUC10ZlBJSkRXNmVxWUg?oc=5",
+      "source": "연합뉴스",
+      "published": "2026-12-22T10:43:14+00:00",
+      "summary": "월성 원전 4호기 출력 감소…월성원자력본부 \"안전 상태 유지\" 연합뉴스",
+      "category": "nuclear"
+    },
+    {
+      "title": "[인사] 한수원, 원전 현장 지휘부 새판…안전·수출 '시험대'",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB1MTl3MlNONkVSbGhJY1NTZzJmc3BWeW9obHhQMXNONFNLVE9Zc19HSEF2dElyUXl5QjllMDZzajdMSk9SdVduVkh5MEpWOWYxVnRmNHFidmRXaGt1aGl2R0NxVEI?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-12-22T07:47:45+00:00",
+      "summary": "[인사] 한수원, 원전 현장 지휘부 새판…안전·수출 '시험대' 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "K원전 '278조' 동남아 시장 진출 탄력",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBCMHZwRXprWmNBS3hLWmlEUDM3TjhQQUxLblVrU2dxM2F6Zmt6OUd0elZobHhqb25rMFFhUVViMnZLZVl2X0FqT2tfVy01bW1MRGx5STJjb0hmUQ?oc=5",
+      "source": "파이낸셜뉴스",
+      "published": "2026-12-22T09:12:24+00:00",
+      "summary": "K원전 '278조' 동남아 시장 진출 탄력 파이낸셜뉴스",
+      "category": "nuclear"
+    },
+    {
+      "title": "한수원 월성원전 4호기 자동정지…감속재펌프 고장이 원인",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1LOEt2UnpSVGZUVHRjMGZaTl9vOXJVSnFjVExPLVphSDZnTV9NTkFBYTR1YXVVV1pMZHBOTHlqNWIwdURXSTNFS2FWZmU5N0V1allZdlJGQi1BVEtw?oc=5",
+      "source": "뉴스핌",
+      "published": "2026-12-22T10:29:00+00:00",
+      "summary": "한수원 월성원전 4호기 자동정지…감속재펌프 고장이 원인 뉴스핌",
+      "category": "nuclear"
+    },
+    {
+      "title": "아마존, 원전 전력 20년 계약·SMR 12기 검토…두산·DL이앤씨 수혜 기대",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE15a0ZmZHFpMC1idTcyZVN3b1ktMHlKMWZXQjZlOGtIUExYbjdtX1dfTDVTQ0RkY2RsMjQtLVpMT1RMSmthUW43NjVTY2dtVXRqY3lNajJ4RlA3Q1RGa3VpaC1MV292Y0dpQzFjcg?oc=5",
+      "source": "데일리경제",
+      "published": "2026-12-22T07:44:37+00:00",
+      "summary": "아마존, 원전 전력 20년 계약·SMR 12기 검토…두산·DL이앤씨 수혜 기대 데일리경제",
+      "category": "nuclear"
+    },
+    {
+      "title": "[ESG특집] 아마존의 960MW 원전 구상…한국 기업이 따져야 할 전력계약과 탄소공시",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5pSjl4UkwtY1k1TmVwTVN3Ym5QbXRBTmgycTdXUWdFMFhQU2JOZnF0UU9hY3pXX0lCb1ZOZnUxN0U3WXdSemlzZmZxLXdiNDFqTWkxYkhoTkhPUUk?oc=5",
+      "source": "데일리연합",
+      "published": "2026-12-22T05:20:03+00:00",
+      "summary": "[ESG특집] 아마존의 960MW 원전 구상…한국 기업이 따져야 할 전력계약과 탄소공시 데일리연합",
+      "category": "nuclear"
+    },
+    {
+      "title": "한국전력기술, 원전 설계도 읽는 AI 개발 나섰다",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5oNUVxV1BXWnpJc0IwV3dFYTlOakFXXzgwSWRHNVBMVldyVlFTanNMZzZfdGdaa1RuX2FBYTlRSGJwRkx4Z0x5X2s5dHJtbGVJcWZJTzFfNVJQTmF6a1NBVHRlaHg?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-12-22T09:19:21+00:00",
+      "summary": "한국전력기술, 원전 설계도 읽는 AI 개발 나섰다 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "경기북부 태양광 발전사업자, 한전 항의 방문…“수억원 투자했는데 사업 무산 위기”",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE03LWYycjVUVUVtdzd2clRBZVZNbXN5c0tiM3REVm8zWU52RW5fcWNpd2dvNmxZcVhMX1JFR2JSN1Eyc3pHYVdtN3NuRDlfMlhrbU5acmQ2bzlFSEhlS1E?oc=5",
+      "source": "기후에너지데이터뱅크",
+      "published": "2026-12-22T08:10:03+00:00",
+      "summary": "경기북부 태양광 발전사업자, 한전 항의 방문…“수억원 투자했는데 사업 무산 위기” 기후에너지데이터뱅크",
+      "category": "renew"
+    },
+    {
+      "title": "“해상풍력 경쟁력, 공급망·인프라·비용에 달렸다”",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBBbmdoUDZPQW5ZeHRsSGVkSXpHVUx6MzUxTHA5Xzh6bUd6Q2N3OENHcVEtb0NYVkRmVEl0dENNd3J1enZ4LUR1X3UxMS1iMWZFTm9OX3VkVXJnV19VUWlva2JHalh5U2tYVVBnaGppaW1aZw?oc=5",
+      "source": "에너지데일리",
+      "published": "2026-12-22T07:06:07+00:00",
+      "summary": "“해상풍력 경쟁력, 공급망·인프라·비용에 달렸다” 에너지데일리",
+      "category": "renew"
+    },
+    {
+      "title": "해상풍력 단가 2035년 179원 경로 제시...민관 경쟁력강화委, 10대 과제 제안",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE92M3ZqVDBrZnlVNW1PSXBqb3kyUmh4VkpkeEJPOXZITHVlcWEyUGp4XzhkSDByUThPMzhRQWlmQ2x4dTAzOGVjVjRaVU5VYWpZUmN6dTFTOVJzV0RQVU9tQkpHcFZIMFdtVUpzM9IBcEFVX3lxTE5xMnA2Q2J0V1Y3bmhLSnh0aVo1bWVqc1ZQbi1jWHRXLTh2aUtHZ3BsUlpXX29RYUo2bnJremJaVEtRS1ZrSnNYMm81QnpqX19WeExfS18xTzNEUk95OHF4a3pvOGNMVkJHLUNWUWRhREE?oc=5",
+      "source": "전기신문",
+      "published": "2026-12-22T08:13:46+00:00",
+      "summary": "해상풍력 단가 2035년 179원 경로 제시...민관 경쟁력강화委, 10대 과제 제안 전기신문",
+      "category": "renew"
+    },
+    {
+      "title": "꿈틀대는 글로벌 해상풍력 시장···K풍력, 내년 성장 돌파구 찾을까",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pR28tS1dHSmJZNEJCZmZqVzA5OTlXTlZwV0FOSlRpZWpmVUVJUHBZQlB4a3hKcWRST3VCQ0FXU0lfemctazdGY3Q0SEhkS1RMaTZuS2xLUzd2dnJLZ2xBcG5uTVBoRUNFODM3dlFZR054UdIBdkFVX3lxTE1HejR1TElhbkhCZ2pmLUxvMTBmWkdRUXNmUU4tZXpxODl5ZVVadVBiZ0ZNY0Rwd1VSdjBGaUZiWGFGdlZuWEtxTWxxQ1B2VWpNRWxHWGkyTEJyV210S0ZjXzYzUEpXSk5sMElOejRfdmtReEtiaVE?oc=5",
+      "source": "시사저널e",
+      "published": "2026-12-22T07:39:45+00:00",
+      "summary": "꿈틀대는 글로벌 해상풍력 시장···K풍력, 내년 성장 돌파구 찾을까 시사저널e",
+      "category": "renew"
+    },
+    {
+      "title": "해상풍력 보급 확대, 산업 경쟁력 강화로 이어져야",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9mbDVXUnFFRjdwV3gwMFFlS1c5RXFtMHMwZGxmMWpLWmljd25VZ28zVGdnaDBQVUVZTDlqWExmMUwyZWF3REp4UkUtU2VZYndEeE56dmkxZU9iQXF2ZkZnSG8wSGQ?oc=5",
+      "source": "일렉트릭파워",
+      "published": "2026-12-22T09:57:00+00:00",
+      "summary": "해상풍력 보급 확대, 산업 경쟁력 강화로 이어져야 일렉트릭파워",
+      "category": "renew"
+    },
+    {
+      "title": "해상풍력 25GW 시대 열려면…발전단가 낮추고 공급망 키워야",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1SbGRIVjY4OUpmamxvOS0tTk1vN0RFSjhfWXVSaUZ4UEJ6bjAxLXVRcVZNMXRmMDBRQnl0Yl9CaVNqRzlnU3k0RGFVbHRsaHl0UF9lRk1UZVdMNFlYUkluZEFQdmp0cVJCUWw3bkYydVVrZw?oc=5",
+      "source": "에너지신문",
+      "published": "2026-12-22T04:34:30+00:00",
+      "summary": "해상풍력 25GW 시대 열려면…발전단가 낮추고 공급망 키워야 에너지신문",
+      "category": "renew"
+    },
+    {
+      "title": "멸종위기 새가 멈춘 칠산 해상풍력, 인천도 재점검 촉구 \"부실 조사\"",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4xaGtBMDI1YXMxR3hWWE1wMlBjMENrSU50V1lQQ0U5ZjZsTkxFTDRrNWFVc29XZXYwQ1dQR3BZN2c3aHJ4NnMxRnhHZU5YUHlfTkRKR0dobkYtd0ozbmtxOEp3bzhnZFYxNDNjcUltOWE?oc=5",
+      "source": "인천투데이",
+      "published": "2026-12-22T04:44:43+00:00",
+      "summary": "멸종위기 새가 멈춘 칠산 해상풍력, 인천도 재점검 촉구 \"부실 조사\" 인천투데이",
+      "category": "renew"
+    },
+    {
+      "title": "대한전선, 완도금일 해상풍력 5980억원 수주 눈앞",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5fampIVDlfclBoazh0aWE5T0dGTlNHZzN4X0dtZkNBcjRGc3lUeEdhNUxNV2JKemNBbXJ5c1lsY2N3WFAxX3IxSUl6ZjcxalFNT2xMZlo3Z1Vndko5N0NEUjN1QXZxdw?oc=5",
+      "source": "디일렉",
+      "published": "2026-12-22T05:39:30+00:00",
+      "summary": "대한전선, 완도금일 해상풍력 5980억원 수주 눈앞 디일렉",
+      "category": "renew"
+    },
+    {
+      "title": "李대통령 \"태양광발전, 반드시 해야할 일…말만 하고 진척 안돼\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAza19FZUhhTHF5VkVydFpReXAtcHdsZHVfWmpjUjRicFB5bk5JblY3SncwUE84MkZjSFUyTldQYk5jMVZJUGxhLVFjeGxfUGxPZ1lTb3NvTTFmN0HSAWBBVV95cUxOa1ZNWG5QVzhBSnVwcGQycWxZUXp6NzFGXzhlVjhOZEUwbHhyRkRhczRBSlUwUTRKTGd1NzRYN0psZmpCSlluVWJSdlFRakRWcTZudE1mc1dPTzJpcGZJbUE?oc=5",
+      "source": "연합뉴스",
+      "published": "2026-12-22T05:32:38+00:00",
+      "summary": "李대통령 \"태양광발전, 반드시 해야할 일…말만 하고 진척 안돼\" 연합뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "국내 해상풍력 경쟁력 강화 위해선 공급망·인프라·비용 절감 삼박자 갖춰야",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1HazlhcktUdldRdW9TY1V2by1VVkJKZGYxbkpIeU8wbEtncDQ0SlUxSGdGeDlqTXFBYkt4YTAzc3pSMmhhekN1dEt0TnJFMzFJWWdVV1JnU0xQZ0VGbm9jcFdNLVR4aDVRa2hodVBR0gFwQVVfeXFMT0hHQzBXQndhSDdTdkFhRW9PR2RiZFIwTDlRZDlDQU9XLVlJZkl2Skt4YkF3czZNQnp4Z3pOTV9TWkNXQkpXb3ktMnNSWVVpV3R2YWEtZW1HQlQtWkxoaGRCMDBoUnBzZy1YdVZFbkhYLQ?oc=5",
+      "source": "에너지플랫폼뉴스",
+      "published": "2026-12-22T03:43:51+00:00",
+      "summary": "국내 해상풍력 경쟁력 강화 위해선 공급망·인프라·비용 절감 삼박자 갖춰야 에너지플랫폼뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "환경단체, 칠산해상풍력 '부동의' 결정 인천 해상풍력 사업에도 적용 촉구",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1BLWZqT3hLNUFyV1k1OV80SGlyTXdaSFkxQnFxR3NfY1FIUHRIcm5VaXVqZUVUSnl2aW5Rbk9oX3pkTTRsbF91b1V0OHZNQ1hFT3EyQjVpZGFHUWNEZHJDODNjSHBSOUJVdVF5ZW9FUQ?oc=5",
+      "source": "인천뉴스",
+      "published": "2026-12-22T05:12:22+00:00",
+      "summary": "환경단체, 칠산해상풍력 '부동의' 결정 인천 해상풍력 사업에도 적용 촉구 인천뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "민관 해상풍력 강화委, 기후부에 3대분야 10개 우선과제 제안",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1lcWlmbXlUNFdrZUxXOXlGR0JiZnB3a0dER1VpODV4OHZ4eTh1TVpFazhZaE95dGpBQ284SEJhUFlrd1NxT3lQNUtQOEltRGdUVVFzNEx3?oc=5",
+      "source": "지디넷코리아",
+      "published": "2026-12-22T07:55:13+00:00",
+      "summary": "민관 해상풍력 강화委, 기후부에 3대분야 10개 우선과제 제안 지디넷코리아",
+      "category": "renew"
+    },
+    {
+      "title": "전력거래소, 경기도와 AI 데이터센터 전력 현안 논의",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBLSlVlWGVBODE0RFpmVkhBa1lVTFM0bzY0Z0hudDJ5Vmg4cnpROURud0FHMVZxcERSX0xUb0d1Rkt1RjFtcW1nUkp6d1Y4VDhCdHp5ZTMzS0s0aDJsYUhydnNfcFYwSF96ZnU4ZGgxRXlJTEHSAXdBVV95cUxQRXZIRXk5cHlKdGlZVVJUalc3Y1RFa1FMU0lPZE54TjB2WVdYdWZHZTVDQlRnaHZJUnd3R1V4VHF1UVRFa21jaUJOeHBYQWNNU2FjVVpObllWaFppTzRsLXQ0Q2I5SnRIWkNFY3pyVWVzeFpDQ0dBcw?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-12-22T07:36:23+00:00",
+      "summary": "전력거래소, 경기도와 AI 데이터센터 전력 현안 논의 핀포인트뉴스",
+      "category": "datacenter"
+    },
+    {
+      "title": "산업용 전기요금 지역별 차등…지방 투자 유도",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4wdWNtd3pPQUN2MmVOY09aNTVieF9wTnpLVEJsdmxBajN3U19NcTdzelA1aWlxU0ZHRm9jX0ZCNkN2ZjNObmMxcDV1Wk5tN1pNaU9ybFEyU1JOTmgteFRCQXcyWFpldUU?oc=5",
+      "source": "연합뉴스TV",
+      "published": "2026-12-22T04:02:00+00:00",
+      "summary": "산업용 전기요금 지역별 차등…지방 투자 유도 연합뉴스TV",
+      "category": "policy"
+    },
+    {
+      "title": "산업용 전기요금 지역 따라 달라진다",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBUZ0xXYXJxV2o2V2tnaE1XSUNzTGVPamVISkI5R0RCbzRyY1hHYVFqOG5vYVk0SVZIdlg2YkV4YzZ2TmUwRnZIQ0wyRUFROGtxRWM4bEt3TTZIcVFDS3V4LVh1TWxSX1l0RXc?oc=5",
+      "source": "의학신문",
+      "published": "2026-12-22T04:53:10+00:00",
+      "summary": "산업용 전기요금 지역 따라 달라진다 의학신문",
+      "category": "policy"
+    },
+    {
+      "title": "[초점] 내년 4월부터 산업용 전기요금 '지역별 차등화'… 최대 17.4원 인하",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBLSlNONU9NS1FFTXUyMGVaOWFWODlkR0pQZVV1ZDNDOGo3MjhrUXBSX0VqT1dsS2Q3dXppQjFzY2xNam9IamNkR280RHdkUEF3WDROMHR6S0dSX3oxWUdjREdvRDFncm5rSjVYNDctSnl3dw?oc=5",
+      "source": "에너지데일리",
+      "published": "2026-12-22T05:38:16+00:00",
+      "summary": "[초점] 내년 4월부터 산업용 전기요금 '지역별 차등화'… 최대 17.4원 인하 에너지데일리",
+      "category": "policy"
+    },
+    {
+      "title": "정부, 전기요금 연료비조정단가 상·하한 확대 검토 공식화",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80VVp5YVYzSVY0X1FfWDBmWTA1VmIzWHVSOXJFMU1CZnQtUFV0cWVOQUVhODVteExTb0kyNm9BZVM3dldHZ0dHUjdrSTNlTXJyVGkyU09veGlxcDRVeXpORk01VHhTTWlMZlVESNIBcEFVX3lxTE9ub3dyak42dllMR2VEMFNHdDB5WGVudjBtUGZVNXlfRGhXb0hOaTVhQWJKMFRnRms5TElfeXQzZEZZR0VKWVpHNkpTVEZUWWR1NFRVdm5TNHJ6b3p5ajRsR0E3ZEE0OWctakFfQkdIbUY?oc=5",
+      "source": "전기신문",
+      "published": "2026-12-22T05:59:03+00:00",
+      "summary": "정부, 전기요금 연료비조정단가 상·하한 확대 검토 공식화 전기신문",
+      "category": "policy"
+    },
+    {
+      "title": "산업용 전기요금 차등제, 내년 4월부터 제주 뺀 전국서 시행",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hZG1zUjBxdVd5YXhmLUFheEZsTS1uSUIzNWhVY2J0Y3VDbC15NkVmN05QbDdHZmhrNXhBdENTSGR1emVQYXRpVC11NHV4MklnYzF5MERlcFNUX1BlcHZUb0ZhQllHRHZ4dmxzcA?oc=5",
+      "source": "제주일보",
+      "published": "2026-12-22T06:36:00+00:00",
+      "summary": "산업용 전기요금 차등제, 내년 4월부터 제주 뺀 전국서 시행 제주일보",
+      "category": "policy"
+    },
+    {
+      "title": "전기요금 날개 단 전남광주···전통·첨단산업 동시 ‘탄력’",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9ua2hwcWVkWUI1UUJLMkxBR096bl93QlFTME1NQWpmM1UtZzZ5OEhfU1VJTkNTQVczTFBJS3NzVldoeDBSRVpXVF9yaVU?oc=5",
+      "source": "무등일보",
+      "published": "2026-12-22T08:43:00+00:00",
+      "summary": "전기요금 날개 단 전남광주···전통·첨단산업 동시 ‘탄력’ 무등일보",
+      "category": "policy"
+    },
+    {
+      "title": "내년 4월부터 “수도권서 멀수록 산업용 전기요금 낮아진다”",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBXWHlLVkQwdXJhYk5lRGtKdUNtZllWWFNvNlcydVpPVHdZeng0bEFLbzEzWTc3T3BxaGRVM25mWEFDU053MnkyMW5xeUtqMExfb0JCSmtRdFZKTG85VDNvTlVPbGFyZw?oc=5",
+      "source": "인사이트N파워",
+      "published": "2026-12-22T11:09:12+00:00",
+      "summary": "내년 4월부터 “수도권서 멀수록 산업용 전기요금 낮아진다” 인사이트N파워",
+      "category": "policy"
+    },
+    {
+      "title": "산업용 전기요금, 내년 4월 지역차등제 시행…kWh당 최대 17.4원 인하",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBIOHc3WllmcUZtS0lYX3FZbG9ZRXZ1RXpsLW92VGFScGhPT214WXBFUWk2bXZuYWl4dkVVZkpfZlNCZjFGUHBraDhucERkS0V4WGJrbElCWkpjaDNfUHNaNTB6RTljT2s1Wi1EZm50aXk?oc=5",
+      "source": "에너지신문",
+      "published": "2026-12-22T07:17:53+00:00",
+      "summary": "산업용 전기요금, 내년 4월 지역차등제 시행…kWh당 최대 17.4원 인하 에너지신문",
+      "category": "policy"
+    },
+    {
+      "title": "여수상의 \"산업용 전기요금 kWh당 최대 15.4원 인하 환영\"",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBheFVrV2NIdzhaLXR0OTdrejluRndYbzNNQkUyUnRRT0hmZWZXYjZEdW5wYUstQ3prV2FqeTNrUDE0QXRESE4wdmhrWTVIdVgyc1E?oc=5",
+      "source": "매일경제 마켓",
+      "published": "2026-12-22T08:07:45+00:00",
+      "summary": "여수상의 \"산업용 전기요금 kWh당 최대 15.4원 인하 환영\" 매일경제 마켓",
+      "category": "policy"
+    },
+    {
+      "title": "내년 4월 산업용 전기요금 지역별 차등 적용⋯강원 9.5∼13.5원 ↓",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1qTzFIMUQxZVluOXBZVGxQZDNyblg1V3NNMXlyYm9GeEhnRU0zMlZ2SG8wcUxnTDRXdDRFMGdYM2EtZUd1eGhuX3VXQTNKLVo1ekhDU3BWbnlyX1U?oc=5",
+      "source": "강원일보",
+      "published": "2026-12-22T08:53:10+00:00",
+      "summary": "내년 4월 산업용 전기요금 지역별 차등 적용⋯강원 9.5∼13.5원 ↓ 강원일보",
+      "category": "policy"
+    },
+    {
+      "title": "내년 4월부터 ‘산업용 전기요금’ 지역 차등화…남부권 16.4원↓",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5oLTVMeGtIU05TM1cwam5wbFpXTl81M01uMDZwUE45VF8zZmRqLUlrUHVNVDEzZGJfLWJhY2pxaFBZdXBBWVlRckJQWFlzejlsWkFmUHlzU1ZsbjVMdktjN21n?oc=5",
+      "source": "뉴스;트리",
+      "published": "2026-12-22T05:52:15+00:00",
+      "summary": "내년 4월부터 ‘산업용 전기요금’ 지역 차등화…남부권 16.4원↓ 뉴스;트리",
+      "category": "policy"
+    },
+    {
+      "title": "발전소 떠안은 인천, 산업용 전기요금 인하 혜택은 남부권 절반도 안 돼",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA5NVhXajdoREFjYlRzZUVOODVycmFKMEVOdE93Ykt1RnRBT01jWWpWRkhMZXhkVUNOcDlkQzVaenp4eThDVVhnQzFZNEZvZlRVZFBTdE0zWjZ1UjNvSGtXLXNVWndMb0h5bE03anQ0bw?oc=5",
+      "source": "기호일보",
+      "published": "2026-12-22T08:26:51+00:00",
+      "summary": "발전소 떠안은 인천, 산업용 전기요금 인하 혜택은 남부권 절반도 안 돼 기호일보",
+      "category": "policy"
+    },
+    {
+      "title": "영업익 3조 앞둔 전력기기 빅3…시선은 ‘실행력’으로",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zVFc0REZLMVJBQzlCWnlzOV93VUFZLWQ5cWp2bG80RHhhanN5UUNsUEhfd0kzUkkyczZobWFDVTlxU1p1N21RNl9aZDIwbVhUeTZQMjhGYkV3YW9LQmp2RUpoVkZXY0dxd2fSAW5BVV95cUxNRFd5UldMOUNHc2xfTmxPTlpfbVhxcWFXb05haGszME9kYXhTQUJUcU03WXpBQTgtYUhfNHlSR1dFb1FhNGt1X3VUR255RHhlVEo5V29uQU5SZlc4b0xhTUJPVllQRTlzTWx3a19HZw?oc=5",
+      "source": "파이낸셜투데이",
+      "published": "2026-12-22T05:42:24+00:00",
+      "summary": "영업익 3조 앞둔 전력기기 빅3…시선은 ‘실행력’으로 파이낸셜투데이",
+      "category": "industry"
+    },
+    {
+      "title": "HD현대일렉트릭, 북미 전력기기 수요 '견조'…중장기 실적 성장 기대",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5sQ19WN2R2U2dXbDJRSllEb08yZDRNVDVBRHpvOW03eDFoa2NST0dFSDZIMEVjaHNvMmt3WTNoanVTRkl3dlJZZzNTZzNmZXF6UGRLLVRPaEdmYmxlcnZhazQ4VjUyRWdjTHczUw?oc=5",
+      "source": "프라임경제",
+      "published": "2026-12-21T23:47:45+00:00",
+      "summary": "HD현대일렉트릭, 북미 전력기기 수요 '견조'…중장기 실적 성장 기대 프라임경제",
+      "category": "industry"
+    },
+    {
+      "title": "전력기기 호황에 가려진 효성重 건설 부문…매출 증가분 절반 책임졌다",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8yVmwyVl80X0RSR1N2RlBLSVFidS1TN0liNzllRTFNUklVcnQwczUzUU0tdXFYb2JEQ3RQMTJZS09TZFFlWFFtek5lWk5lclo2dHdELXlsM1BPeFhRUXRF?oc=5",
+      "source": "스마트투데이",
+      "published": "2026-12-22T06:36:00+00:00",
+      "summary": "전력기기 호황에 가려진 효성重 건설 부문…매출 증가분 절반 책임졌다 스마트투데이",
+      "category": "industry"
+    },
+    {
+      "title": "K-전력기기 이번엔 '내수 특수'…한전, 5년 뒤 쓸 변압기까지 발주",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwZTNmbUJ4QnZ3REo4VnVQZVBiQVNVd2QtbjNOY1dpS1k4MFhNUkREb2Vuamt4Ty1Ha0RVZ0hCVnpzZnhRbVZ5SzN6VUxWTEUtMnlFWVRsU2lTc3NqaDgtODFZZF8?oc=5",
+      "source": "뉴스1",
+      "published": "2026-12-22T06:14:51+00:00",
+      "summary": "K-전력기기 이번엔 '내수 특수'…한전, 5년 뒤 쓸 변압기까지 발주 뉴스1",
+      "category": "industry"
+    },
+    {
+      "title": "전력기기 넘어 냉각까지…LS일렉트릭, AI 데이터센터 공략 가속",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE04TjRVVHhjSzN4REdxTFZwekFDSUpWOTBNNWpOTndCTkZQV0hoQThYSW0tcEhRS1VsUnRuMmJUc01qdTRtdkVzdWVBOExNQlB2RTFrU0djRzdSamIwcG5FdlZRa1dSUV9sTmdraUJQVm40N05v?oc=5",
+      "source": "파이낸셜포스트",
+      "published": "2026-12-22T06:37:42+00:00",
+      "summary": "전력기기 넘어 냉각까지…LS일렉트릭, AI 데이터센터 공략 가속 파이낸셜포스트",
+      "category": "industry"
+    },
+    {
+      "title": "AI가 바꾼 주식시장 판도…의료 AI·전력기기도 급부상",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5Xa3ZkWk16bFkxdk1tbWZaNkhWcERKUXFQYndPZXcxN01SZVVvSjlSSEdoWmtwSm1wNjlEZHlrQW9yWFB5Y0k4OVRaOXE3T1oyUkVoZkRrVnhyLWtoZi10VTlMSVNIMHNTeDdUTkd1RXJINmPSAXdBVV95cUxNT0tueVlPVkxpZnBIUS1Tb3NTajZQUm82d1BRYmFDOUtMbUg2TDc1TUhEbXBZUm1HRWs2S3BiaXFSOFNVanBHRzZwUUpJWXVvUldCY2ZYanF2LWxoOUtHb3FudEpDaEF1LWh1UnBFTlZodktLMFZhaw?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-12-22T07:45:56+00:00",
+      "summary": "AI가 바꾼 주식시장 판도…의료 AI·전력기기도 급부상 핀포인트뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "현대차, 수소 저상 광역버스 출시···상용차 전환 속도는 충전 인프라에 달렸다",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pOFBBdnFLLXVMc0ZlajlJRldGczV6WUlULVk1NWpHaC1Ud0Q1VGRYakNjNkRxZWJNQ0lpT09yY3huNDVhM21YdzFoaHJMVFM1RzE2c0Joanh6Z0lLR2xjR0ZXcGg5LXZEU1d0Z0lB?oc=5",
+      "source": "폴리뉴스 Polinews",
+      "published": "2026-12-22T07:07:22+00:00",
+      "summary": "현대차, 수소 저상 광역버스 출시···상용차 전환 속도는 충전 인프라에 달렸다 폴리뉴스 Polinews",
+      "category": "ev"
+    },
+    {
+      "title": "전력거래소, 경기도청과 전력·에너지 산업 분야 현안을 논의하다",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBPWXMyQ3RMeUtFX0JfeGlxZE5DUjJRLVgwaEppek9nZUs2STRNM2NSeFJGaDRVcno5dmM3ek5teGlGbG5PU0wxOUpxVnprZHFZWXhEOHNMN1lsTGpLMHpNNnA1Z1JDRHZGNzNvT2xiSmV1Zw?oc=5",
+      "source": "에너지데일리",
+      "published": "2026-12-22T04:44:17+00:00",
+      "summary": "전력거래소, 경기도청과 전력·에너지 산업 분야 현안을 논의하다 에너지데일리",
+      "category": "market"
+    },
+    {
+      "title": "전력거래소, 지자체와 전력·에너지 현안 공유",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAyVVltUG9ET3RBc2hlSUlTbTE1ZUNHaUlfU3oyUjJmZGV3ZWJIX0VndmZaUzlCUTlfNlJJb21PYUw5WV9qdzNjUllCaTU3ODVPelJaa3RqUVB2VWF3c2hUaUttR3A?oc=5",
+      "source": "일렉트릭파워",
+      "published": "2026-12-22T09:04:00+00:00",
+      "summary": "전력거래소, 지자체와 전력·에너지 현안 공유 일렉트릭파워",
+      "category": "market"
+    },
+    {
+      "title": "전력거래소, 경기도청과 전력·에너지 산업 소통 강화",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0zZnpMMGRzbjROZFFCN2duWmV3Q2RWR1drYklOc0otTzVWUjVFd0xpUUtnTEhBdTIwcWs5Y1JLRzZnNjMzemhPUkxyZXp3Y3lCVUV4Wmk0YUNKUl9pSTU5aVNaRnlORVp3OHRObTF30gFwQVVfeXFMUGdyc0JZZTlfaHhjYWptb0E3MjNlMkdoWFBGUFJ6NGFOblREQ01YMlJ0UDcxM3h2Ul9JbGhXM0JRYXpYcFhPWGREM0VsYXZHVXZPTFVndnlaYlMtOVVzNWJhM0dTRktFQkhMNVYxMGxJZA?oc=5",
+      "source": "에너지플랫폼뉴스",
+      "published": "2026-12-22T05:30:16+00:00",
+      "summary": "전력거래소, 경기도청과 전력·에너지 산업 소통 강화 에너지플랫폼뉴스",
+      "category": "market"
+    },
+    {
+      "title": "전력거래소, 전력·에너지 분야 현안 소통의 장 마련",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9XYXNWcU1CVXExa2xtUm5XVEJBQ1FjVFRQanNUSVlsZmhwakw4Rkpsb09Ra2l6dmJlY2FqUER1bGxlTjNjbEVxNHc1cl9vUWY3bjlWSUVHdVJzVjBZd0lKYTFJYkZLSEhJTDl6djRR?oc=5",
+      "source": "투데이에너지",
+      "published": "2026-12-22T05:09:00+00:00",
+      "summary": "전력거래소, 전력·에너지 분야 현안 소통의 장 마련 투데이에너지",
+      "category": "market"
+    },
+    {
+      "title": "\"지자체 소통 확대\" 전력거래소, 경기도와 현안 논의",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0td2kwSDY1V2FON0o5NUktVGZlckpYV25vY05BRktHSVNEMWwwLWZJV0NnSlNweEg4THdNVllYRlFvSUZ1RUx2cGJMSERsOVg2Q1BGRjlmVlR5MFVWVUw2NNIBeEFVX3lxTFBaQ2xlYUNHY2ZTV3Y4TFdsS2JKNmNDU3otZlhCSlJJMU55TllJcy0wZXZkQjUtQ0NvZ2dtVG1HazZkaDJPb2liMzhPTnlYNTYzZFVMNWJmZ2ZYSjRxN0tVU0VRZ3pGSENHamdHRHFsRURJWGZBTG1NNw?oc=5",
+      "source": "뉴시스",
+      "published": "2026-12-22T05:17:46+00:00",
+      "summary": "\"지자체 소통 확대\" 전력거래소, 경기도와 현안 논의 뉴시스",
+      "category": "market"
+    }
+  ],
+  "mock": false
+}
