@@ -1,0 +1,899 @@
+{
+  "date": "2026-11-28",
+  "articles": [
+    {
+      "title": "천문학적 AI 투자에 칼 뽑은 월가 - 수익성 검증과 원전 전쟁 시작됐다 > 데이터센터 거품 경고등 켠 월가 = 전력난에 흔들리는 한국 원전 정책",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9FXy13ZVB1TlViN0NUS0RqYlUwUG5CbmNOMHFLZEN0X2ZOVkVOcXkwSHU2YVFuNldFalZ0NW1HalZOWk15RjRfZEFCSEFFZndPV3BGSW5BYzBhdVBfbkVhczBPMEtrTDViN0pIeS1TVFlCQQ?oc=5",
+      "source": "데일리머니",
+      "published": "2026-11-27T15:57:33+00:00",
+      "summary": "천문학적 AI 투자에 칼 뽑은 월가 - 수익성 검증과 원전 전쟁 시작됐다 > 데이터센터 거품 경고등 켠 월가 = 전력난에 흔들리는 한국 원전 정책 데일리머니",
+      "category": "supply"
+    },
+    {
+      "title": "공공기관 냉방 28→26℃·난방 18→20℃…30일부터 실내온도 기준 완화",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5DbUhDQmZ5UmV2aVNIMTBrQWZLVDgtMEFOZ1dYR3hBNmZnSFRyLXUxV291SldmTVo2SGNxSWpqQU1hamtrY3ZlNkF5SnhHdw?oc=5",
+      "source": "전자신문",
+      "published": "2026-11-27T05:55:00+00:00",
+      "summary": "공공기관 냉방 28→26℃·난방 18→20℃…30일부터 실내온도 기준 완화 전자신문",
+      "category": "supply"
+    },
+    {
+      "title": "전국 1호 ‘햇빛소득마을’ 준공...그랜드썬기술단, 선정 4개월 만에 상업운전",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBURVFBUDFiaWt1d296S0h3dERweHFMOW96aUFERlFodVFpcjkwQjJiUHZSMDdXTzA4ejI2U21Tenp0OGY1a1Y2OUlVUHl1dEdrcWRETEZZeThBVkNJOFFLLWJDSERJcXZBVHA4cGhwZlnSAXBBVV95cUxQVEVRQVAxYmlrdXdvektId3REcHhxTDlvemlBREZRaHVRaXI5MEIyYlB2UjA3V08wOHoyNlNtU3p6dDhmNWtWNjlJVVB5dXRHa3FkRExGWXk4QVZDSThRSy1iQ0hESXF2QVRwOHBocGZZ?oc=5",
+      "source": "전기신문",
+      "published": "2026-11-27T08:38:11+00:00",
+      "summary": "전국 1호 ‘햇빛소득마을’ 준공...그랜드썬기술단, 선정 4개월 만에 상업운전 전기신문",
+      "category": "supply"
+    },
+    {
+      "title": "충남도, 에너지저장장치 중앙계약시장 첫 선정…1650억원 투자 추진",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1uXzBIZUgyaHFOSmV4SVFlT1VrUkJyRTZZZjlDTTdCUW9wUkJLc1gzQzdFVGxiX1JRQ3p0Vlo3Ry0wN3daLWlRa3hBZ2NpWUJoYy1UY2pTYnJoYjdGQ0pLX0pPMVZjdEVWS2xQa053SjdGcjJsZ3c?oc=5",
+      "source": "굿뉴스365",
+      "published": "2026-11-27T07:11:00+00:00",
+      "summary": "충남도, 에너지저장장치 중앙계약시장 첫 선정…1650억원 투자 추진 굿뉴스365",
+      "category": "supply"
+    },
+    {
+      "title": "FCC, 스페이스X 우주 AI 데이터센터 위성 100만 대 조건부 허가…경제성·잔해 처리는 여전히 숙제",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE54TVVmbkdoOGFxU2FsaVZNTkx1RTN5X3dkWEhqbFhaaXlONFRIVGt4QnJvSVB6T2ZKaDAwLUxhS1Bya28?oc=5",
+      "source": "한국공공정책신문",
+      "published": "2026-11-28T04:51:45+00:00",
+      "summary": "FCC, 스페이스X 우주 AI 데이터센터 위성 100만 대 조건부 허가…경제성·잔해 처리는 여전히 숙제 한국공공정책신문",
+      "category": "supply"
+    },
+    {
+      "title": "추자해상풍력, 정부 부정적 입장 ... 제주도는 \"안 할 수 없을 것\"",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8yN2hGUC1QVUJjbjc2MkJlTUlndzJCTUFVREZWdVJsMWI1R0ZySmtacUdqV2ZMeHpLT3JwTXJyd3hQZTVGWEl0V0E5SWZqekJHV3Z3LVRVVThLM1BTa1oxTUxUNXR6alF6QnYyWNIBcEFVX3lxTE9qWWZKMTk3cVJuN204cjhoUVNWRGdQUkl4c2x6Q21KV25RN2xoV1RYaFBVOFN2Y0tHQzJvcFpwSUsxajhwMmthUlFheDJwQzQ2WnFoUlU1ZmpCSjhOTDBPM1BJM0Uwa04ybFlwX3hnVXM?oc=5",
+      "source": "미디어제주",
+      "published": "2026-11-27T02:15:22+00:00",
+      "summary": "추자해상풍력, 정부 부정적 입장 ... 제주도는 \"안 할 수 없을 것\" 미디어제주",
+      "category": "supply"
+    },
+    {
+      "title": "[사설]헛도는 원전 공론화, 여론 수렴 뒤에 숨은 전력 정책",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWlRQX2RGeTBIU2dranVjdmcxVXFuZTQxTTFIMC1HNnJ2ZU5qek1EcGRmVHJFSmR2NnlPS0w3Q3lwX3NBZm9EdV81bFJ2UDhHcTN4MFpTUVN0Qm9oY2lxQ0lPVlFXRTcwXzE1dDUtX0ZnUWVDaVBWblNsRUxYc2dRVQ?oc=5",
+      "source": "이데일리",
+      "published": "2026-11-26T20:00:04+00:00",
+      "summary": "[사설]헛도는 원전 공론화, 여론 수렴 뒤에 숨은 전력 정책 이데일리",
+      "category": "supply"
+    },
+    {
+      "title": "[시론] AI 3강 구호만 있고 전력수급 전략은 어디에… 밑그림도 없이 그림이 그려지겠는가",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBCRV84NzNFS2pzTzVYNVZvTEZoS0ZDWlJzcUwxak1SRmdWd1VZNmZzUUIzdlIwTHZRNU9BTnh2eEdFNXVfbGs3OFRiaHVXODZpbUE1aXFpYTdHNFB1TjVoX25GR3U3d296ZGow?oc=5",
+      "source": "독립신문",
+      "published": "2026-11-28T03:37:00+00:00",
+      "summary": "[시론] AI 3강 구호만 있고 전력수급 전략은 어디에… 밑그림도 없이 그림이 그려지겠는가 독립신문",
+      "category": "supply"
+    },
+    {
+      "title": "반도체·AI 전력난 코앞인데 ‘사흘짜리 원전 공론화’… 국가 산업 경쟁력 흔들리나",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9JNXU0Vjk4VTVJZ1hOWWZjWEtjaVZvczJiUDdDX3RDYngwel9ndnRqS1dnZVpOMURnMFhiNEo2SXd6c2pNQ0xtNFBVSmtEbk80Vm1rSE1lY1E5WGkxRlN2Sk95UGFpaEVLSWxF?oc=5",
+      "source": "독립신문",
+      "published": "2026-11-27T12:04:42+00:00",
+      "summary": "반도체·AI 전력난 코앞인데 ‘사흘짜리 원전 공론화’… 국가 산업 경쟁력 흔들리나 독립신문",
+      "category": "supply"
+    },
+    {
+      "title": "“물통 늘린다고 물이 생기나”… 원전 공론화 파행 속 ESS 만능론 도마 위",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1qS0w1N1czU1kxMVVHRHlJWVZoS1VUYUh5YmRHcld3bU9jWWZ5bjdXUWxGMzFpQ2hYOFBSLXF6OVI3ZzZOWUZTMkgzeXJBZnNpWHJUTy15cUlSVDFscTI3SkFzQVRxVEVuSlRJ?oc=5",
+      "source": "독립신문",
+      "published": "2026-11-27T03:44:43+00:00",
+      "summary": "“물통 늘린다고 물이 생기나”… 원전 공론화 파행 속 ESS 만능론 도마 위 독립신문",
+      "category": "supply"
+    },
+    {
+      "title": "말레이시아 연간 전력소비, 2050년 두 배 가능성",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBqbVpMd0Z1MXBXMDlJVW9rN0lHTDJzellOSlkxN2YycHFPc3RhMEk1WGxrb3BBWlZDdG9lZ3RyaDRGMjhKb3l1WGNFSjZ0dTZnZklEdHR3ZDhpdnVH0gFcQVVfeXFMUGptWkx3RnUxcFcwOUlVb2s3SUdMMnN6WU5KWTE3ZjJwcU9zdGEwSTVYbGtvcEFaVkN0b2VndHJoNEYyOEpveXVYY0VKNnR1NmdmSUR0dHdkOGl2dUc?oc=5",
+      "source": "토큰포스트",
+      "published": "2026-11-27T23:02:36+00:00",
+      "summary": "말레이시아 연간 전력소비, 2050년 두 배 가능성 토큰포스트",
+      "category": "supply"
+    },
+    {
+      "title": "송전선로 무주읍 설명회…“적상산 경관 훼손” “우회해도 마을 피해”",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1TRGtNVUllNndlSWVNZ2M5MERvSHJLM0tMRDA1TkxERmdQWEgwaFBlRndNcmlsQnVTWmJmeWt5ZXFLMzFObW5YRTlIWmZZaGZPaUhuNElFa3YzVnU1Z2loWFo5TTk4QWFiMWc?oc=5",
+      "source": "무주신문",
+      "published": "2026-11-27T04:55:28+00:00",
+      "summary": "송전선로 무주읍 설명회…“적상산 경관 훼손” “우회해도 마을 피해” 무주신문",
+      "category": "grid"
+    },
+    {
+      "title": "345kV 신원주~동용인 송전선로 입지선정위원회 제8차 회의 성료…주민들 지중화 촉구",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBjS2hOUnNhRUhBcHpyVkpoeVNfYVd0Q3M5ZFhhN0tDaXVFanU2Q3Q0NWJVQTQ4SUFLRDZ1XzdCUDhieXB4cnpGZjZTWlFEN0RBa0VhdWZtN3FiXzg?oc=5",
+      "source": "경기일보",
+      "published": "2026-11-27T08:41:06+00:00",
+      "summary": "345kV 신원주~동용인 송전선로 입지선정위원회 제8차 회의 성료…주민들 지중화 촉구 경기일보",
+      "category": "grid"
+    },
+    {
+      "title": "한전 변전소 건립 '밀실행정'…주민설명회서 화난 주민들 '중간 퇴장'",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5CY2dKTEJHVXE4dXM1dkJ4SF9ub2ZjX0gzTExJNVJXbUt3a3BFdkN4TndieG8wZ2dWUXU4aS1lbkUtSWxxUS1PT1NIa2w5UVlhZEkzVWRCQmJKZmhjRXczUkxtNlNOMS1uYVVr?oc=5",
+      "source": "투데이 부산",
+      "published": "2026-11-27T17:26:56+00:00",
+      "summary": "한전 변전소 건립 '밀실행정'…주민설명회서 화난 주민들 '중간 퇴장' 투데이 부산",
+      "category": "grid"
+    },
+    {
+      "title": "오광석 의장 “송전선로 후보지서 빠진 지역 위원이 왜 선정에 참여하나”",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBma19qWUcyMTR6amNMZkpEWTNCbmZWanROT0oyWE1wOEladzZyQWtuMmszUHp3YzRGUkVMWTlKSGI2X2h0OUFudTA0U3M2aTBUOHJReHAwOUhJVmdaMl80LTJvWGQwVUIwdnc?oc=5",
+      "source": "무주신문",
+      "published": "2026-11-27T08:02:43+00:00",
+      "summary": "오광석 의장 “송전선로 후보지서 빠진 지역 위원이 왜 선정에 참여하나” 무주신문",
+      "category": "grid"
+    },
+    {
+      "title": "\"전남광주 반도체·AI 전력망 확충, 주민 협조에 달렸다\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5WWlNwQTFtQTcxVV9MWDE3MzNfaUpZSVVLb1ZnWjdpaE54WUpMcnZKdk5WdlNtTE01OTFUYlNjRjVZYldqczV3bjVja1dpSHU0WldkVUY0WjQ1dXo1NDFYadIBeEFVX3lxTE1rT1lvVUZFNUdmMHpNLWwzUTVLTG5ldy1SRk1KcHBQdEgyd0dqQUNzZ2JBX2NBaHpNZDhOZ0lqa1ljVXpqdlJycVhuR2FqeHVrQTZBSGxpbGZFYk1UaklHdzNPTGhwTjR3eDI2ZUpHN0lIX2hXaU5ocg?oc=5",
+      "source": "뉴시스",
+      "published": "2026-11-27T05:21:48+00:00",
+      "summary": "\"전남광주 반도체·AI 전력망 확충, 주민 협조에 달렸다\" 뉴시스",
+      "category": "grid"
+    },
+    {
+      "title": "中 산둥 루산 500㎸ 변전소 준공…자오둥반도 신에너지 전력망 강화",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBjODFzMWtzQXF3NXRFak5EWmpsMWNGVDNncjZyeFl4RDJSWnRyazBDS2QxTGRNM2lEVWFuR3JZMllOVkVIYUpneE01Vkc4ZFN5Y0E0elZYZnZYQlhDZVY3OGM4OExuQ0lVbGdfelVB0gFyQVVfeXFMT05rNUVzNmhDaDZzLUhlRTN3TEVkOVFoRnVUQlltbWNwQmtfbUVra2JEMkdtR1ZGWmNjRE90UTBiODNDTUpIZU9YZHNMRFJ6RU12aldyYV8wZExvbHoxUVBKSGgtMW9veVdWeTlLT3hZN0dB?oc=5",
+      "source": "뉴스아이이에스",
+      "published": "2026-11-27T05:06:51+00:00",
+      "summary": "中 산둥 루산 500㎸ 변전소 준공…자오둥반도 신에너지 전력망 강화 뉴스아이이에스",
+      "category": "grid"
+    },
+    {
+      "title": "변전소 지으려고 땅 팠더니 2000년 전 은화가 ‘와르르’…땅밑 겨우 40㎝였다 [월드픽]",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ldkMtUW9VbHZKS0JkOXczWnFvU1JnT3pqdGsyaGZrY0s2aDZuNTVwdWl0X1JYRGtqNVVtWkRqTWNqTnNuak5udTk4UHlpTFFpc3VRMXNfYw?oc=5",
+      "source": "서울신문",
+      "published": "2026-11-27T14:00:00+00:00",
+      "summary": "변전소 지으려고 땅 팠더니 2000년 전 은화가 ‘와르르’…땅밑 겨우 40㎝였다 [월드픽] 서울신문",
+      "category": "grid"
+    },
+    {
+      "title": "한전, 철탑 40% 줄이는 전력망 통합구축으로 인사혁신처장상",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xOXQ1dThJQTFsZS15U29oSk5xTTc1TUliQ1ZEaW5HRmt2dEQwUVc3WHpycFA4OGRsVm5waFY3WjJOemxPeEZaMzlKWEJ5UnpmMlp1UTFkSDBYRmVXQUh2ODh4U19KMVYxOE5F?oc=5",
+      "source": "ebiznews",
+      "published": "2026-11-27T05:52:10+00:00",
+      "summary": "한전, 철탑 40% 줄이는 전력망 통합구축으로 인사혁신처장상 ebiznews",
+      "category": "grid"
+    },
+    {
+      "title": "2035년 HVDC 송전 케이블 시장 전망: 해상풍력·전력망 연계 수요가 성장 견인 - 뉴스 및 통계",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPWmZzc2JhZko3U0kyR1p2NjRCMFhJTXVhbEN4TmtCeU91cXl2czh1bEZhNmpkZ2V6RC1SOS1qOE9tYWd5TWRhWGlseThGRWZtaE8wT21kaUtaZWVWOVZqWW5iUmtzbFlGek5tRi01WUhEeWJzUnl1VF90NGV3Rml1b09IUjNTcEcwRmgtMkNwN0ZybDlYa2dGSUhCRmlPVldaeVpKYXpNZmxPYlBCM29XaWhrbWhrNXVFRXMyQV9LLXBxZEVicW5xc1h5WGZRVXJyelVpRVdvRkw1RUU?oc=5",
+      "source": "IndexBox",
+      "published": "2026-11-27T14:16:04+00:00",
+      "summary": "2035년 HVDC 송전 케이블 시장 전망: 해상풍력·전력망 연계 수요가 성장 견인 - 뉴스 및 통계 IndexBox",
+      "category": "grid"
+    },
+    {
+      "title": "전력망 안정 위해 전국 14곳에 1,194MW 규모 ESS 구축",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42djRQUGxMU01OdTNqTmNjakhXYXUtU0IwenRvMWJlU0RlcVRLbWlnRlA1dXZKOHNCMTJreWNGV0hsSF84c0Vsd3JObXRWc2kybFhibktxVTZkZE5sU3lwVEdqVjY0UnZaQ3hj?oc=5",
+      "source": "ebiznews",
+      "published": "2026-11-27T10:48:07+00:00",
+      "summary": "전력망 안정 위해 전국 14곳에 1,194MW 규모 ESS 구축 ebiznews",
+      "category": "grid"
+    },
+    {
+      "title": "한전, 송전망 건설 방식 바꾼다…철탑 40% 감축 추진",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE15cG9BdkVWNzR3UWFiSmZNSldNbjQ5TzREdk5ndkgwX09NdFhwRWhSNDZpdFdpMTJJRmNBbG50ZTEwb3FCRGJOMlB4X2MySGd2aDZRdUNlVUpFVXFhcXlDcG5JSjJfTjRM?oc=5",
+      "source": "더쎈뉴스",
+      "published": "2026-11-27T09:33:19+00:00",
+      "summary": "한전, 송전망 건설 방식 바꾼다…철탑 40% 감축 추진 더쎈뉴스",
+      "category": "grid"
+    },
+    {
+      "title": "\"백두대간 송전탑 반대\" 내달 靑앞 집회…상여 메고 행진",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1QV09pQlhsbTJwbE9Ba01MQWFNWG5WMkhnNFI5UHBqUHZzU3FuV3cwQUtnOHhoUS1JWC1YalQ4MlpBcDNaUkxVOFc1eDRLazJ2VXhuV3dpSkFhSFItYml2TNIBeEFVX3lxTE82RFUzUXVhYWljNTJYbVFDRUFSLXhjRW1MV19EODY3X0gycUFIZy1ZZUNkUVNad2U2UWQxdHpKRTR0QlE5bEJGMFh3eWRGY1pZRlp5X3FlTE9JajFQVjZ4VXNQOEI4QnBJMjczUkpRTWxxWHU1UXhyRQ?oc=5",
+      "source": "뉴시스",
+      "published": "2026-11-27T05:41:53+00:00",
+      "summary": "\"백두대간 송전탑 반대\" 내달 靑앞 집회…상여 메고 행진 뉴시스",
+      "category": "grid"
+    },
+    {
+      "title": "EVNNPT는 남부 지역의 500kV 송전 프로젝트 두 건을 완료하는 데 자원을 집중하고 있습니다.",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQV2dtZEd1cm5GUmhPZ2VlNGNmekNKc3R2WFJjWDlkRWZLb28wTHJ0ZG0tbkc5cDdJOWtKLTcxZDZlTlJGQ0p6TklpN2ZPMndlSG9tRzB2Mk44cWxIdTRwNTRRV0hjTEpJNktTdk1JX1dBTHZHUDFibWJhck1McjVPbEg3Uk9uZUxkUF9lSG5FRDdValhvN18xYXZ2S0FJRHAxSkNuWmlTU0k?oc=5",
+      "source": "Vietnam.vn",
+      "published": "2026-11-27T11:02:54+00:00",
+      "summary": "EVNNPT는 남부 지역의 500kV 송전 프로젝트 두 건을 완료하는 데 자원을 집중하고 있습니다. Vietnam.vn",
+      "category": "grid"
+    },
+    {
+      "title": "시흥시의회, 배곧2동 주민협의체와 ‘민생현장 간담회’ 열어",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44ZWFmcnhsMlRLT0tYbzk3WU11QnJIMG1VYVhXQjJ4SzhGaTc4VDZ2OWJvNjhWV3piNTctam44bFF3MEpuTVpWdFRMS0pWemRHdFFQWWt5RlE5LUw4ZXpuZnhSQ1RReVJoRWlvSkh3?oc=5",
+      "source": "세정포커스",
+      "published": "2026-11-27T04:04:09+00:00",
+      "summary": "시흥시의회, 배곧2동 주민협의체와 ‘민생현장 간담회’ 열어 세정포커스",
+      "category": "grid"
+    },
+    {
+      "title": "이탈리아, 36년 만에 원전 부활…SMR 도입 본격화",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBQZ21NNVNocDRzeDF6NjFxeVhqcXpCOTd6TFdKbTl5MTJzQTJWNUdIWXQxakpkbDJGUnVWd1BrczZsVUJGZUwyM3dSWlVFMHBraVQ4Q2JBQk4wN0VLR0JfdXB3LUk?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-28T00:52:37+00:00",
+      "summary": "이탈리아, 36년 만에 원전 부활…SMR 도입 본격화 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "원전 계속운전, 2060년 핵심 자산…40년 넘은 설비 41%",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZZEdOd1hVQmJmRGI3d3FZQjNsbjlvNGRtMHBiM0RBcHhTMlFycmdpb09HSVMzU3djVFRFcG1VZ3hlYkpvYjBSRHoyREc1cWxsbkpFRlpZVlVjWFl3b2ZJei1zbzg?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-27T23:10:03+00:00",
+      "summary": "원전 계속운전, 2060년 핵심 자산…40년 넘은 설비 41% 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "[1년후 지금] 美 원전 계속운전 80년 시대 본격화",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ZU0t4RWs1X3M2d1ZfeGEyUWF4ZkVoWTdiZWdHTngwZTR6SWRBNE9iYjJVUjNPX1cwcjc4THJKcGdSdF9FbVdqVE91ZTlHTnhvQk42b19VTnpVZG03bGFBV01nc1M?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-28T00:04:28+00:00",
+      "summary": "[1년후 지금] 美 원전 계속운전 80년 시대 본격화 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "중국 장저우 원전 4호기, 470톤 돔 설치 완료…화룽원 가속",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1odXpaVmd6ektsc2pualFYZmEzY056c25wQ05HUGVtRmpkV1RBUi16R19WLTI4NjlxX1Z1THdwTTlGdE9Fa0RSdGR5ZU9iUDZHcE1IdE01MW1KVnlQOWlCUDRoa1Q?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-28T03:14:23+00:00",
+      "summary": "중국 장저우 원전 4호기, 470톤 돔 설치 완료…화룽원 가속 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "CANDU 원전 기술 수출…아르헨티나·캐나다 수명연장 동맹",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTd0ZESHNSSC1hMDhBYmRYY2FoXzgtbjhsbTdJUEtKLXdCUlM0WDVqWXlmUkNNQ0tQMDJGQnFFQ1kwYXptMVVHODF6Q2l3a1JwVzNtNFZPLTVUWk8wdEh0anJrTzI?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-28T02:56:57+00:00",
+      "summary": "CANDU 원전 기술 수출…아르헨티나·캐나다 수명연장 동맹 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "모정환 특별시의원, 원전 주변지역 주민 안전대책 강화 촉구 > 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE03THA2dkhWVWlBR2E2UlFxMlk0S0JLN2dpbF9ZQlp2UkxneGw0ZzN1TnpvQzBSaXhSOHE3dk5YaGcyTWNObXd5bWtoYw?oc=5",
+      "source": "더코리아",
+      "published": "2026-11-28T12:25:32+00:00",
+      "summary": "모정환 특별시의원, 원전 주변지역 주민 안전대책 강화 촉구 > 뉴스 더코리아",
+      "category": "nuclear"
+    },
+    {
+      "title": "日 떠난 베트남 닌투언2 원전…韓, 사업 협력 본격화 나서",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBrSzRvMjNwZFpWZEFaYnVSaDc1eVZUTzZQYUhWRVp5RDlLVDYzTlZsUGJjYjdXOGtHUmZ4SGx4LXFWUVZWYlFjNkhXS3diTmRKUm1OUWlaVWZaUEMtczlwNDlGVm5mQQ?oc=5",
+      "source": "인사이트N파워",
+      "published": "2026-11-28T03:54:41+00:00",
+      "summary": "日 떠난 베트남 닌투언2 원전…韓, 사업 협력 본격화 나서 인사이트N파워",
+      "category": "nuclear"
+    },
+    {
+      "title": "[영상] 폴란드 63조 원전, 계약 전부터 발주 시작…두산에 기회 열리나",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBteG9lNDluRWtqRkRMenRtclF1bmtRdjVYNUptZ2tjRFJSTTR5UWtBNGpNcFRuOG9mXzQ4ZFl6QXNuSUJaeEpWSTVnbllvM05UamFwS21EM3RaZ3l5eEJXdFUyRQ?oc=5",
+      "source": "더구루",
+      "published": "2026-11-27T23:00:00+00:00",
+      "summary": "[영상] 폴란드 63조 원전, 계약 전부터 발주 시작…두산에 기회 열리나 더구루",
+      "category": "nuclear"
+    },
+    {
+      "title": "한국수력원자력, 체코 두코바니 원전 건설 준비 본격화…현지 협력 강화",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBBanQ4VWlSODA4NVRzamt2VG9WdDFxWmhmc21KczRudTVmZDNCY3FUaVF1M2dDc0ZrTmxBYXcxYjU5ci1qcFF4enI3WF94NFpTbTFGTVJFQ2FKOFdJSHVOYWktS0kyN050WEx2X0pKUjNvUQ?oc=5",
+      "source": "웹이코노미",
+      "published": "2026-11-28T12:13:30+00:00",
+      "summary": "한국수력원자력, 체코 두코바니 원전 건설 준비 본격화…현지 협력 강화 웹이코노미",
+      "category": "nuclear"
+    },
+    {
+      "title": "한국수력원자력, 체코 두코바니 원전사업 협력",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1neng1Zzl3ZjJaZmVhRDdVMnp0MVFjaFV1VWtJczVNNk52eDYza2hDeUR4UkVvenBSY1A0dEI2RnkwYkoyRWJMZEo2a0UtLURmLUdlU3B1eVlJTUIzaG1kd3pObjBrWTAzcjhRVEtRd1NoVTlo?oc=5",
+      "source": "글로벌뉴스통신GNA",
+      "published": "2026-11-28T08:22:41+00:00",
+      "summary": "한국수력원자력, 체코 두코바니 원전사업 협력 글로벌뉴스통신GNA",
+      "category": "nuclear"
+    },
+    {
+      "title": "체코·스웨덴, 원전 공급망 협력 확대…삼성물산·현대건설 등 유럽 수주 청신호",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDeXh0dkx6bHdoX3hTR21mMHFOOXpzWTRaMFZobDJRS0F5WmRwNTRIS2JrSENJY2xOY3ZuMW5FMUY2elBJeVlXTU5CUlRWbW9pOEtXaUd1WGNuOUE0d3ZhbzRuWQ?oc=5",
+      "source": "더구루",
+      "published": "2026-11-26T23:19:46+00:00",
+      "summary": "체코·스웨덴, 원전 공급망 협력 확대…삼성물산·현대건설 등 유럽 수주 청신호 더구루",
+      "category": "nuclear"
+    },
+    {
+      "title": "대우·두산 결별한 한수원, 26조 체코 원전 새 한국 시공사 7월 선정",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNR0VpM2N5ZzFGMTZzOWFXOGllUXNBVGNjUTU0R0Y5ZnFJZVdXUkt1NTFxSHZKc3JQMHgtcm5YUV9mcWUweVFJRU5ld1NRcFpNLThPZHBEa3RFZnJIUW1hTU5tSTZyWjNFMzZNLUJLblc2Tlo4Ull2RGJ1Q3VIcDhDTGxYMzZnd0l5?oc=5",
+      "source": "글로벌이코노믹",
+      "published": "2026-11-27T23:13:47+00:00",
+      "summary": "대우·두산 결별한 한수원, 26조 체코 원전 새 한국 시공사 7월 선정 글로벌이코노믹",
+      "category": "nuclear"
+    },
+    {
+      "title": "원전해체 전문인력 30명 양성…실무 역량 강화",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4zejZENmVacFViZWljZHZremE0ZTVuUzFvWGtIRXdIY29DQXlfTlk3aTR2R3JLQ1pWUGVHM2tGOHlmRlNEQlhPaXM2Z1llNm9IUjdLUnIxZXpndTlfWk82NVJzQW4?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-27T05:56:13+00:00",
+      "summary": "원전해체 전문인력 30명 양성…실무 역량 강화 에너지안전신문",
+      "category": "nuclear"
+    },
+    {
+      "title": "시공협력 공식 종료…정부, 체코 원전사업 이행 점검 고삐",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5VTk9FQk5NVU1WOGFuY2VOb3ktWl9yN1VSRVVueFJCbkRBQzBOV191VG1DSEtXZDZtcF9SdlJyTVVWX1BHVHBFUXc0UmdnMzhTeWNhenhPbEJYMmVzZEtlaXZVNHZiUQ?oc=5",
+      "source": "인사이트N파워",
+      "published": "2026-11-26T23:01:48+00:00",
+      "summary": "시공협력 공식 종료…정부, 체코 원전사업 이행 점검 고삐 인사이트N파워",
+      "category": "nuclear"
+    },
+    {
+      "title": "청사포해상풍력발전 5년 만 재추진에 주민 반발 확산",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA4WnFxRjhVMDRCMVdueHkxWUpfc2xfRFdFWllQd1p6NGtPMXR4akFyQ3AxZ2RjYWJjZHZqY3lqcmRGXzZaMzRFYVJxOHBlMnFUQkNia2tiWmNCNnpwU3Ffc1FsRWZnd1R3cVZNUnNkaGlBd9IBdkFVX3lxTE9uTDBaYi1mLUFXalVwekdveDhlVEpQQWhwTnNYZGJpTDlhaVF0MUNUbnJxOW83cEJyNXhKNDdwaXRuWExLZ0FpZEE1VHRHTUt3ZHNGSVI3aUNwNzMxaGNlUEQwODJ0NUM2cG1fR0Z4U0lKM0c5YkE?oc=5",
+      "source": "LG헬로비전",
+      "published": "2026-11-27T07:14:14+00:00",
+      "summary": "청사포해상풍력발전 5년 만 재추진에 주민 반발 확산 LG헬로비전",
+      "category": "renew"
+    },
+    {
+      "title": "국립목포대학교, '여수 광평·영광 낙월 사업 연계'... 해상풍력 실무 인재 육성",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1vNjE4UlV5STZvV0RwTXo1Z3JwYklhX01IMG9KWUlIcExOWnNkenlKYzBsVHhtOFFqM0EzSlBtZ090MlpQM2FFQXNKMEdVUzRTem5sMXczYjlNVHJFVktVa0RNUHNDZDZObjZBakZ6NTnSAXRBVV95cUxQS19vY2VpeW5ibFptYS14SW1QVHBGWFdsTTVPcEczUWo5QTVCOXl6djZwSWJmYjBKbVNybkFxWGhlSWdCRkttWnBqaVV4dUIzUzA2VGVJSmhTZGFjcmM4OTBhdDlXS0RtWkZ2ZFhNeTBCRkpNcQ?oc=5",
+      "source": "뉴스워커",
+      "published": "2026-11-28T07:35:37+00:00",
+      "summary": "국립목포대학교, '여수 광평·영광 낙월 사업 연계'... 해상풍력 실무 인재 육성 뉴스워커",
+      "category": "renew"
+    },
+    {
+      "title": "아이에스동서, 해상풍력 석션기초 기술 상용화·국내 공급망 확대 협력",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBlRkFVYUFncFNjcFZqd2kwWUstS1JiWGFEX3BmT05Gb3ZickpHZnZDSDJOOVlUbGMtYnU1dTU3cWdCTlQ1VlFqVHBHc0RvMG52a3lCOEFEaEFpMmtWVWlXMU8yeXB1R3ZoZ09DNDE4YXpuQQ?oc=5",
+      "source": "웹이코노미",
+      "published": "2026-11-28T12:22:03+00:00",
+      "summary": "아이에스동서, 해상풍력 석션기초 기술 상용화·국내 공급망 확대 협력 웹이코노미",
+      "category": "renew"
+    },
+    {
+      "title": "목포해수청, 해상풍력 확대 대비 사설항로표지 안전관리 강화",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPUGNYRXRMX1RJRzJsVm1BY1JuRjl5bXpvQ2tPYk4xY0VvVTBKRnhJZG1oa19PR2ZhTUF2RFNSLThsQmVEdEw3X0dnc3YweHV0VHlQclZrUl8tUUhLYWdfZ1RqcjJib1RmMDFv?oc=5",
+      "source": "해사신문",
+      "published": "2026-11-27T13:22:10+00:00",
+      "summary": "목포해수청, 해상풍력 확대 대비 사설항로표지 안전관리 강화 해사신문",
+      "category": "renew"
+    },
+    {
+      "title": "현대스틸산업, 신안에 1100억 투자…해상풍력 설치선·항만 병목 해소할까",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9XUDNWX094STJPOHBxNl9fTGlSdG1kcnBLRF9TWmJnYnhwcVhqUUkwOUJ3YUlqUXFSSlJtQVVpc29wQVhfZ3plWnRyRlJJaC1MOWdvWER3cnlRRW1xTWtnMFpYTndjOGFQ?oc=5",
+      "source": "녹색경제신문",
+      "published": "2026-11-27T11:50:10+00:00",
+      "summary": "현대스틸산업, 신안에 1100억 투자…해상풍력 설치선·항만 병목 해소할까 녹색경제신문",
+      "category": "renew"
+    },
+    {
+      "title": "신안군, 현대스틸산업과 ‘지도 해상풍력 배후부지 조성사업’ 투자협약 체결",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE83T0I2NjlSTGpaNHZwbWl2aGVfNDhNQ0w5Rl9EaUJvSnNQZkxnXzNLTUp1a0lyM0hCUUZVWkxMN25JMVZLbV9DLVJKYy1jaUxYZGNNSzBLbw?oc=5",
+      "source": "대한뉴스통신",
+      "published": "2026-11-27T14:01:00+00:00",
+      "summary": "신안군, 현대스틸산업과 ‘지도 해상풍력 배후부지 조성사업’ 투자협약 체결 대한뉴스통신",
+      "category": "renew"
+    },
+    {
+      "title": "상용화 문턱 선 ‘부유식 해상풍력’… 글로벌 진통 속 한국이 풀어야 할 숙제",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hSXRXZTczYzNScTdvby16bDJSUklUb0xod09aOEZudThjMDc0Ukd6SDhNYTdkU2JJdFFEakxIUnVHMUFDaFY4RkZxZ0hRdVVlNjZWYjROd29BZGNRQnpUWXVsWkRNWlBQVFZIUG8xY21Vakk?oc=5",
+      "source": "ESG비즈니스리뷰",
+      "published": "2026-11-27T12:10:53+00:00",
+      "summary": "상용화 문턱 선 ‘부유식 해상풍력’… 글로벌 진통 속 한국이 풀어야 할 숙제 ESG비즈니스리뷰",
+      "category": "renew"
+    },
+    {
+      "title": "추자해상풍력 장관 발언 후폭풍… \"제주도-정부 엇박자\"",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5yeXkzWkFZa2JVSmpSTXhleDZ0b3lHUU9UZjRFQy1LdUdkRkQ1ZGtZVlZJOHFQdG5BbEdYRGhIR1JuUEtaekFNVGV3NG9IdW5UMkVINlM3b09JV1Y1eGswaG5nNWM3dw?oc=5",
+      "source": "한라일보",
+      "published": "2026-11-27T03:30:19+00:00",
+      "summary": "추자해상풍력 장관 발언 후폭풍… \"제주도-정부 엇박자\" 한라일보",
+      "category": "renew"
+    },
+    {
+      "title": "평창군, 150MW 규모 태양광 발전사업 추진",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuVVRNVTNGSVpBNzduZEVvLVZiRXhSdm5TSTdWRGhSY044WXplcmVMQm9jdGxZSzVtcjdWRXhaRWJBdmtHc0IxY0ZEaG1JbUVSV0xmMGJIZGdXZkk?oc=5",
+      "source": "KBS 뉴스",
+      "published": "2026-11-26T22:55:00+00:00",
+      "summary": "평창군, 150MW 규모 태양광 발전사업 추진 KBS 뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "해상풍력 설계부터 유지보수까지…국립목포대, 산업 맞춤형 인재 키운다",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1SeUFlWHo3SERCa2xpMHFLdm5scVFZMnVaQ2o2Nklud24zQ2lhZ2VzdF9qaUkzdXJUbENQNUZkOUdTWTYzTV9kc0lRa0NFaTlDQXVXOVRHYU9wZ3JZVUFPN0lqS2Y?oc=5",
+      "source": "베타뉴스",
+      "published": "2026-11-28T03:59:18+00:00",
+      "summary": "해상풍력 설계부터 유지보수까지…국립목포대, 산업 맞춤형 인재 키운다 베타뉴스",
+      "category": "renew"
+    },
+    {
+      "title": "전남광주특별시, 현대스틸산업과 1,100억 규모 해상풍력 투자협약",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Ldi1qcVZ0UldrQW1uOUo3dGtzald4NDlzWlRLd0pKRUI5blRDTDRqTzJMV0VZVE1MZUR4NUJNeDlTQXJTSl9ia2hpWTRuWFdPZTVxUGZqam1keHZMZnJmWGc3RmkzV3ZaMS01STdn?oc=5",
+      "source": "뉴스후플러스",
+      "published": "2026-11-27T05:53:00+00:00",
+      "summary": "전남광주특별시, 현대스틸산업과 1,100억 규모 해상풍력 투자협약 뉴스후플러스",
+      "category": "renew"
+    },
+    {
+      "title": "해상풍력 집적화단지 ‘군 작전성’ 해소 총력… 해군 제3함대 찾아 협조 요청",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1JTmdHUllub19mRzJEWjduVjJRX3VacHNmOVVkZ05PQjJrcF8tNVRjMmhGVF9fd25jSE5Cb05VcVhJODBkLVhoLVRjYkk4OGE1dlA4d1ZqUGh2Q2lNU2owQzdPYThZbkpXamRtSVdwQQ?oc=5",
+      "source": "더 타임즈 진도",
+      "published": "2026-11-27T14:35:50+00:00",
+      "summary": "해상풍력 집적화단지 ‘군 작전성’ 해소 총력… 해군 제3함대 찾아 협조 요청 더 타임즈 진도",
+      "category": "renew"
+    },
+    {
+      "title": "대덕구 용호동 태양광 발전 수익, 대청호 수질보전 재원으로 재탄생",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9CTjRjQ25qRG9vX1haa1VBaFR2QmI0RWd4U3MzNGN2WEFHUzhOUFVCV3gydXlIMEJpdmV2cUZlcFB4MGtZSlhXbnJtV2MybG0xeUJabVlhU2ZYSzZFTFh1TGJXVk8?oc=5",
+      "source": "중도일보",
+      "published": "2026-11-27T08:15:41+00:00",
+      "summary": "대덕구 용호동 태양광 발전 수익, 대청호 수질보전 재원으로 재탄생 중도일보",
+      "category": "renew"
+    },
+    {
+      "title": "신안 해상풍력 1,100억 투자협약…율촌공장 제작 물량은 얼마나 늘까",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5xcDBQd1VVeEd2clU1VXhiZGlhajJZZlRaRWxha0hEVkY1TGpfbWIybTY5ekJMZFczU3AxbFcwWDBzRk1CQlFKbFZCb1hoeGw4YjNBUG5TRFR3Wm05R01IbS1qaXpodzRQMnpUVS1n?oc=5",
+      "source": "뉴스후플러스",
+      "published": "2026-11-27T01:46:00+00:00",
+      "summary": "신안 해상풍력 1,100억 투자협약…율촌공장 제작 물량은 얼마나 늘까 뉴스후플러스",
+      "category": "renew"
+    },
+    {
+      "title": "데이터센터 증설에 냉각·ESS까지 들썩… GST·삼성SDI도 수혜권",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9vVWFQMGNicHZ2cVNTV055SGpfbXZvV0ZOY1BsX2xxYm1lYnhTWFg3VzhvWWVNOEg5bHhiTDF2N1R3clZqaGtmblV4Z08zNlhrRUVhMDM3bjgyal91TUd3a2hVTC1lTTZ3Ry0zZU9xbGloTHFZTl9v0gF3QVVfeXFMT29VYVAwY2JwdnZxU1NXTnlIal9tdm9XRk5jUGxfbHFibWVieFNYWDdXOG9ZZU04SDlseGJMMXY3VHdyVmpoa2ZuVXhnTzM2WGtFRWEwMzduODJqX3VNR3draFVMLWVNNndHLTNlT3FsaWhMcVlOX28?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-11-28T06:13:45+00:00",
+      "summary": "데이터센터 증설에 냉각·ESS까지 들썩… GST·삼성SDI도 수혜권 핀포인트뉴스",
+      "category": "datacenter"
+    },
+    {
+      "title": "“사망 앞당긴 데이터센터 대기오염…거리 예외 없이 한해 650명 추산”",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oaXdZOWVHNWNFd01sdWlZZzVGcTdmSDhfLUcydmtobXVvdTFSQ1hKOGMyQXJvTTA0WVFxMS1OU1VYVkd4MGQ1Q2RndjJkdDBZWWJMY1BjWWVNbl9wUWpra0hTeGE1OWVXUTRPT2tIMmtrQQ?oc=5",
+      "source": "한겨레",
+      "published": "2026-11-27T07:54:00+00:00",
+      "summary": "“사망 앞당긴 데이터센터 대기오염…거리 예외 없이 한해 650명 추산” 한겨레",
+      "category": "datacenter"
+    },
+    {
+      "title": "AI 데이터센터 짓자마자 동났다…공급 66% 늘어도 수요 못 따라가",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ZSkd5MEhxQlhoY1lUWXZOWThmS245SncwMjJvTjRhM0JkUXo3cGNkeW1xRFNGNFk3SlJsWGtMUUJUTDJhbWkycXU4OEtjeGRyUjNvVmZ0VmJwRFZKU3lCczByMnJiM3NGRGx4Q01lT2ppX3c?oc=5",
+      "source": "디지털투데이",
+      "published": "2026-11-27T01:04:58+00:00",
+      "summary": "AI 데이터센터 짓자마자 동났다…공급 66% 늘어도 수요 못 따라가 디지털투데이",
+      "category": "datacenter"
+    },
+    {
+      "title": "콘스텔레이션, 4.4GW 가스발전 50억 달러에 매각 완료",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5SU2djbkd4V0Q1Y05SaV80ZUxxYTl4djhUMk1XNHJhZmEtb2pHZ25fRlJkb09Vdl9rS1RJTFRRTW1RLVMxLVExM3gtcGl3Ymkwc0FDdTAyaW16RlhhYWdtYmRYZXc?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-28T00:23:49+00:00",
+      "summary": "콘스텔레이션, 4.4GW 가스발전 50억 달러에 매각 완료 에너지안전신문",
+      "category": "datacenter"
+    },
+    {
+      "title": "美 발전소 건설러시…K전력기업, 220조원 '황금시장' 열린다",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1POGZ3dlJZVEdHQ1NFTjRGblMtS3NpWnk5WlhYUnFtUkNIUFVqRVFPeGRWSHRqZGt3Qi1TOTU3dXlNNUw1MkNTSnBWeExhVUxhLUJnWFItV1dtbzQ0SmU3d3h0TUF3NlJSN0p6LQ?oc=5",
+      "source": "재외동포신문",
+      "published": "2026-11-27T13:55:11+00:00",
+      "summary": "美 발전소 건설러시…K전력기업, 220조원 '황금시장' 열린다 재외동포신문",
+      "category": "datacenter"
+    },
+    {
+      "title": "다시 불거진 메모리 고점론…수요는 견조, 인프라가 발목",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Ua2VSd0EtMlMzM0R4M1B6WXpqTUJuQ3cxUDdfaHg2LXh2NFdtY2xrdzJxekcxSmp0aHZYWlpOREVreVg1dDB2X3JJX2hTTk9yYU5YU0Jza2Rrc0V2?oc=5",
+      "source": "뉴스핌",
+      "published": "2026-11-27T03:30:00+00:00",
+      "summary": "다시 불거진 메모리 고점론…수요는 견조, 인프라가 발목 뉴스핌",
+      "category": "datacenter"
+    },
+    {
+      "title": "AI 시대 재생에너지 확대, 전력망 보강·ESS 활용 병행해야",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wN0MtMlRxV3J5c0VJT3FGci1sZXhIUTNfTFZvR3YtcEl5RTVWeW91eGhOSFBXVWVEa0F1QjNOZ2djRmx6NXl3WnVMbWVKYU9YenlOV0ozbGJnNGlZLWNBSTZWVmRoY1RtU0xPNHRR0gFwQVVfeXFMTThsU2kxaEZmcHRNeXBHOG1NdVFIVWlpN0hXSDYwc2pxVFB4d2hsNnBFN3RDRE91YzB0LVhTYmI2WVpTV2h0cm9sdTRtN2VwRk02UktDSVdSQ1NaQXRJN29US2lWdWduSXRPNGdyVnY0Vg?oc=5",
+      "source": "에너지플랫폼뉴스",
+      "published": "2026-11-27T01:22:40+00:00",
+      "summary": "AI 시대 재생에너지 확대, 전력망 보강·ESS 활용 병행해야 에너지플랫폼뉴스",
+      "category": "datacenter"
+    },
+    {
+      "title": "EU, 토리존 등 전략기술 7개사 1억1300만 유로 투자",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBsLXdSenp6bWZ4NEpSTTRWdmk3MF9MSnEteDR2LWYzTDZoYXJYWFF4aElmTUFvbXdXbWRrRzFGTmVSaWxxTUNTYm02ZThNcktvZzBieW9oX0hBcWdmdGtYWngxVFE?oc=5",
+      "source": "에너지안전신문",
+      "published": "2026-11-28T02:33:25+00:00",
+      "summary": "EU, 토리존 등 전략기술 7개사 1억1300만 유로 투자 에너지안전신문",
+      "category": "datacenter"
+    },
+    {
+      "title": "해성디에스 | DDR5 기판 판가 인상 재개, 2027년 수익성 개선의 핵심",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONGVnUk9RbGQ4eU5pTlZjN2ZEWE9PbTI0anBkQjc3YVdIWXlOSXhReVJ6ckNUVDMxMEFjM1VYT0s0MExnSThhZDc3a3VuZFU1U0lNQk4yM1R1T2FMQWxLR3B2YlRWLUtEMVZKRVBGdVRXMGdSRW5tNEl6QmZiOGRicUR2dFhfUEM4?oc=5",
+      "source": "네이버 프리미엄콘텐츠",
+      "published": "2026-11-27T06:17:00+00:00",
+      "summary": "해성디에스 | DDR5 기판 판가 인상 재개, 2027년 수익성 개선의 핵심 네이버 프리미엄콘텐츠",
+      "category": "datacenter"
+    },
+    {
+      "title": "내년 건설경기 나지막한 기지개?...반도체·AI 인프라가 견인",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE80SjJXV01RbmlseW0xSHMwM1JZRnV0ZUdtTXNBMVF6MVlQSHJaMkNPRlN6ck5EM2lDR2F1VWpYUWhLVnZEYVZrS1VXUlloaUh6YXMxdmw3VW42d1pkbTZ3ZFR3Y051R2pGblZOT3BNSWJ3djJi0gF0QVVfeXFMTzRKMldXTVFuaWx5bTFIczAzUllGdXRlR21Nc0ExUXoxWVBIcloyQ09GU3pyTkQzaUNHYXVValhRaEtWdkRhVmtLVVdSWWhpSHphczF2bDdVbjZ3WmRtNndkVHdjTnVHakZuVk5PcE1JYnd2MmI?oc=5",
+      "source": "스틸데일리",
+      "published": "2026-11-26T20:38:11+00:00",
+      "summary": "내년 건설경기 나지막한 기지개?...반도체·AI 인프라가 견인 스틸데일리",
+      "category": "datacenter"
+    },
+    {
+      "title": "건실협 신임 회장에 김철 계룡건설 차장",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE12SkJZQ1otSnB6Z3NRQ2dHUVZ0X1pUWkU3UmoydU9ZTVFhcW5JNHRxaUNoSzhfcXRiZDduREQtbzhyYkhjbnNLSHRhTUZTbi1nNUZkd3RrRWYwQkFEemVNOHdkQ3ptMGhmRi01ctIBcEFVX3lxTE1VNk1XcjJKVGNoYWxWQlQwNllmOUFoYWlhei1KM0phdU13eEQtbHZpNGxDdE1Rd2dxVW5ROEZqV0s5b19qX2xEb29WTWZfTWRhSVBiSngzNE42eGhMb2RuOFVmUmNsWDBxODNDS3NkcUw?oc=5",
+      "source": "전기신문",
+      "published": "2026-11-27T09:18:52+00:00",
+      "summary": "건실협 신임 회장에 김철 계룡건설 차장 전기신문",
+      "category": "datacenter"
+    },
+    {
+      "title": "[윤태양의 강구조 인사이트] 철강의 다음 시장은 톤이 아니라 메가와트로 잰다",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5GUWFvVXVrUHlQNTdxMml5MV9FeGdaSEtZZXB3M2JmbkdocldmZlVIWWQ2SENMWmdhRTVrTW5NWDJVVWhCbzJ5a0wtR3V1N3plbUgyMnJQbVUzdkpPendDdGdnbktMRFRVQXpSYw?oc=5",
+      "source": "페로타임즈",
+      "published": "2026-11-26T18:00:00+00:00",
+      "summary": "[윤태양의 강구조 인사이트] 철강의 다음 시장은 톤이 아니라 메가와트로 잰다 페로타임즈",
+      "category": "datacenter"
+    },
+    {
+      "title": "[월드 프리즘] ‘AI’ 지우고 ‘초지능’ 꺼낸 미국…미·중 패권 경쟁, 모델 넘어 인프라·전력전으로",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkdkttWWw0Vkx0T1VYaThLQWtMNjFzYjJQNUFNYmNISy1rMmxWYVlGV1l4MUdaMmFwNHJXbG1sN09HZGJRWVlGMWNMZ2hUamljeFVHNUFMWDNOZ3BMVkpwYlFiN2tnOElSUDRDcA?oc=5",
+      "source": "뉴시안",
+      "published": "2026-11-26T21:45:58+00:00",
+      "summary": "[월드 프리즘] ‘AI’ 지우고 ‘초지능’ 꺼낸 미국…미·중 패권 경쟁, 모델 넘어 인프라·전력전으로 뉴시안",
+      "category": "datacenter"
+    },
+    {
+      "title": "인공지능의 확산으로 미국의 전력 부족 현상이 심화되고 있다.",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5fc1k5ZXB6emxteDROY2FDNHdpczUtSjJXT2o2V3FuY1g1bzR1MkxyYzE5SmdEeXlqcngzcW1xT2c5VjlfWkR5M0RpckVKU0QwWWNxVC1zRURWRHJLV0lZTjN6SHh0cm5VOGdOQkRJTTJ5TE5pdTdDTlNoYw?oc=5",
+      "source": "Vietnam.vn",
+      "published": "2026-11-27T02:14:36+00:00",
+      "summary": "인공지능의 확산으로 미국의 전력 부족 현상이 심화되고 있다. Vietnam.vn",
+      "category": "datacenter"
+    },
+    {
+      "title": "삼성SDS, 53억원 규모 자사주 소각 결정",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE82V2xqVEtUekdVWEpfX3hFN3AyZUozUlNKM055WTFESWV6WjZROGpZOWZCN3NSTWVtTzQxLUlaWlhLTXhtSzBMaS1xTXRjaTA4ZHVJ0gFYQVVfeXFMTnB1NEE4X1pnNTZ1LVh1YzlrckF2cHRxMFM2aW5LT0ZLS2gyb2oyT1BMTkVxMkZuUnNMWmU3Y2htSldudE1TTXZaWjRRanBHYWJqZDlWTFlXRg?oc=5",
+      "source": "SBS Biz",
+      "published": "2026-11-27T05:46:00+00:00",
+      "summary": "삼성SDS, 53억원 규모 자사주 소각 결정 SBS Biz",
+      "category": "mega"
+    },
+    {
+      "title": "농특위, 수산분야 전기요금 개선 속도낸다",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9oUUhyZVN0WmkxVWVyZlhHbUNUTW5oN2hzbVN6cWRYR0FnSTlnMDA3RGRYVDNick02QW9SX1JCcGZCN2VpOUM1Yy1xbzRWQl90MFpQcW1kaTAzbmp0MGJtNU5EV3luYm42eDhyYw?oc=5",
+      "source": "한국농어민신문",
+      "published": "2026-11-27T09:11:52+00:00",
+      "summary": "농특위, 수산분야 전기요금 개선 속도낸다 한국농어민신문",
+      "category": "policy"
+    },
+    {
+      "title": "한전, 개인정보 유출 피해 예방 총력…제주선 전기요금 50% 할인",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBFR21xT1Q1YWtPQV9XcmhUZ0w4TktNWWVsaThQQ2I0T0dxeUtpWVozWWpyYzg5QVlrbkplUHA2c2lXMThsd3FJaVNyZEVLOTFRWEI3NlFGZ0VBclpyZGpmbXQzVQ?oc=5",
+      "source": "쿠키뉴스",
+      "published": "2026-11-27T04:15:09+00:00",
+      "summary": "한전, 개인정보 유출 피해 예방 총력…제주선 전기요금 50% 할인 쿠키뉴스",
+      "category": "policy"
+    },
+    {
+      "title": "인천 경제계, 전기요금 역차별 해소·철강산업 위기 대응 등 5대 현안 정치권에 건의",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ZbkNjWFR1RjBMOFM4Q0IyMVpoXzVGZVpxUDNFY1NROFJCQ0xkYllzVTlvQ2hVWUg2U0lWYjRFOGlOV1dmS3g3TW53NVpXOXN0WEs5aURYclNBSWxnaExz?oc=5",
+      "source": "자치의정브리핑",
+      "published": "2026-11-27T08:04:03+00:00",
+      "summary": "인천 경제계, 전기요금 역차별 해소·철강산업 위기 대응 등 5대 현안 정치권에 건의 자치의정브리핑",
+      "category": "policy"
+    },
+    {
+      "title": "\"신청해두면 매달 자동으로 쌓이는 전기요금 캐시백의 조건\"",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pZkhvaXE5djB2R2J5dF92TGUtNy12M0s3TkJCN1J0TG14SEJDMDBfbDBPNmF3aXhfa1V2RDAxTWFuUHhzWEVsNFFVRk5YaVV1TGNKQ2VJbWdKcW5YdjRqd2hUY2VZWEY1eWlTeU1B?oc=5",
+      "source": "국제뉴스",
+      "published": "2026-11-28T05:02:42+00:00",
+      "summary": "\"신청해두면 매달 자동으로 쌓이는 전기요금 캐시백의 조건\" 국제뉴스",
+      "category": "policy"
+    },
+    {
+      "title": "‘탐라는 전기예보’ 12월 시행… 제주 낮 전기요금 50% 할인 대상⁠·조건⁠·신청 방법",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBGcTlBREE3NzlwVm1EMG1ibFZWajk0VG9LSml5OXdpQWt5ZU0yYVMyNFozcENYazdZaFlsU2RxZ2otMU5pTWhfaA?oc=5",
+      "source": "코리안투데이",
+      "published": "2026-11-27T08:10:00+00:00",
+      "summary": "‘탐라는 전기예보’ 12월 시행… 제주 낮 전기요금 50% 할인 대상⁠·조건⁠·신청 방법 코리안투데이",
+      "category": "policy"
+    },
+    {
+      "title": "전기 요금 메커니즘 혁신, 녹색 에너지 개발의 길을 열다",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdVFPcElSdlFaeklLWWtDanoycWRmQXNkMldLQ05EN1V3UGVWY2Z4Z1g3R2xwbW9iOUF3WGJqeEROcHhzdmZSVGxNX0JXQVpJaDAwc0Etd0tZRENyVElhUURMTHdINF8tTnE2clVocHFxai00RjU4WnNxOVVyMEprYTI2WmRQUUdOUEdvVUhEeDBaTzRKa2EwNG5JTmUwSWRPTGlSUS1TWQ?oc=5",
+      "source": "Laodong.vn",
+      "published": "2026-11-28T04:00:00+00:00",
+      "summary": "전기 요금 메커니즘 혁신, 녹색 에너지 개발의 길을 열다 Laodong.vn",
+      "category": "policy"
+    },
+    {
+      "title": "[산업연구원] 이재윤실장 “철강 본격 회복 2028년 이후로 지연”",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4ySGVyOHF4aDlvRmt2QVpCd0VkSFdJb2lkUlctTFZvTFVzZTQwcFJyV3VwN2VTVlpCUmdsbmZndi1iNHdCbUpKaTNMYXFQcnEtNmRwNG1VTzhJTzJKa1g0QnkybWFoZlE5alE?oc=5",
+      "source": "철강금속신문",
+      "published": "2026-11-27T04:52:00+00:00",
+      "summary": "[산업연구원] 이재윤실장 “철강 본격 회복 2028년 이후로 지연” 철강금속신문",
+      "category": "policy"
+    },
+    {
+      "title": "재생에너지 넘칠 때 전기 쓰면 50% 할인…한전 제주서 시행",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJTURvQTRSdUtwU3M3YXNXNmFVQUd1YkdSMUxOempUb040UTd5ZXo0dzdiQUQtY1ZjanpLUWJNa2hyV3lZMTRaNkg1YzJtbi1zUmlISWJNLUpiZ3lmSFYzbjJMQTlDTFc0Z2w5SQ?oc=5",
+      "source": "에너지타임즈",
+      "published": "2026-11-27T00:37:00+00:00",
+      "summary": "재생에너지 넘칠 때 전기 쓰면 50% 할인…한전 제주서 시행 에너지타임즈",
+      "category": "policy"
+    },
+    {
+      "title": "홈플러스 영업 재개 106일 만에 또 전면 휴업, 새 인수자 나섰지만…",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE90V2NDMmttV29Hb1p2QVJyZU1FUnFjSEVaNEo3MnFCVjBSMDJJS2U3ZkVQTm5UV0JQekNWU3BuVFd5cFFYNkdNTVg3UGtGOHNPdkxNalM4MHY1bFJfRDg5eXdkcTR0aVhybV9JWEUxZVNOYjU1NHlJ?oc=5",
+      "source": "비즈한국",
+      "published": "2026-11-27T04:49:59+00:00",
+      "summary": "홈플러스 영업 재개 106일 만에 또 전면 휴업, 새 인수자 나섰지만… 비즈한국",
+      "category": "policy"
+    },
+    {
+      "title": "Monero는 CPU 친화적인 RandomX를 사용하여 ASIC 중앙화에 저항합니다",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZHZTSEFuaXZUSXRWVG9wdExuRlRKcmtoNUFneVEwOUw2UUhVb1AwWUdySHl6UWo2eXhNakdVcTFBN0RMQkthQVNMc0gxa3RGMVBWaTJZSTB1S2hZYUliUEhpc0paZVNud09weVJadE93bVVFVmEydkd2bjR5a3pNNlBB?oc=5",
+      "source": "OneBullEx",
+      "published": "2026-11-26T19:37:00+00:00",
+      "summary": "Monero는 CPU 친화적인 RandomX를 사용하여 ASIC 중앙화에 저항합니다 OneBullEx",
+      "category": "policy"
+    },
+    {
+      "title": "전기세 적게 나오는 히터는? PTC·컨벡션·온풍기 전기요금 비교하세요 > 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5PaUM0b2pVMVZuMUI2VmNiTGF6S2lOOUJ5dzhNbnVMUjI5Tm1KdmlKaXdjRHYtREQ5amxTRm9DYV9OMWc3NldDTVExNGQ4ZENHMWxvRGRNby1LWGlweE0zZGxncUc1ZHZDNjRYYWgzVU1iamVMUjY1Y0p2cng?oc=5",
+      "source": "진해신문",
+      "published": "2026-11-27T06:29:00+00:00",
+      "summary": "전기세 적게 나오는 히터는? PTC·컨벡션·온풍기 전기요금 비교하세요 > 뉴스 진해신문",
+      "category": "policy"
+    },
+    {
+      "title": "전기히터 전기요금 500W·800W·2000W, 하루 8시간 사용 비용 확인하세요 > 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1ETzJYODdsUU1rVXB5cG5PbmQ1U2VxWjV4NUI3ZjB1SXhYLVdJUEhteUhKTEFDOENDTW13SEs4ZjdmVXNLZTlLdGpZM0t4VE5fci1TOVF2UFJnd2czNFJxaVZGdWNfTjRkdVlfSmJHSnpOR2N4c3lkOUVhZU8?oc=5",
+      "source": "진해신문",
+      "published": "2026-11-27T06:22:00+00:00",
+      "summary": "전기히터 전기요금 500W·800W·2000W, 하루 8시간 사용 비용 확인하세요 > 뉴스 진해신문",
+      "category": "policy"
+    },
+    {
+      "title": "한전, 상생기업대상 대통령 표창 영예…K-전력기기 상생협력 공로",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1EMjFqcnVnVDhjMldGUy12OEY5S2NldmtnZ0tCbUx1RkowenJRV1ZFN3lPb0JfVU5kekw2TXNxZnNRYTE4aEZyT2NyVHRDWFBsbWk4anJUN3lYaThmbW52aXhaQ011bDByWjF2bmVXZEXSAXBBVV95cUxNRDIxanJ1Z1Q4YzJXRlMtdjhGOUtjZXZrZ2dLQm1MdUZKMHpyUVdWRTd5T29CX1VOZHpMNk1zcWZzUWExOGhGck9jclR0Q1hQbG1pOGpyVDd5WGk4Zm1udml4WkNNdWwwcloxdm5lV2RF?oc=5",
+      "source": "에너지플랫폼뉴스",
+      "published": "2026-11-27T03:16:07+00:00",
+      "summary": "한전, 상생기업대상 대통령 표창 영예…K-전력기기 상생협력 공로 에너지플랫폼뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "신유열 ‘바이오’ 구본규 ‘전력 인프라’…",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5yaGFLWUFOZThicFhVRDdHRUd0bDVhZkp0aFJ4TFpIX1VnRlpNaWJrX3JiMks5dW9aSE9yc1FYcDRzY3VBQmRsV0h1NkNidWhCYXY5bA?oc=5",
+      "source": "매일경제",
+      "published": "2026-11-27T05:02:39+00:00",
+      "summary": "신유열 ‘바이오’ 구본규 ‘전력 인프라’… 매일경제",
+      "category": "industry"
+    },
+    {
+      "title": "한국전력, '2026년 올해의 상생기업대상' 대통령표창 수상 - 머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBsNVpQM3QwYXJfdHhqZFZxcDJyUlBBQ1NKY0xjczRnSzBUak9ObHljMEhMeWtUb25sVTM5eGJERkxzLUcxTEp2eVBGX05aY1FJaTUtVUY5a3JvcTJ1Yl9IYkhibG1JRzJleUR2QnNiMNIBb0FVX3lxTFBsNVpQM3QwYXJfdHhqZFZxcDJyUlBBQ1NKY0xjczRnSzBUak9ObHljMEhMeWtUb25sVTM5eGJERkxzLUcxTEp2eVBGX05aY1FJaTUtVUY5a3JvcTJ1Yl9IYkhibG1JRzJleUR2QnNiMA?oc=5",
+      "source": "머니투데이",
+      "published": "2026-11-27T04:09:43+00:00",
+      "summary": "한국전력, '2026년 올해의 상생기업대상' 대통령표창 수상 - 머니투데이 머니투데이",
+      "category": "industry"
+    },
+    {
+      "title": "신한투자증권 \"미국 AI주 살아났다\"…국내 반도체·전력기기주 반등 기대 커지나",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1pNk1GUDZqa0pzNHFmeUFwX2hsMy1ieVhmVENQaU5MT21vdnEtY1JYcDRxeTk5dTBlRExFc2FkWll0MXVqNC03aGM5NDFkXzZmTmw3SldRTklVcmhiSEloZTluc3NRdDVYclZIeFN3dzI3V0k?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-11-28T07:29:32+00:00",
+      "summary": "신한투자증권 \"미국 AI주 살아났다\"…국내 반도체·전력기기주 반등 기대 커지나 핀포인트뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "AI 데이터센터가 전력株 깨웠다…산일전기·피앤씨테크 '찌릿'",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8ySS1LNmtZN1FBMXNqakhzWkY1NW0wZW5vZzZubFJwLUlUd1oyUERwbVRxeGhtYWkwNWQ3MmxSUFVlWm44UGp6VnZqczBhZjlTRTZTaXpIeC1yeUZ3TkZtZEU2QzFTcUpBOUtIN1E3NTc3XzZUQmQw0gF3QVVfeXFMTzJJLUs2a1k3UUExc2pqSHNaRjU1bTBlbm9nNm5sUnAtSVR3WjJQRHBtVHF4aG1haTA1ZDcybFJQVWVabjhQanpWdmpzMGFmOVNFNlNpekh4LXJ5RndORm1kRTZDMVNxSkE5S0g3UTc1NzdfNlRCZDA?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-11-27T06:31:48+00:00",
+      "summary": "AI 데이터센터가 전력株 깨웠다…산일전기·피앤씨테크 '찌릿' 핀포인트뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "[주간 거래소 외국인] 두산에너빌리티·LS ELECTRIC 사고 반도체 대형주 던졌다",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBCNE8tRmFmWVpPeS1RUUw1OVpvclZIWlBEdzhOWHpCM1lRV1JubjU5alZsNXhNLWVlZTlaM2YydDllWE16ME93S2ZIdUdwaGdqMk81RDltTnV0dlZKaWxObHZ5d3p2eUdKSkhCVjlXaWdQbWZXY1hr0gF3QVVfeXFMUEI0Ty1GYWZZWk95LVFRTDU5Wm9yVkhaUER3OE5YekIzWVFXUm5uNTlqVmw1eE0tZWVlOVozZjJ0OWVYTXowT3dLZkh1R3BoZ2oyTzVEOW1OdXR2VkppbE5sdnl3enZ5R0pKSEJWOVdpZ1BtZldjWGs?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-11-27T21:24:02+00:00",
+      "summary": "[주간 거래소 외국인] 두산에너빌리티·LS ELECTRIC 사고 반도체 대형주 던졌다 핀포인트뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "신용등급 상향 21곳 기록에 SK하이닉스 웃고 에코프로 울었다",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9DZ2x3U1VEN09yd3pHc3prOWZDVWEzNTBxNDNMZUdvQ29EdXVhZU5qVnB0SUhTWkVwOVZENGpjcS1lSTBQbDdRX2JnQ3NYazNZS3F2TlVfc09qUEN4TVMxRFluUkU1QWtyc1VF?oc=5",
+      "source": "한국신용신문",
+      "published": "2026-11-27T02:23:00+00:00",
+      "summary": "신용등급 상향 21곳 기록에 SK하이닉스 웃고 에코프로 울었다 한국신용신문",
+      "category": "industry"
+    },
+    {
+      "title": "美 중간선거 끝나도 관세 압박 여전…K기업 “투자 인센티브 유지해야”",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE56RUJYY1FOQkJUaFptZkEzODB6U0lCMmJLTlkyTUtfY1hEbk9yUkFYaVNoRmhMNlZEenJ6ZzZNLUdHR2xDWnE5RW0tTnRiUDQwbU1YcjJyUzhaYnYxNUFzeVFneXdfbnVYTTZkRg?oc=5",
+      "source": "아시아투데이",
+      "published": "2026-11-27T04:47:50+00:00",
+      "summary": "美 중간선거 끝나도 관세 압박 여전…K기업 “투자 인센티브 유지해야” 아시아투데이",
+      "category": "industry"
+    },
+    {
+      "title": "활짝 웃은 LS…북미 데이터센터 특수에 ‘고공·고속’ 질주",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9mTGJZakhyd3RuTDI2X29GeHQ2MV9wMk9DbXVvT1FraUZDNlZQaU9peFNGYmdZSE82TFAtQTFKaXlpX2dMVzFMT1oyYXg5dnhGenExSG9jTklIRHlHbkx4Q2JWaFd2dlZvVko5UmU3b9IBb0FVX3lxTE9mTGJZakhyd3RuTDI2X29GeHQ2MV9wMk9DbXVvT1FraUZDNlZQaU9peFNGYmdZSE82TFAtQTFKaXlpX2dMVzFMT1oyYXg5dnhGenExSG9jTklIRHlHbkx4Q2JWaFd2dlZvVko5UmU3bw?oc=5",
+      "source": "한스경제",
+      "published": "2026-11-27T01:40:48+00:00",
+      "summary": "활짝 웃은 LS…북미 데이터센터 특수에 ‘고공·고속’ 질주 한스경제",
+      "category": "industry"
+    },
+    {
+      "title": "[코스피 지수선물 옵션] 삼성전자·SK하이닉스 상승랠리…효성중공업·레인보우로보틱스도 '껑충'",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9wWTNWaHo5aEFZbDlFTVo4WDg5bGliMXotUXNMODhvdUVfQkpDUjN2Q3hJWWIwOU1LcG9LZEZIdFg0ckV5NFp3NFpwZjFMSm42VnhWV3BLdXc3cXRyR1NNNnloRlNUa05YbUlnWDRMNHR1ZGpjRzFz0gF3QVVfeXFMT3BZM1ZoejloQVlsOUVNWjhYODlsaWIxei1Rc0w4OG91RV9CSkNSM3ZDeElZYjA5TUtwb0tkRkh0WDRyRXk0Wnc0WnBmMUxKbjZWeFZXcEt1dzdxdHJHU002eWhGU1RrTlhtSWdYNEw0dHVkamNHMXM?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-11-27T07:41:43+00:00",
+      "summary": "[코스피 지수선물 옵션] 삼성전자·SK하이닉스 상승랠리…효성중공업·레인보우로보틱스도 '껑충' 핀포인트뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "삼화전기 급등에 한솔테크닉스도 '룰루랄라'… 페라이트가 다시 주목받는 이유는?",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAtUUw4QmF0QndBemQxN040N09XaktGSkxQZm0xckxLU3hETTJ4SWxVcnZoUzhURU9rVFpydFM4YlBCbEdLb3BWQ0pRQ1BIdHlUSTNVejhzd2lvN0JsYU83X0JENGlEVlh2ckgtc3lOT0xYZDhTUGx30gF3QVVfeXFMUC1RTDhCYXRCd0F6ZDE3TjQ3T1dqS0ZKTFBmbTFyTEtTeERNMnhJbFVydmhTOFRFT2tUWnJ0UzhiUEJsR0tvcFZDSlFDUEh0eVRJM1V6OHN3aW83QmxhTzdfQkQ0aURWWHZySC1zeU5PTFhkOFNQbHc?oc=5",
+      "source": "핀포인트뉴스",
+      "published": "2026-11-27T03:40:56+00:00",
+      "summary": "삼화전기 급등에 한솔테크닉스도 '룰루랄라'… 페라이트가 다시 주목받는 이유는? 핀포인트뉴스",
+      "category": "industry"
+    },
+    {
+      "title": "김옥주 광주시의원, 충전 인프라 불균형·시민 안전대책 정조준… “건의에 그쳐선 안 돼”",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXWlMtbi1rcXJ5a3hlalpEbHFRYi1KZXVjbmM5dUQ4MENNTTBwM2lpSjljbU5DakdhUGcwendHVVdzSU5PMFRUMmhIWnNNN0JHSTMxcTBCenVCRm84WmJFeXZTcDVNdDht0gFoQVVfeXFMUFdaUy1uLWtxcnlreGVqWkRscVFiLUpldWNuYzl1RDgwQ01NMHAzaWlKOWNtTkNqR2FQZzB6d0dVV3NJTk8wVFQyaEhac003QkdJMzFxMEJ6dUJGbzhaYkV5dlNwNU10OG0?oc=5",
+      "source": "경기연합뉴스",
+      "published": "2026-11-28T09:33:59+00:00",
+      "summary": "김옥주 광주시의원, 충전 인프라 불균형·시민 안전대책 정조준… “건의에 그쳐선 안 돼” 경기연합뉴스",
+      "category": "ev"
+    },
+    {
+      "title": "채비, 물류 터미널로 충전 무대 넓힌다…타타대우·대신택배와 맞손",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE02VzVRMkpVazhXM2ZIZTNYMnFQSUdWZkh2ZTFOWURoZm41WEZNZnNPSDc5Q1BwelppWlJ3a01UNE5VOUtIYlJkZExCOGNYMndkN2h4MTNyYk9rMUlLeVRTb09EYzZuSlRaZ3IybUZkdmHSAXBBVV95cUxNNlc1UTJKVWs4VzNmSGUzWDJxUElHVmZIdmUxTllEaGZuNVhGTWZzT0g3OUNQcHpaaVpSd2tNVDROVTlLSGJSZGRMQjhjWDJ3ZDdoeDEzcmJPazFJS3lUU29PRGM2bkpUWmdyMm1GZHZh?oc=5",
+      "source": "전기신문",
+      "published": "2026-11-27T06:57:40+00:00",
+      "summary": "채비, 물류 터미널로 충전 무대 넓힌다…타타대우·대신택배와 맞손 전기신문",
+      "category": "ev"
+    },
+    {
+      "title": "채비, 타타대우·대신택배와 맞손...\"상용 전기차 충전 생태계 강화\"",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5feE5ReEVnTXo0Z254TFVUWDZoRlo1dnhoVlFTVkxwMS10aXQ4Q016VS03ZmhhMDZmZWJaR3BDSmJ6dnB3WGtncllVQ2luMlphXzRMWGRwNzZCNWFlSHhjQjE3aDlhWUZu?oc=5",
+      "source": "팍스경제TV",
+      "published": "2026-11-27T06:45:57+00:00",
+      "summary": "채비, 타타대우·대신택배와 맞손...\"상용 전기차 충전 생태계 강화\" 팍스경제TV",
+      "category": "ev"
+    },
+    {
+      "title": "케이블 없이 로봇이 알아서…전기차 충전도 무선·로봇 시대미래 모빌리티 입법 추진:동아경제신문 & daenews.co.kr",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9oT2xmOURtNkpDTHdXWUtwcFdmQmhJei1TZ3ZkVGExX3NkZHVicnFfSDNnY0wzdC10U3BQOGxsQmIxak9JcVHSAWJBVV95cUxOeThsc2xLaFBjc3Q5S2JreHBzUG1HSGhfTXNZT2xqUnNVUFN2RW1DNDFBVG5JbnkxRFdEZEh6Q2NOcnhJMERMN0ljaWZnSWx5SFNmQ1Iza3FpUUdTQkVzRHZsUQ?oc=5",
+      "source": "동아경제",
+      "published": "2026-11-27T05:05:00+00:00",
+      "summary": "케이블 없이 로봇이 알아서…전기차 충전도 무선·로봇 시대미래 모빌리티 입법 추진:동아경제신문 & daenews.co.kr 동아경제",
+      "category": "ev"
+    },
+    {
+      "title": "채비, 타타대우·대신택배와 전기트럭 보급 및 충전 인프라 구축 위한 MOU 체결",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBOWWxseS1rakdTNTF5MDNlMTdzWlF0cHh3WG91VkVzalB3T0YwNF9zOW9PdmNxQTM3WEdEOW8yWnF4WlR2NXZIMTdfMFJKd3VXZnVNN1FVdHl5NWc?oc=5",
+      "source": "고카넷",
+      "published": "2026-11-27T00:46:40+00:00",
+      "summary": "채비, 타타대우·대신택배와 전기트럭 보급 및 충전 인프라 구축 위한 MOU 체결 고카넷",
+      "category": "ev"
+    },
+    {
+      "title": "채비, 타타대우모빌리티·대신택배와 MOU 체결... 친환경 물류 전환",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Sel9GMmRtWVJSMXZsaHFLbDlyYW16S0FOWVN5R3pXXzFyNnFzSmVLUUo2WlFhZ1NMQ0tZWTh2SHEzRjhRS0x1bEh3SXl2d0pBWVc1TVVzUmV2NW0xNEpxajdoOHE?oc=5",
+      "source": "서울경제TV",
+      "published": "2026-11-27T05:45:57+00:00",
+      "summary": "채비, 타타대우모빌리티·대신택배와 MOU 체결... 친환경 물류 전환 서울경제TV",
+      "category": "ev"
+    },
+    {
+      "title": "전기차 충전 도어 얼면…현대차는 손 체온 활용 안내",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9YRWo2NVpkNVdHRXpoTGo4RHNzOE5SYWFma0ozNDFmLTVFcGZISXpuMmwyQ0ZsUkZrdnh0Q0k5S0hkcHhrbkpDX3BwdlM4RW9IR0VUNHV5WVpyUVZabk9PQzRFdXhYZw?oc=5",
+      "source": "비건뉴스",
+      "published": "2026-11-28T08:44:50+00:00",
+      "summary": "전기차 충전 도어 얼면…현대차는 손 체온 활용 안내 비건뉴스",
+      "category": "ev"
+    },
+    {
+      "title": "안성시, 수소충전소 구축 국비 공모 최종 선정, 시 예산 ‘0원’으로 100억 원 규모 친환경 인프라 확보",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBESkpYOXZ0enhsQnNLSjItRXg3QnhrZEUydm1QN3JralItd1puZXYxUGhuVHFuQkxXTVVBSGh5cGMtcGc4TjBFWlNvYXZfakVudmlYRHlZdVh4c1RVZW5IVmtR?oc=5",
+      "source": "시사매거진",
+      "published": "2026-11-27T08:16:45+00:00",
+      "summary": "안성시, 수소충전소 구축 국비 공모 최종 선정, 시 예산 ‘0원’으로 100억 원 규모 친환경 인프라 확보 시사매거진",
+      "category": "ev"
+    },
+    {
+      "title": "채비, 물류 거점 데이터 기반 충전 인프라 구축…전기트럭 전환 사업 확대",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1qd0JUT2V5amFreUY3V0lIT09KcVBraWM2QjNzWHZqeUxXc09hNFBrS0xLZ3pQY09iZUc5Si16cXRHX3Zja1BfV0hSeU1QcGk5UWp1aWRfeHYyeVk4N0cxQ19fX2tHLVJyTFhZV1RFaw?oc=5",
+      "source": "이코노미사이언스",
+      "published": "2026-11-27T05:38:07+00:00",
+      "summary": "채비, 물류 거점 데이터 기반 충전 인프라 구축…전기트럭 전환 사업 확대 이코노미사이언스",
+      "category": "ev"
+    },
+    {
+      "title": "채비, 상용 전기트럭 충전 시장 공략해 새 성장축 키운다",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPYnNuZzd0QUwxSlNlNHZFWVRpWlBwQXg4Z0d4NDZMOTBoR21pX3J2enNWbXhXQXAxNVd6elFGbFMtME5CV0FHQ0k5d2JaYm9CS28wZXo4YW0zcU1uQktOSkNzd1IxWHpfYkFJ?oc=5",
+      "source": "ebiznews",
+      "published": "2026-11-27T10:26:35+00:00",
+      "summary": "채비, 상용 전기트럭 충전 시장 공략해 새 성장축 키운다 ebiznews",
+      "category": "ev"
+    },
+    {
+      "title": "타타대우·대신택배·채비 맞손…‘기쎈’ 1호차 도입, 물류 거점에 충전 인프라 구축",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwZm11R2tJc3V4MzJ1N01lMFp4WHhmdjBBMGdXZE0yNzV1SkRPbkVZVkxkSkowWE9VTTFheGNXeUV6cDR1b2JkRXRvZ1lSY2lYdS1XWHJfalRKRWdiYjNxcVQyRmJfdw?oc=5",
+      "source": "카매거진 CAR MAGAZINE",
+      "published": "2026-11-27T00:56:17+00:00",
+      "summary": "타타대우·대신택배·채비 맞손…‘기쎈’ 1호차 도입, 물류 거점에 충전 인프라 구축 카매거진 CAR MAGAZINE",
+      "category": "ev"
+    },
+    {
+      "title": "김보라 안성시장, 시비 투입 없이 수소충전소 구축...국비·민간투자 100억원 확보",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZZTdzc1RDV3RCM1VYMkpYdEFNTHVBZzdxNHZaYzNBeHA5VU1tWHhPMUxwaWhfUjU0blAxbW1oNHZydkJLMkJMRjhGVWdxaGcwRzhNSlJtblhRZ9IBWEFVX3lxTE4wT2k0T3JRLVZSeFBnUFh0T1VpVnFfYVVUcFdOTmVfRXo4T1ZTV0RIT2hqb292MHhadmNmd0tRZUJTM2pUVk1zVk5UV1Y0Q3JqTXJzVVVLeGY?oc=5",
+      "source": "아주경제",
+      "published": "2026-11-27T05:08:45+00:00",
+      "summary": "김보라 안성시장, 시비 투입 없이 수소충전소 구축...국비·민간투자 100억원 확보 아주경제",
+      "category": "ev"
+    },
+    {
+      "title": "안성시, 140억 원 예산 부담없이.. ‘수소충전 인프라’ 확충",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5jMGhiWm5RU0s3RlVwWGNaNUNSRV9RdDgtSDdVR2ttdldsZVNyZ21YQ0NMSjJhRS1ObEh3QWdNR0IzbVJmZmgxQmhtMXNuUkZiLUd2RjE3dFBESmVCeGtxel94Z0tpeFptUGhNLU5PcXczUQ?oc=5",
+      "source": "스포츠동아",
+      "published": "2026-11-27T06:31:38+00:00",
+      "summary": "안성시, 140억 원 예산 부담없이.. ‘수소충전 인프라’ 확충 스포츠동아",
+      "category": "ev"
+    },
+    {
+      "title": "채비, 타타대우·대신택배와 MOU |",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBhZG5ENmpTZHZNZk1CRWdKTkl1ZTJxTnlYMnY2Y2dYalZlakZmN0RqMnFaQWNybTJDZkxfVTlTLWdzV3dqVDhCeGNGMFpjR2I2RlBWOUNoa3B6Q1NNSjFWbnlnZlZlUnlSR1dJaF9Waw?oc=5",
+      "source": "한스경제",
+      "published": "2026-11-27T14:39:19+00:00",
+      "summary": "채비, 타타대우·대신택배와 MOU | 한스경제",
+      "category": "ev"
+    },
+    {
+      "title": "전력거래소 이사회에 민간발전사·재생e 회원사 이사 추가",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5wRk1RMGRBZ3ltajk3RzV0SUZPMkc3RnVhbnJIaDg3YS01Y3pmb2EtNXJfalFjUXB6dEVMTVVVRlp6c3VPQ2dKTFhkZ0o1ek51S1BuVndPMDhDLXFOUkNmNV93QzhaX1nSAWtBVV95cUxOOTYyWDNPSmhKb1FqRzNJN3FEMnZaZlV0aF9FVVBqdzhwSEg3X0FIeUJ2QkZjS2JqaVRWOEdKNk1xLXpvcWl2WlBhU3RIMG1VNTU2NVRLRGJxUXhwbk1URjk2b3VfaGpDb1Y2UQ?oc=5",
+      "source": "이투뉴스",
+      "published": "2026-11-27T07:52:25+00:00",
+      "summary": "전력거래소 이사회에 민간발전사·재생e 회원사 이사 추가 이투뉴스",
+      "category": "market"
+    },
+    {
+      "title": "제3차 ESS 중앙계약시장 입찰결과 14곳 선정",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YZTVVdTRfZXhGR29obnhQUWYzSnhqZVFLWkJZZDVUMDNJU01HbHJoVktJdlBkcW1jNGl4bGx1NUtta2szRnhrVk1xN1UyRDA1RWVwX2Z5WXBjUnZUQ2d2RTdXNm1LMzM4UTZmdg?oc=5",
+      "source": "에너지타임즈",
+      "published": "2026-11-27T08:17:00+00:00",
+      "summary": "제3차 ESS 중앙계약시장 입찰결과 14곳 선정 에너지타임즈",
+      "category": "market"
+    },
+    {
+      "title": "충남 논산 ESS 구축사업, 정부 경쟁입찰 우선협상대상 선정",
+      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5fUU9mVlUtRUJ5T0VzQU9pcXBxbkUwNWM3ckMyMXR6aE5TaVNCUXhsM3A0NjYydlFESmV6cnpWUVlSNklt?oc=5",
+      "source": "광역행정신문",
+      "published": "2026-11-27T22:42:00+00:00",
+      "summary": "충남 논산 ESS 구축사업, 정부 경쟁입찰 우선협상대상 선정 광역행정신문",
+      "category": "market"
+    },
+    {
+      "title": "제3차 ESS 중앙계약시장 14개소 선정…총 1,194MW 규모",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE0tdUV1a3RpZ0NleE0tRU5VRU1UelFsUUJfVGc1V2t3dDZ3X1F3aTJuUE5lVFhxWnNnV1VaRDV6ME5QUVVYV0VwbXM2R0h2eTZLMFpvdmxLaTFoYUNzN2YyN1ZsNA?oc=5",
+      "source": "환경포커스",
+      "published": "2026-11-27T00:43:41+00:00",
+      "summary": "제3차 ESS 중앙계약시장 14개소 선정…총 1,194MW 규모 환경포커스",
+      "category": "market"
+    },
+    {
+      "title": "ESS 1,194MW 중 85%가 호남으로…2029년 2월까지 준공해야",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBoYzJOTVBlTWtIU0kyc2xFY0pjMS1SQ0ZxSDdFdWRXazZ0VDJxZnppTHJYX0ljbEwwS0xyeEJVcWhxZ052UEh0bHIwN2tZaU16S0dWMW9aUm16YXNSMUNOaEE3WVdOYlBOZnBxRVZZQdIBb0FVX3lxTFBoYzJOTVBlTWtIU0kyc2xFY0pjMS1SQ0ZxSDdFdWRXazZ0VDJxZnppTHJYX0ljbEwwS0xyeEJVcWhxZ052UEh0bHIwN2tZaU16S0dWMW9aUm16YXNSMUNOaEE3WVdOYlBOZnBxRVZZQQ?oc=5",
+      "source": "사례뉴스",
+      "published": "2026-11-28T08:02:18+00:00",
+      "summary": "ESS 1,194MW 중 85%가 호남으로…2029년 2월까지 준공해야 사례뉴스",
+      "category": "market"
+    },
+    {
+      "title": "ESS 중앙계약시장 사업자 14곳 선정…전남·전북에 집중",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04eTBOb0tPT29lWk13VTNGdTFCLUFQdTN0Z1AtbGh1VmJuLU9DWlBHR1ZaTXAzc3N0RS1FemFMUFB5QVZqNFFRRi00bHp1RERta284b1R4b0fSAVhBVV95cUxNOHkwTm9LT09vZVpNd1UzRnUxQi1BUHUzdGdQLWxodVZibi1PQ1pQR0dWWk1wM3NzdEUtRXphTFBQeUFWajRRUUYtNGx6dUREbWtvOG9UeG9H?oc=5",
+      "source": "미디어펜",
+      "published": "2026-11-27T04:57:48+00:00",
+      "summary": "ESS 중앙계약시장 사업자 14곳 선정…전남·전북에 집중 미디어펜",
+      "category": "market"
+    }
+  ],
+  "mock": false,
+  "backfill": {
+    "at": "2026-11-29 12:05 KST",
+    "why": "당일 수집 실패(HTTP 503)로 비어 사후 보충",
+    "how": "Google News 검색 after:2026-11-26 before:2026-11-29 · 발행일 2026-11-27~2026-11-28 · 평소와 같은 상한·중복 제거"
+  }
+}
